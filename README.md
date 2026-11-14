@@ -22,12 +22,12 @@ Everything lives at the top of `app.js`:
 - `TICKER`: the scrolling news line at the bottom, in English and Spanish.
 - `UI`: other interface text that the script writes, including the WhatsApp message wording.
 
-The Pricing page is built by `pricing.js` (styles in `pricing.css`). It's a restaurant-first sales page with prices for seven markets: Bolivia, the United States, Canada, Mexico, the United Kingdom, Europe (euro) and Australia. Visitors get their market from their time zone or browser language, can switch it, and the choice is remembered. `?market=uk` (or `us`, `ca`, `mx`, `eu`, `au`, `bo`) opens a market directly, which is handy for ads. The research behind the prices is in `docs/pricing-research.md`. Everything you'd edit is at the top of `pricing.js`:
+The Pricing page is built by `pricing.js` (styles in `pricing.css`). It's a restaurant-first sales page with prices for six markets: the United States, Canada, Mexico, the United Kingdom, Europe (euro) and Australia. Prices follow each market, never bolivianos: visitors from anywhere else, Bolivia included, see US$. Visitors get their market from their time zone or browser language, can switch it, and the choice is remembered. `?market=uk` (or `us`, `ca`, `mx`, `eu`, `au`) opens a market directly, which is handy for ads. The research behind the prices is in `docs/pricing-research.md`. Everything you'd edit is at the top of `pricing.js`:
 
-- `PRICING`: the base site and hourly rate (each as `[US$, Bs]`), the exchange rate for the approximate US$ line Bolivians see, and `slots`, the number of new projects you take each month (said in the final call to action).
+- `PRICING`: the base site and hourly rate in US$, and `slots`, the number of new projects you take each month (said in the final call to action).
 - `MARKETS`: each market's currency and its factor. US$ prices are multiplied by the factor and rounded to clean numbers.
 - `PACKAGES`: Presence, Full House and Flagship: an explicit price for each market, delivery time, what's included, the bonuses, the highlights and which case study each one links to.
-- `ADDONS`: every build-your-own add-on, priced `[US$, Bs]` (`monthly` for recurring fees, `qty` for ones that can be added more than once, `only` to offer one in some markets). `popular: true` puts it on the "Popular" tab.
+- `ADDONS`: every build-your-own add-on, priced in US$ (`monthly` for recurring fees, `qty` for ones that can be added more than once). `popular: true` puts it on the "Popular" tab.
 - `CARE`: the monthly care plans. `BONUSES`: the free bonuses and what each is worth.
 - `CLIENTS`: the names in the "Trusted by" strip.
 - `PT`: every other line of text (headline, the problem, the calculator, guarantees, comparison, how it works, FAQ), in English and Spanish.

@@ -162,10 +162,10 @@ async function run(browser, [dev, opts]) {
   await page.locator("#pMarket").selectOption("UK");
   await page.waitForTimeout(100);
   check(dev, "UK prices in pounds", /£4,900/.test(await page.locator(".pkg--featured .pkg__price").textContent()) && (await total()) === "£7,850");
-  await page.locator("#pMarket").selectOption("BO");
+  await page.locator("#pMarket").selectOption("EU");
   await page.waitForTimeout(100);
-  check(dev, "Bolivia prices in bolivianos", /Bs 10,900/.test(await page.locator(".pkg--featured .pkg__price").textContent()) &&
-    /≈ US\$/.test(await page.locator("#qOneAlt").textContent()) && (await page.locator(".cmp").count()) === 0);
+  check(dev, "Europe prices in euros", /€5,400/.test(await page.locator(".pkg--featured .pkg__price").textContent()) &&
+    (await page.locator("#pMarket option").count()) === 6 && !/Bs /.test(await page.locator("#pricing").innerText()));
   await page.locator("#pMarket").selectOption("US");
   await page.waitForTimeout(100);
   if (vw <= 860) {
@@ -369,8 +369,8 @@ async function runSpanish(browser, [dev, opts]) {
   await tap(page.locator("[data-pkg='presence']"));
   const pes = new URL(await page.locator("#qWa").getAttribute("href")).searchParams.get("text") || "";
   check(d, "pricing in Spanish", /llenar mesas/.test(await page.locator("#pricing h2").textContent()) &&
-    ["*Quiero cotizar este proyecto:*", "Paquete Presencia — Bs 4.900", "*Pago único:* Bs 4.900", "*Precios para:* Bolivia (Bs)"].every((x) => pes.includes(x)), pes.slice(0, 80));
-  check(d, "Spanish browser in Bolivia gets Bolivian prices", (await page.locator("#pMarket").inputValue()) === "BO");
+    ["*Quiero cotizar este proyecto:*", "Paquete Presencia — US$ 2.900", "*Pago único:* US$ 2.900", "*Precios para:* Estados Unidos (US$)"].every((x) => pes.includes(x)), pes.slice(0, 80));
+  check(d, "Spanish browser in Bolivia is charged in US$", (await page.locator("#pMarket").inputValue()) === "US");
   const pBody = await page.locator("#pricing").evaluate((e) => e.innerText);
   const pLeft = ["Your quote", "Build your own", "Packages", "One-time", "Add"].filter((w) => new RegExp(`\\b${w}\\b`).test(pBody));
   check(d, "no English left in pricing", pLeft.length === 0, pLeft.join(", "));

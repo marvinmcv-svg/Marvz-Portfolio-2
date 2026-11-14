@@ -32,13 +32,13 @@ Hourly rates (median, mid-level): US $105 freelancer / $185 agency; UK and Austr
 
 ## The prices
 
-Packages have their own price in each market. Add-ons, care plans and bonuses are converted from the US$ price with each market's factor (exchange rate × local price level) and rounded to clean numbers. Bolivia keeps its own prices in bolivianos.
+Prices follow each market, not where the work is done, and there are no boliviano prices. Packages have their own price in each market. Add-ons, care plans and bonuses are converted from the US$ price with each market's factor (exchange rate × local price level) and rounded to clean numbers. Visitors outside these six markets see US$.
 
-| Package | US | Canada | Mexico | UK | Europe | Australia | Bolivia |
-|---|---|---|---|---|---|---|---|
-| Presence | US$2,900 | CA$3,900 | MX$24,900 | £2,400 | €2,700 | A$4,400 | Bs 4,900 |
-| **Full House** | **US$5,900** | **CA$7,900** | **MX$49,900** | **£4,900** | **€5,400** | **A$8,900** | **Bs 10,900** |
-| Flagship | US$11,900 | CA$15,900 | MX$99,900 | £9,900 | €10,900 | A$17,900 | Bs 21,900 |
+| Package | US | Canada | Mexico | UK | Europe | Australia |
+|---|---|---|---|---|---|---|
+| Presence | US$2,900 | CA$3,900 | MX$24,900 | £2,400 | €2,700 | A$4,400 |
+| **Full House** | **US$5,900** | **CA$7,900** | **MX$49,900** | **£4,900** | **€5,400** | **A$8,900** |
+| Flagship | US$11,900 | CA$15,900 | MX$99,900 | £9,900 | €10,900 | A$17,900 |
 
 | Market factor | US 1 | CA 1.35 | MX 8.3 | UK 0.82 | EU 0.92 | AU 1.5 |
 |---|---|---|---|---|---|---|
@@ -60,13 +60,12 @@ Savings against buying the parts separately: Presence 36–42%, Full House 45–
 - **Value stack:** the price you'd pay buying the parts separately, crossed out, plus named bonuses with stated values (Table QR kit, Launch promo pack, App-to-direct switch kit, Growth calls).
 - **Scarcity:** "I only take on 4 new projects a month" (`PRICING.slots`).
 
-## Decisions to confirm
+## Decisions made
 
-- **The guarantees are promises to clients.** Change or remove any of them in `PT.en.guarantees` / `PT.es.guarantees` if you won't stand behind them.
-- **The 4-projects-a-month limit** has to be true. Change `PRICING.slots` to match your real capacity.
-- **Bolivia's Full House** went from Bs 9,900 (the old Growth) to Bs 10,900, because it now also includes commission-free online ordering and online payments.
-- **Payment in other currencies:** the FAQ says international clients pay "by card or international transfer". Make sure you can take that (for example with Stripe or Wise) before you advertise abroad.
-- **The hero video add-on** is only offered in Bolivia, because it needs an on-site shoot.
+- **No refunds.** The Love-It Guarantee is a free fresh redesign plus a free upgrade (an extra page or a month of care). The On-Time Guarantee gives a free month of care for every week late. The Full-House Promise gives up to 90 more days of free work.
+- **Capacity:** 4 new projects a month (`PRICING.slots`).
+- **Payment:** in the client's currency (US$, €, £, CA$, A$, MX$ and most others) by card or bank transfer. Never bolivianos.
+- **No brand names** for platforms, apps or booking systems in the page copy; sources are described in general terms.
 
 ## Sources
 

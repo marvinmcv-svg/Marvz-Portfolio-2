@@ -5,23 +5,22 @@
    honest comparison, how it works, build your own with monthly care, a live
    quote that opens WhatsApp, and an FAQ.
 
-   Prices are set per market. Bolivia uses its own prices in bolivianos (the
-   "bob" values). Every other market is priced from the US$ values ("usd"):
-   packages have an explicit price in each market, and add-ons, care plans and
-   bonuses are converted with the market's factor and rounded to clean prices.
+   Prices follow each market, not the cost of living where the work is done.
+   Packages have an explicit price in each market. Add-ons, care plans and
+   bonuses are set in US$ and converted with the market's factor, then rounded
+   to clean prices.
    Loaded after app.js and uses its globals: lang, CONFIG, PROJECTS, $, $$, esc, track, reduced.
    ========================================================================== */
 
 const PRICING = {
-  fx: 11.65,      // Bs per US$, only for the approximate US$ line Bolivian visitors see. Check it every few months.
   slots: 4,       // New projects you take on each month (said in the final call to action).
   cardFee: 0.03,  // Card-processing share the commission calculator subtracts from direct orders.
-  base: [1900, 3500], // [US$, Bs] Base site: up to 5 pages, built for phones, fast
-  rate: [95, 150],    // [US$, Bs] Hourly rate for changes without a care plan
+  base: 1900, // US$. Base site: up to 5 pages, built for phones, fast
+  rate: 95,    // US$. Hourly rate for changes without a care plan
 };
 
 // f converts a US$ price into the market's currency at its local price level (exchange rate × what
-// the market pays for comparable work, from the 2026 research). calc scales the calculator sliders.
+// the market pays for comparable work, from the 2026 research).
 const MARKETS = {
   US: { cur: "USD", sym: "US$ ", f: 1, en: "United States", es: "Estados Unidos" },
   CA: { cur: "CAD", sym: "CA$ ", f: 1.35, en: "Canada", es: "Canadá" },
@@ -29,12 +28,11 @@ const MARKETS = {
   UK: { cur: "GBP", sym: "£", f: 0.82, en: "United Kingdom", es: "Reino Unido" },
   EU: { cur: "EUR", sym: "€", f: 0.92, en: "Europe (euro)", es: "Europa (euro)" },
   AU: { cur: "AUD", sym: "A$ ", f: 1.5, en: "Australia", es: "Australia" },
-  BO: { cur: "BOB", sym: "Bs ", f: null, calc: 1.7, en: "Bolivia", es: "Bolivia" },
 };
 const CUR_NAME = {
   USD: { en: "US dollars", es: "dólares estadounidenses" }, CAD: { en: "Canadian dollars", es: "dólares canadienses" },
   MXN: { en: "Mexican pesos", es: "pesos mexicanos" }, GBP: { en: "pounds sterling", es: "libras esterlinas" },
-  EUR: { en: "euros", es: "euros" }, AUD: { en: "Australian dollars", es: "dólares australianos" }, BOB: { en: "bolivianos", es: "bolivianos" },
+  EUR: { en: "euros", es: "euros" }, AUD: { en: "Australian dollars", es: "dólares australianos" },
 };
 
 // "popular" is the tab the list opens on; it shows the add-ons marked popular.
@@ -48,96 +46,93 @@ const CATS = {
   ops: { en: "Domain & email", es: "Dominio y correo" },
 };
 
-// price/monthly: [US$, Bs]. qty = can be added more than once. only = markets where it's offered.
+// price/monthly: US$ (converted for other markets). qty = can be added more than once.
 const ADDONS = [
-  { id: "shop", cat: "sales", price: [1900, 3500], popular: true,
+  { id: "shop", cat: "sales", price: 1900, popular: true,
     en: ["Commission-free online ordering", "Your full menu with photos, options and a cart, for pickup or delivery. No cut of your sales, ever. (Or a store of up to 50 products.)"],
     es: ["Pedidos online sin comisión", "Tu menú completo con fotos, opciones y carrito, para recoger o delivery. Sin comisión sobre tus ventas, nunca. (O una tienda de hasta 50 productos.)"] },
-  { id: "booking", cat: "sales", price: [1200, 1800], popular: true,
+  { id: "booking", cat: "sales", price: 1200, popular: true,
     en: ["Online booking + no-show protection", "Guests pick a time and get reminders, and you can ask for a deposit, which cuts no-shows by around 60%."],
     es: ["Reservas online + anticipo", "El cliente elige el horario y recibe recordatorios, y puedes pedir un anticipo, que reduce las reservas que no llegan en alrededor de un 60%."] },
-  { id: "qr", cat: "sales", price: [790, 1900], popular: true,
-    en: ["Online payments", "Cards, Apple Pay and Google Pay (and QR in Bolivia). Get paid before the order leaves the kitchen. Processor fees apply."],
-    es: ["Cobros online", "Tarjeta, Apple Pay y Google Pay (y QR en Bolivia). Cobra antes de que el pedido salga de la cocina. Aplican comisiones de la pasarela."] },
-  { id: "whatsapp", cat: "sales", price: [490, 900],
+  { id: "qr", cat: "sales", price: 790, popular: true,
+    en: ["Online payments", "Cards and mobile wallets. Get paid before the order leaves the kitchen. Processor fees apply."],
+    es: ["Cobros online", "Tarjeta y billeteras móviles. Cobra antes de que el pedido salga de la cocina. Aplican comisiones de la pasarela."] },
+  { id: "whatsapp", cat: "sales", price: 490,
     en: ["Orders & bookings to your phone", "Every order or booking arrives on WhatsApp, already written out, so nothing gets lost in the rush."],
     es: ["Pedidos y reservas a tu celular", "Cada pedido o reserva te llega por WhatsApp, ya escrito, para que nada se pierda en plena hora pico."] },
-  { id: "giftcards", cat: "sales", price: [790, 1500],
+  { id: "giftcards", cat: "sales", price: 790,
     en: ["Digital gift cards", "Sell gift cards online, delivered by email. Cash in the bank today, a full table tomorrow."],
     es: ["Tarjetas de regalo digitales", "Vende tarjetas de regalo online, entregadas por correo. Ingresos hoy, una mesa llena mañana."] },
-  { id: "events", cat: "sales", price: [590, 900],
+  { id: "events", cat: "sales", price: 590,
     en: ["Events & private dining", "A page and enquiry form for parties, catering and buyouts that sends you the date, headcount and budget."],
     es: ["Eventos y salones privados", "Una página y un formulario para fiestas, catering y eventos privados que te envía la fecha, el número de personas y el presupuesto."] },
-  { id: "seo", cat: "reach", price: [690, 1100], popular: true,
+  { id: "seo", cat: "reach", price: 690, popular: true,
     en: ["Local SEO + Google Business Profile", "Show up on the map when people nearby search for what you serve, with a profile that gets the click."],
     es: ["SEO local + perfil de Google", "Aparece en el mapa cuando la gente cerca busca lo que sirves, con un perfil que se lleva el clic."] },
-  { id: "reviews", cat: "reach", price: [390, 600], popular: true,
+  { id: "reviews", cat: "reach", price: 390, popular: true,
     en: ["Google review booster", "QR codes for tables and receipts that take guests straight to your Google review form. More stars, more clicks."],
     es: ["Impulso de reseñas en Google", "Códigos QR para mesas y cuentas que llevan al cliente directo a dejar su reseña en Google. Más estrellas, más clics."] },
-  { id: "lang", cat: "reach", price: [390, 700], qty: true,
+  { id: "lang", cat: "reach", price: 390, qty: true,
     en: ["Extra language", "Win tourists and expats. Each language fully translated and ready for Google."],
     es: ["Idioma adicional", "Gánate a turistas y extranjeros. Cada idioma traducido por completo y listo para Google."] },
-  { id: "seoMo", cat: "reach", price: [0, 0], monthly: [490, 900],
+  { id: "seoMo", cat: "reach", price: 0, monthly: 490,
     en: ["Monthly SEO", "Two articles a month, ongoing tuning and a ranking report."],
     es: ["SEO mensual", "Dos artículos al mes, ajustes continuos y un reporte de posiciones."] },
-  { id: "analytics", cat: "reach", price: [290, 450],
+  { id: "analytics", cat: "reach", price: 290,
     en: ["Analytics + Meta Pixel", "See where guests come from and which posts and ads bring you orders."],
     es: ["Analítica + Píxel de Meta", "Ve de dónde llegan tus clientes y qué publicaciones y anuncios te traen pedidos."] },
-  { id: "pages", cat: "content", price: [190, 350], qty: true,
+  { id: "pages", cat: "content", price: 190, qty: true,
     en: ["Extra page", "Add pages beyond the five in the base site."],
     es: ["Página extra", "Suma páginas a las cinco del sitio base."] },
-  { id: "copy", cat: "content", price: [790, 1200],
+  { id: "copy", cat: "content", price: 790,
     en: ["Professional copywriting", "Menu descriptions and five pages of copy written to sell and ready for Google. You don't write a word."],
     es: ["Redacción profesional", "Descripciones del menú y cinco páginas de textos que venden, listos para Google. Tú no escribes nada."] },
-  { id: "blog", cat: "content", price: [490, 800],
+  { id: "blog", cat: "content", price: 490,
     en: ["Blog / news", "Post specials, events and news yourself, and give Google more to find."],
     es: ["Blog / noticias", "Publica promociones, eventos y noticias tú mismo, y dale a Google más para encontrar."] },
-  { id: "story", cat: "content", price: [1900, 2400],
+  { id: "story", cat: "content", price: 1900,
     en: ["Scroll storytelling & motion", "Cinematic scrolling and animation, like Haras La Alhambra and AMÉ Specialty Coffee."],
     es: ["Storytelling y animación", "Scroll cinematográfico y animaciones, como en Haras La Alhambra y AMÉ Specialty Coffee."] },
-  { id: "brand", cat: "content", price: [1900, 2800],
+  { id: "brand", cat: "content", price: 1900,
     en: ["Brand identity", "Logo, colors, fonts and a short brand guide."],
     es: ["Identidad de marca", "Logo, colores, tipografías y un mini manual de marca."] },
-  { id: "video", cat: "content", price: [0, 2500], only: ["BO"],
-    en: ["Hero video", "A half-day shoot and a 30–60 second film for your homepage."],
-    es: ["Video de portada", "Medio día de rodaje y un video de 30–60 segundos para tu portada."] },
-  { id: "ai", cat: "tech", price: [1290, 2900], monthly: [69, 290], popular: true,
+  { id: "ai", cat: "tech", price: 1290, monthly: 69, popular: true,
     en: ["AI host", "Answers questions about the menu, allergens, hours and bookings 24/7 in any language, then hands off to you."],
     es: ["Anfitrión con IA", "Responde sobre el menú, alérgenos, horarios y reservas 24/7 en cualquier idioma, y luego te pasa la conversación."] },
-  { id: "wabot", cat: "tech", price: [1900, 3900], monthly: [149, 550],
+  { id: "wabot", cat: "tech", price: 1900, monthly: 149,
     en: ["AI WhatsApp bot", "Replies to your WhatsApp chats on the official API. Meta's message fees apply."],
     es: ["Bot de WhatsApp con IA", "Responde tus chats de WhatsApp en la API oficial. Aplican las tarifas de Meta por mensaje."] },
-  { id: "pwa", cat: "tech", price: [690, 1600],
+  { id: "pwa", cat: "tech", price: 690,
     en: ["Installable app", "Regulars add you to their home screen like an app, and you can send them offers."],
     es: ["App instalable", "Tus clientes frecuentes te agregan a su pantalla de inicio como una app, y puedes enviarles promociones."] },
-  { id: "cms", cat: "tech", price: [790, 1500],
+  { id: "cms", cat: "tech", price: 790,
     en: ["Edit-it-yourself panel", "Change dishes, prices, photos and hours from your phone, without calling anyone."],
     es: ["Panel autoadministrable", "Cambia platos, precios, fotos y horarios desde tu celular, sin llamar a nadie."] },
-  { id: "domain", cat: "ops", price: [190, 950],
+  { id: "domain", cat: "ops", price: 190,
     en: ["Domain + business email", "Your own domain, SSL and @yourrestaurant email. Renews yearly."],
     es: ["Dominio + correos", "Tu propio dominio, SSL y correos @turestaurante. Se renueva cada año."] },
 ];
 
-// price: [US$, Bs] a month. The "none" line shows the hourly rate instead.
+// price: US$ a month. The "none" line shows the hourly rate instead.
 const CARE = [
-  { id: "none", price: [0, 0], en: ["No plan"], es: ["Sin plan"] },
-  { id: "basic", price: [129, 350], en: ["Basic Care", "Hosting, backups, security updates and 1 hour of changes a month"], es: ["Cuidado Básico", "Hosting, backups, seguridad y 1 hora de cambios al mes"] },
-  { id: "pro", price: [249, 690], en: ["Pro Care", "Everything in Basic, plus 3 hours of changes, a monthly report and priority WhatsApp support"], es: ["Cuidado Pro", "Todo lo de Básico, más 3 horas de cambios, reporte mensual y soporte prioritario por WhatsApp"] },
-  { id: "partner", price: [449, 1290], en: ["Growth Partner", "6 hours a month, ongoing improvements and a new promo page every month"], es: ["Socio de Crecimiento", "6 horas al mes, mejoras continuas y una página de promoción nueva cada mes"] },
+  { id: "none", price: 0, en: ["No plan"], es: ["Sin plan"] },
+  { id: "basic", price: 129, en: ["Basic Care", "Hosting, backups, security updates and 1 hour of changes a month"], es: ["Cuidado Básico", "Hosting, backups, seguridad y 1 hora de cambios al mes"] },
+  { id: "pro", price: 249, en: ["Pro Care", "Everything in Basic, plus 3 hours of changes, a monthly report and priority WhatsApp support"], es: ["Cuidado Pro", "Todo lo de Básico, más 3 horas de cambios, reporte mensual y soporte prioritario por WhatsApp"] },
+  { id: "partner", price: 449, en: ["Growth Partner", "6 hours a month, ongoing improvements and a new promo page every month"], es: ["Socio de Crecimiento", "6 horas al mes, mejoras continuas y una página de promoción nueva cada mes"] },
 ];
 
-// Free with packages, never sold separately. value: [US$, Bs], shown as what the bonus is worth.
+// Free with packages, never sold separately. value: US$, shown as what the bonus is worth.
 const BONUSES = {
-  qrkit: { value: [250, 400],
+  qrkit: { value: 250,
     en: ["Table QR kit", "Print-ready table cards and stickers that open your menu, ordering, booking and reviews."],
     es: ["Kit QR para mesas", "Tarjetas y stickers listos para imprimir que abren tu menú, pedidos, reservas y reseñas."] },
-  launch: { value: [450, 700],
+  launch: { value: 450,
     en: ["Launch promo pack", "10 ready-to-post graphics and captions that announce your new site, ordering and booking."],
     es: ["Pack de lanzamiento", "10 piezas listas para publicar, con sus textos, que anuncian tu web, tus pedidos y tus reservas."] },
-  switch: { value: [350, 500],
+  switch: { value: 350,
     en: ["App-to-direct switch kit", "Bag inserts and a short script that move your delivery-app regulars to ordering direct."],
     es: ["Kit para salir de las apps", "Volantes para las bolsas y un guion corto que llevan a tus clientes de las apps a pedirte directo."] },
-  calls: { value: [600, 900],
+  calls: { value: 600,
     en: ["Growth calls", "Three one-hour strategy calls in your first six months, to turn the numbers into more covers."],
     es: ["Llamadas de crecimiento", "Tres llamadas de estrategia de una hora en tus primeros seis meses, para convertir los números en más cubiertos."] },
 };
@@ -146,14 +141,14 @@ const BONUSES = {
 // "bought separately" value). en/es: [name, promise, best for, highlights[]].
 // caseSlug links a case study built at this level. promise: true adds the Full-House Promise.
 const PACKAGES = [
-  { id: "presence", price: { US: 2900, CA: 3900, MX: 24900, UK: 2400, EU: 2700, AU: 4400, BO: 4900 },
+  { id: "presence", price: { US: 2900, CA: 3900, MX: 24900, UK: 2400, EU: 2700, AU: 4400 },
     careId: "basic", careMonths: 1, aiMonths: 0, plan: 2, weeks: "2–3", bonuses: ["qrkit"],
     items: { whatsapp: 1, seo: 1, analytics: 1, cms: 1, reviews: 1 },
     en: ["Presence", "Get found. Get chosen.", "New restaurants, cafés and anyone whose website is a PDF menu or a Facebook page.",
       ["A fast site that looks great on every phone", "A menu you update yourself in seconds", "Show up on Google Search and Google Maps", "Orders and bookings straight to your phone", "QR codes that turn happy guests into Google reviews"]],
     es: ["Presencia", "Que te encuentren. Que te elijan.", "Restaurantes nuevos, cafeterías y quien tiene como web un menú en PDF o una página de Facebook.",
       ["Un sitio rápido que se ve increíble en cualquier celular", "Un menú que actualizas tú mismo en segundos", "Aparece en Google y en Google Maps", "Pedidos y reservas directo a tu celular", "Códigos QR que convierten clientes felices en reseñas de Google"]] },
-  { id: "fullhouse", price: { US: 5900, CA: 7900, MX: 49900, UK: 4900, EU: 5400, AU: 8900, BO: 10900 },
+  { id: "fullhouse", price: { US: 5900, CA: 7900, MX: 49900, UK: 4900, EU: 5400, AU: 8900 },
     careId: "pro", careMonths: 3, aiMonths: 0, plan: 2, weeks: "4–5", featured: true, promise: true, caseSlug: "fogo-de-chao",
     bonuses: ["qrkit", "launch", "switch"],
     items: { pages: 3, lang: 1, cms: 1, whatsapp: 1, booking: 1, shop: 1, qr: 1, seo: 1, analytics: 1, reviews: 1, copy: 1 },
@@ -161,7 +156,7 @@ const PACKAGES = [
       ["Everything in Presence", "Commission-free online ordering with card payments", "Online booking with deposits that stop no-shows", "Menu and copy written for you, ready for Google", "A second language and 3 extra pages"]],
     es: ["Casa Llena", "Llena mesas. Quédate con el 100% de cada pedido.", "Restaurantes que reciben reservas o venden para llevar y están cansados de pagarle a las apps.",
       ["Todo lo de Presencia", "Pedidos online sin comisión, con cobro con tarjeta", "Reservas online con anticipo, para que nadie te deje la mesa vacía", "Menú y textos escritos por mí, listos para Google", "Un segundo idioma y 3 páginas extra"]] },
-  { id: "flagship", price: { US: 11900, CA: 15900, MX: 99900, UK: 9900, EU: 10900, AU: 17900, BO: 21900 },
+  { id: "flagship", price: { US: 11900, CA: 15900, MX: 99900, UK: 9900, EU: 10900, AU: 17900 },
     careId: "pro", careMonths: 6, aiMonths: 3, plan: 3, weeks: "7–9", promise: true, caseSlug: "haras-la-alhambra",
     bonuses: ["qrkit", "launch", "switch", "calls"],
     items: { pages: 5, lang: 2, cms: 1, shop: 1, qr: 1, whatsapp: 1, booking: 1, story: 1, ai: 1, seo: 1, analytics: 1, copy: 1, brand: 1, pwa: 1, reviews: 1, giftcards: 1, events: 1 },
@@ -179,7 +174,7 @@ const PT = {
   en: {
     eyebrow: "Pricing",
     title: "Your website should fill tables, <em>not just show the menu.</em>",
-    lead: "I build restaurant websites that turn people searching nearby into bookings and commission-free orders. One fixed price. Live in weeks. Yours forever. And if you don't love the design, you don't pay.",
+    lead: "I build restaurant websites that turn people searching nearby into bookings and commission-free orders. One fixed price. Live in weeks. Yours forever. And if you don't love the design, I redesign it free.",
     notResto: "Not a restaurant? The same playbook fills calendars for hotels, clinics, schools and shops.",
     ctaPkgs: "See the offer", ctaCalc: "What are the apps costing me?",
     stats: [[String(PROJECTS.length), "live projects"], ["0%", "commission on your orders"], ["2–9", "weeks to launch"], ["100%", "yours: site, domain and code"]],
@@ -213,9 +208,9 @@ const PT = {
     showAll: (n) => `Show all ${n} add-ons`,
     seeAll: (n) => `See all ${n} things included`, example: "See one I built", choose: (n) => `Choose ${n}`, chosen: "Added to your quote ✓",
 
-    gEyebrow: "Zero risk", gTitle: "I take the risk. <em>You keep the upside.</em>", gSub: "Most web designers ask you to trust them. I put it in writing.",
+    gEyebrow: "The guarantees", gTitle: "I take the risk. <em>You keep the upside.</em>", gSub: "Most web designers ask you to trust them. I put it in writing.",
     guarantees: [
-      ["The Love-It Guarantee", "You see and approve your homepage design before I build the rest. If you don't love it after two rounds of changes, I refund your deposit in full. No awkward conversations."],
+      ["The Love-It Guarantee", "You see and approve your homepage design before I build the rest. If you don't love it after two rounds of changes, I start a fresh design from scratch at no cost, and add a free upgrade on top: an extra page or a month of care, your pick."],
       ["The On-Time Guarantee", "We agree on a launch date before we start. If I miss it for reasons on my side, you get a month of care free for every week I'm late."],
       ["The Full-House Promise", "On Full House and Flagship: if, 90 days after launch, the site isn't bringing you more direct orders, bookings or messages than before, I keep working on it for free, for up to 90 more days, until it is.", "Your part: link the site from your Google profile and Instagram, and put the QR kit on your tables. That's it."],
       ["Yours, forever", "No lock-in and no cut of your sales. The site, the domain, the code and your customer list belong to you, even if we stop working together."],
@@ -254,29 +249,29 @@ const PT = {
 
     faqEyebrow: "Questions", faqTitle: "Good questions, <em>straight answers.</em>",
     faq: (x) => [
-      ["How is this priced below an agency?", "You work with one person, not a team of account managers. I'm based in Santa Cruz, Bolivia, and work remotely with restaurants across the Americas, the UK, Europe and Australia. You get agency-level work without paying for the agency."],
+      ["How is this priced below an agency?", "You work with one person, not a team of account managers, and I work remotely with restaurants across North America, the UK, Europe and Australia. You get agency-level work without paying for the agency's overhead."],
       ["How long does it take?", "Presence takes 2–3 weeks, Full House 4–5 and Flagship 7–9. Need it sooner? Rush delivery is 25% extra."],
-      ["How does working remotely work?", "A kick-off video call, design reviews on screen, and updates on WhatsApp or email, at times that suit your time zone. You pay in your own currency, by card or international transfer."],
-      ["Do I have to leave Uber Eats or DoorDash?", "No. Keep them for discovery. The site's job is to move your regulars to ordering direct, where you keep the 15–30% the apps would have taken."],
-      ["Will it work with my booking or POS system?", "Usually. I can link or embed the system you already use (OpenTable, Resy, SevenRooms, Square, Toast and others), or build booking and ordering into the site. Tell me what you use and I'll confirm before you pay."],
+      ["How does working remotely work?", "A kick-off video call, design reviews on screen, and updates on WhatsApp or email, at times that suit your time zone. You pay in your own currency (US dollars, euros, pounds, Canadian or Australian dollars, Mexican pesos and most others) by card or bank transfer."],
+      ["Do I have to leave the delivery apps?", "No. Keep them for discovery. The site's job is to move your regulars to ordering direct, where you keep the 15–30% the apps would have taken."],
+      ["Will it work with my booking or POS system?", "Usually. I can link or embed the booking, ordering or POS system you already use, or build booking and ordering into the site. Tell me what you use and I'll confirm before you pay."],
       ["What do I need to bring?", "Your logo, your menu and some photos. No good photos? I'll send a shot list you can follow with a phone or give to a local photographer. No logo? Add Brand identity. Copywriting is included in Full House and Flagship."],
       ["Is hosting included?", `Yes, for the months of care in your package. After that, care starts at ${x.basic} a month. Or skip the plan and pay ${x.rate} an hour for changes.`],
       ["Can I update the menu myself?", "Yes. Every package includes a simple panel to change dishes, prices, photos and hours from your phone."],
-      ["Do prices include tax?", x.bo ? "No. Prices don't include VAT (factura), payment-gateway fees or Meta's WhatsApp message fees." : "No. Prices exclude any VAT, GST or sales tax that applies, plus payment-processor fees."],
+      ["Do prices include tax?", "No. Prices exclude any VAT, GST or sales tax that applies, plus payment-processor fees."],
       ["What if I need something that isn't listed?", "Systems, apps and special integrations are quoted separately, like RestoBar OS, the restaurant system I built. Tell me what you need and I'll put together a plan."],
     ],
 
     finalTitle: "Every week without it, <em>the apps keep your margin.</em>",
     finalText: (s) => `I only take on ${s} new projects a month, so each one gets my full attention. Send me a message and I'll tell you honestly which package fits, even if it's the smallest one.`,
     finalBtn: "Claim a spot on WhatsApp", finalMsg: "Hi Marvz! 👋 I'd like to claim a spot. Can you help me choose a package for my restaurant?",
-    fine: (x) => `Prices are in ${x.cur} for ${x.market}${x.bo ? " and don't include VAT (factura)" : " and exclude any VAT, GST or sales tax that applies"}. They don't include payment-processor fees or Meta's WhatsApp message fees.${x.bo ? " US$ amounts are approximate and follow the exchange rate." : ""} Sources: diners checking websites, MGH survey of 1,101 US adults; delivery commissions, DoorDash and Uber Eats published plans (2026); deposits and no-shows, OpenTable; restaurant margins, 2026 US industry benchmarks; DIY, platform and agency prices, published 2026 pricing.`,
+    fine: (x) => `Prices are in ${x.cur} for ${x.market} and exclude any VAT, GST or sales tax that applies, payment-processor fees and WhatsApp message fees. Sources: a survey of 1,101 US diners; delivery apps' published 2026 commission plans; reservation-platform no-show data; 2026 restaurant margin benchmarks; published 2026 prices for website builders, restaurant platforms and agencies.`,
     view: "View",
-    waHead: "Hi Marvz! 👋", waWant: "*I'd like a quote for this project:*", waUsd: "approx.", waMarket: "Prices for",
+    waHead: "Hi Marvz! 👋", waWant: "*I'd like a quote for this project:*", waMarket: "Prices for",
   },
   es: {
     eyebrow: "Precios",
     title: "Tu web debería llenar mesas, <em>no solo mostrar el menú.</em>",
-    lead: "Construyo webs para restaurantes que convierten a la gente que busca cerca en reservas y pedidos sin comisión. Un precio fijo. En línea en semanas. Tuya para siempre. Y si no te encanta el diseño, no pagas.",
+    lead: "Construyo webs para restaurantes que convierten a la gente que busca cerca en reservas y pedidos sin comisión. Un precio fijo. En línea en semanas. Tuya para siempre. Y si no te encanta el diseño, lo rediseño gratis.",
     notResto: "¿No tienes un restaurante? La misma fórmula llena agendas de hoteles, clínicas, colegios y tiendas.",
     ctaPkgs: "Ver la oferta", ctaCalc: "¿Cuánto me cuestan las apps?",
     stats: [[String(PROJECTS.length), "proyectos en línea"], ["0%", "de comisión en tus pedidos"], ["2–9", "semanas al lanzamiento"], ["100%", "tuyo: web, dominio y código"]],
@@ -310,9 +305,9 @@ const PT = {
     showAll: (n) => `Ver los ${n} add-ons`,
     seeAll: (n) => `Ver las ${n} cosas incluidas`, example: "Mira uno que hice", choose: (n) => `Elegir ${n}`, chosen: "En tu cotización ✓",
 
-    gEyebrow: "Cero riesgo", gTitle: "Yo asumo el riesgo. <em>Tú te quedas con la ganancia.</em>", gSub: "La mayoría de los diseñadores te pide que confíes en ellos. Yo lo pongo por escrito.",
+    gEyebrow: "Las garantías", gTitle: "Yo asumo el riesgo. <em>Tú te quedas con la ganancia.</em>", gSub: "La mayoría de los diseñadores te pide que confíes en ellos. Yo lo pongo por escrito.",
     guarantees: [
-      ["Garantía Te Encanta", "Ves y apruebas el diseño de tu portada antes de que construya el resto. Si después de dos rondas de cambios no te encanta, te devuelvo el anticipo completo. Sin conversaciones incómodas."],
+      ["Garantía Te Encanta", "Ves y apruebas el diseño de tu portada antes de que construya el resto. Si después de dos rondas de cambios no te encanta, empiezo un diseño nuevo desde cero sin costo, y además te regalo una mejora: una página extra o un mes de cuidado, tú eliges."],
       ["Garantía A Tiempo", "Acordamos la fecha de lanzamiento antes de empezar. Si me atraso por causas mías, te regalo un mes de cuidado por cada semana de atraso."],
       ["Promesa Casa Llena", "En Casa Llena e Insignia: si 90 días después del lanzamiento la web no te trae más pedidos directos, reservas o mensajes que antes, sigo trabajando en ella gratis, hasta 90 días más, hasta que lo haga.", "Tu parte: enlazar la web desde tu perfil de Google e Instagram, y poner el kit QR en tus mesas. Nada más."],
       ["Tuya para siempre", "Sin permanencia y sin comisión sobre tus ventas. La web, el dominio, el código y tu lista de clientes son tuyos, aunque dejemos de trabajar juntos."],
@@ -351,24 +346,24 @@ const PT = {
 
     faqEyebrow: "Preguntas", faqTitle: "Buenas preguntas, <em>respuestas claras.</em>",
     faq: (x) => [
-      ["¿Cómo puede costar menos que una agencia?", "Trabajas con una sola persona, no con un equipo de ejecutivos de cuenta. Estoy en Santa Cruz, Bolivia, y trabajo a distancia con restaurantes de las Américas, el Reino Unido, Europa y Australia. Tienes un trabajo de nivel agencia sin pagar la agencia."],
+      ["¿Cómo puede costar menos que una agencia?", "Trabajas con una sola persona, no con un equipo de ejecutivos de cuenta, y trabajo a distancia con restaurantes de Norteamérica, el Reino Unido, Europa y Australia. Tienes un trabajo de nivel agencia sin pagar los gastos de una agencia."],
       ["¿Cuánto tarda?", "Presencia tarda 2–3 semanas, Casa Llena 4–5 e Insignia 7–9. ¿Lo necesitas antes? La entrega express cuesta 25% más."],
-      ["¿Cómo funciona trabajar a distancia?", "Una videollamada de inicio, revisiones de diseño en pantalla y novedades por WhatsApp o correo, en horarios que se acomodan a tu zona horaria. Pagas en tu propia moneda, con tarjeta o transferencia internacional."],
+      ["¿Cómo funciona trabajar a distancia?", "Una videollamada de inicio, revisiones de diseño en pantalla y novedades por WhatsApp o correo, en horarios que se acomodan a tu zona horaria. Pagas en tu propia moneda (dólares, euros, libras, dólares canadienses o australianos, pesos mexicanos y la mayoría de las demás) con tarjeta o transferencia bancaria."],
       ["¿Tengo que salir de las apps de delivery?", "No. Quédate en ellas para que te descubran. El trabajo de la web es llevar a tus clientes frecuentes a pedirte directo, donde te quedas con el 15–30% que se llevaría la app."],
-      ["¿Funciona con mi sistema de reservas o de caja?", "Normalmente sí. Puedo enlazar o integrar el sistema que ya usas (OpenTable, Resy, SevenRooms, Square, Toast y otros), o construir reservas y pedidos dentro de la web. Dime qué usas y te lo confirmo antes de que pagues."],
+      ["¿Funciona con mi sistema de reservas o de caja?", "Normalmente sí. Puedo enlazar o integrar el sistema de reservas, pedidos o caja que ya usas, o construir reservas y pedidos dentro de la web. Dime qué usas y te lo confirmo antes de que pagues."],
       ["¿Qué necesito traer?", "Tu logo, tu menú y algunas fotos. ¿No tienes buenas fotos? Te mando una lista de tomas para hacer con el celular o pasarle a un fotógrafo local. ¿No tienes logo? Añade Identidad de marca. La redacción ya viene en Casa Llena e Insignia."],
       ["¿El hosting está incluido?", `Sí, durante los meses de cuidado que trae tu paquete. Después, el cuidado empieza en ${x.basic} al mes. O puedes no tener plan y pagar ${x.rate} la hora por cambios.`],
       ["¿Puedo actualizar el menú yo mismo?", "Sí. Todos los paquetes incluyen un panel sencillo para cambiar platos, precios, fotos y horarios desde tu celular."],
-      ["¿Los precios incluyen impuestos?", x.bo ? "No. Los precios no incluyen IVA (factura), comisiones de pasarelas de pago ni las tarifas de Meta por mensaje de WhatsApp." : "No. Los precios no incluyen IVA ni otros impuestos que correspondan, ni las comisiones de la pasarela de pago."],
+      ["¿Los precios incluyen impuestos?", "No. Los precios no incluyen IVA ni otros impuestos que correspondan, ni las comisiones de la pasarela de pago."],
       ["¿Y si necesito algo que no está en la lista?", "Sistemas, apps e integraciones especiales se cotizan aparte, como RestoBar OS, el sistema para restaurantes que construí. Cuéntame qué necesitas y armo un plan."],
     ],
 
     finalTitle: "Cada semana sin ella, <em>las apps se quedan con tu margen.</em>",
     finalText: (s) => `Tomo solo ${s} proyectos nuevos al mes, para dar a cada uno toda mi atención. Escríbeme y te digo con honestidad qué paquete te conviene, aunque sea el más chico.`,
     finalBtn: "Reserva tu lugar por WhatsApp", finalMsg: "¡Hola Marvz! 👋 Quiero reservar un lugar. ¿Me ayudas a elegir un paquete para mi restaurante?",
-    fine: (x) => `Precios en ${x.cur} para ${x.market}${x.bo ? " y no incluyen IVA (factura)" : " y no incluyen IVA ni otros impuestos que correspondan"}. No incluyen comisiones de pasarelas de pago ni las tarifas de Meta por mensaje de WhatsApp.${x.bo ? " Los montos en US$ son aproximados y siguen el tipo de cambio." : ""} Fuentes: comensales que revisan la web, encuesta de MGH a 1.101 adultos en EE. UU.; comisiones de delivery, planes publicados de DoorDash y Uber Eats (2026); anticipos y reservas que no llegan, OpenTable; márgenes de restaurantes, referencias de la industria en EE. UU. 2026; precios de webs propias, plataformas y agencias, tarifas publicadas en 2026.`,
+    fine: (x) => `Precios en ${x.cur} para ${x.market}. No incluyen IVA ni otros impuestos que correspondan, comisiones de la pasarela de pago ni tarifas de mensajes de WhatsApp. Fuentes: una encuesta a 1.101 comensales en EE. UU.; planes de comisión publicados por las apps de delivery en 2026; datos de reservas que no llegan de plataformas de reservas; referencias de márgenes de restaurantes 2026; precios publicados en 2026 de constructores de webs, plataformas para restaurantes y agencias.`,
     view: "Ver",
-    waHead: "¡Hola Marvz! 👋", waWant: "*Quiero cotizar este proyecto:*", waUsd: "aprox.", waMarket: "Precios para",
+    waHead: "¡Hola Marvz! 👋", waWant: "*Quiero cotizar este proyecto:*", waMarket: "Precios para",
   },
 };
 
@@ -380,7 +375,6 @@ const pAddon = (id) => ADDONS.find((a) => a.id === id);
 const pCare = (id) => CARE.find((c) => c.id === id);
 const pPkg = (id) => PACKAGES.find((b) => b.id === id);
 const mk = () => MARKETS[P.mkt];
-const offered = (a) => !a.only || a.only.includes(P.mkt);
 const WA_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
 
 /* ---------- Money ---------- */
@@ -392,22 +386,19 @@ function nice(v, monthly) {
   if (v < 10000) return Math.round(v / 100) * 100 - 10;
   return Math.round(v / 1000) * 1000 - 100;
 }
-// [US$, Bs] → the price in the current market's currency.
-function pv(pair, monthly) {
-  if (!pair) return 0;
-  if (P.mkt === "BO") return pair[1];
-  return mk().f === 1 ? pair[0] : nice(pair[0] * mk().f, monthly);
+// US$ → the price in the current market's currency.
+function pv(usd, monthly) {
+  if (!usd) return 0;
+  return mk().f === 1 ? usd : nice(usd * mk().f, monthly);
 }
 // Rounded to 2 significant figures: for comparison ranges and calculator sliders.
 const round2 = (v) => { if (v <= 0) return 0; const p = Math.pow(10, Math.max(0, Math.floor(Math.log10(v)) - 1)); return Math.round(v / p) * p; };
-const scaleF = () => (P.mkt === "BO" ? mk().calc : mk().f);
+const scaleF = () => mk().f;
 
 function money(v, mkt = P.mkt) {
   const m = MARKETS[mkt];
   return m.sym + Math.round(v).toLocaleString(lang === "es" ? "es-BO" : "en-US");
 }
-// Bolivian visitors also see an approximate US$ total.
-const altMoney = (v) => (P.mkt === "BO" ? money(v / PRICING.fx, "US") : "");
 const wa = (text) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
 
 function pkgPrice(b) { return b.price[P.mkt]; }
@@ -433,7 +424,6 @@ function detectMarket() {
   } catch (e) {}
   let tz = "";
   try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-  if (tz === "America/La_Paz") return "BO";
   if (tz === "Europe/London") return "UK";
   if (tz.startsWith("Australia/")) return "AU";
   if (/^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana)$/.test(tz)) return "MX";
@@ -442,7 +432,7 @@ function detectMarket() {
   if (/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Juneau|Sitka|Nome|Adak|Menominee|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+)|Pacific\/Honolulu)$/.test(tz)) return "US";
   for (const l of navigator.languages || [navigator.language || ""]) {
     const cc = (l.split("-")[1] || "").toUpperCase();
-    if (cc === "BO" || cc === "US" || cc === "CA" || cc === "MX" || cc === "AU") return cc;
+    if (cc === "US" || cc === "CA" || cc === "MX" || cc === "AU") return cc;
     if (cc === "GB") return "UK";
     if (EU_CC.includes(cc)) return "EU";
   }
@@ -452,7 +442,6 @@ function setMarket(id) {
   if (!MARKETS[id] || id === P.mkt) return;
   P.mkt = id;
   P.calc = null;
-  for (const a of ADDONS) if (!offered(a)) P.sel[a.id] = 0;
   try { localStorage.setItem("marvz-market", id); } catch (e) {}
   track("Market Switch", { to: id });
   renderPricing();
@@ -545,12 +534,12 @@ function renderShell() {
     ${head("guarHead", pt("gEyebrow"), pt("gTitle"), pt("gSub"))}
     <ul class="guars">${guars.map(([h, p, note], i) => `<li class="reveal${i === 2 ? " guars__star" : ""}"><span class="guars__n mono">0${i + 1}</span><strong>${h}</strong><p>${p}</p>${note ? `<small>${note}</small>` : ""}</li>`).join("")}</ul>
 
-    ${P.mkt === "BO" ? "" : `${head("", pt("cmpEyebrow"), pt("cmpTitle"))}
+    ${head("", pt("cmpEyebrow"), pt("cmpTitle"))}
     <div class="cmp-wrap reveal"><table class="cmp">
       <thead><tr>${cols.map((h, i) => `<th scope="col"${i === 4 ? ' class="is-us"' : ""}>${h}</th>`).join("")}</tr></thead>
       <tbody>${rows.map((r) => `<tr><th scope="row" class="mono">${r[0]}</th>${r.slice(1).map((v, i) => `<td${i === 3 ? ' class="is-us"' : ""}>${v}</td>`).join("")}</tr>`).join("")}</tbody>
     </table></div>
-    <p class="cmp__note">${pt("cmpNote")}</p>`}
+    <p class="cmp__note">${pt("cmpNote")}</p>
 
     ${head("", pt("howEyebrow"), pt("howTitle"))}
     <ol class="how">${pt("how").map(([h, p], i) => `<li class="reveal"><span class="how__n">0${i + 1}</span><strong>${h}</strong><p>${p}</p></li>`).join("")}</ol>
@@ -583,7 +572,6 @@ function renderShell() {
         <div class="quote__total">
           <span class="mono">${pt("total")}</span>
           <b id="qTotal"></b>
-          <small id="qOneAlt"></small>
           <small id="qDeposit"></small>
         </div>
         <a class="btn btn--wa" id="qWa" href="#" target="_blank" rel="noopener">${WA_ICON}<span>${pt("send")}</span></a>
@@ -596,7 +584,7 @@ function renderShell() {
     </div>
 
     ${head("", pt("faqEyebrow"), pt("faqTitle"))}
-    <div class="faq">${pt("faq")({ basic: money(pv(pCare("basic").price, true)), rate: money(pv(PRICING.rate, true)), bo: P.mkt === "BO" }).map(([q, a]) => `<details class="reveal"><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
+    <div class="faq">${pt("faq")({ basic: money(pv(pCare("basic").price, true)), rate: money(pv(PRICING.rate, true)) }).map(([q, a]) => `<details class="reveal"><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
 
     <section class="pfinal reveal">
       <div>
@@ -605,7 +593,7 @@ function renderShell() {
       </div>
       <a class="btn btn--wa" id="pHelp" href="${wa(pt("finalMsg"))}" target="_blank" rel="noopener">${WA_ICON}<span>${pt("finalBtn")}</span></a>
     </section>
-    <p class="pricing__fine">${pt("fine")({ cur: CUR_NAME[mk().cur][lang], market: mk()[lang], bo: P.mkt === "BO" })}</p>
+    <p class="pricing__fine">${pt("fine")({ cur: CUR_NAME[mk().cur][lang], market: mk()[lang] })}</p>
 
     <div class="quote-dock" aria-hidden="true">
       <div><small class="mono">${pt("quote")}</small><b id="qDock"></b></div>
@@ -663,7 +651,7 @@ function addonPrice(a) {
 
 function renderAddons() {
   const inPkg = P.pkg ? pPkg(P.pkg).items : {};
-  const list = ADDONS.filter(offered);
+  const list = ADDONS;
   const shown = list.filter((a) => P.cat === "all" || a.cat === P.cat || (P.cat === "popular" && a.popular));
   $("#pGrid").innerHTML = shown.map((a) => {
     const [name, line] = a[lang];
@@ -744,8 +732,6 @@ function renderQuote() {
     (lines.length < 2 && !P.pkg ? `<li class="qline__empty">${pt("empty")}</li>` : "");
   $("#qOne").textContent = money(one);
   $("#qTotal").textContent = money(one);
-  $("#qOneAlt").textContent = P.mkt === "BO" ? "≈ " + altMoney(one) : "";
-  $("#qOneAlt").hidden = P.mkt !== "BO";
   $("#qMo").innerHTML = mo ? `${money(mo)}<small>${pt("mo")}${startMo ? " · " + pt("fromMonth")(startMo) : ""}</small>` : "—";
   $("#qDeposit").textContent = `${pt("deposit")}: ${money(P.plan === 2 ? one * 0.5 : one * 0.4)}`;
   $("#qRush").setAttribute("aria-checked", String(P.rush));
@@ -762,7 +748,7 @@ function quoteText() {
     (l.v != null && l.m ? ` + ${money(l.m)}${pt("mo")}` : ""));
   return [
     pt("waHead"), pt("waWant"), "", ...rows, "",
-    `*${pt("oneTime")}:* ${money(one)}${P.mkt === "BO" ? ` (${pt("waUsd")} ${altMoney(one)})` : ""}`,
+    `*${pt("oneTime")}:* ${money(one)}`,
     mo ? `*${pt("monthly")}:* ${money(mo)}${pt("mo")}${startMo ? ` (${pt("fromMonth")(startMo)})` : ""}` : null,
     `*${pt("payment")}:* ${P.plan === 2 ? pt("plan2") : pt("plan3")}`,
     `*${pt("waMarket")}:* ${mk()[lang]} (${mk().sym.trim()})`,

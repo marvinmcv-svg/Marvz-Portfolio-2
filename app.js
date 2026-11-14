@@ -17,6 +17,123 @@ const CASE_STUDIES = ["haras-la-alhambra", "fogo-de-chao", "restobar-os"];
 
 const PROJECTS = [
   {
+    slug: "rosario-travel", name: "Rosario Travel", sector: "Travel · Hospitality", type: "Website + Booking",
+    url: "https://rosario-travel.vercel.app/",
+    tagline: "Journeys through the Andes.",
+    desc: "A travel agency site for private journeys to the Salar de Uyuni, Lake Titicaca, Machu Picchu, Patagonia and beyond. A scroll-driven film follows the route, journeys are bookable with live departures, “Spin the Andes” hands out promo codes, and Rosario AI plans trips in six languages. The team runs bookings, hotel stays and leads from its own portal.",
+    langs: "EN · ES · PT · FR · DE · 中文", tags: ["Booking engine", "AI concierge", "6 languages", "Team portal", "Scroll film"],
+    es: {
+      sector: "Turismo · Hotelería", type: "Sitio web + reservas",
+      tagline: "Viajes por los Andes.",
+      desc: "Un sitio para una agencia de viajes privados al Salar de Uyuni, el Lago Titicaca, Machu Picchu, la Patagonia y más. Un video que avanza con el scroll sigue la ruta, los viajes se reservan con salidas en vivo, “Gira los Andes” entrega códigos de descuento y Rosario AI arma viajes en seis idiomas. El equipo gestiona reservas, estadías de hotel y contactos desde su propio portal.",
+      langs: "EN · ES · PT · FR · DE · 中文", tags: ["Motor de reservas", "Concierge con IA", "6 idiomas", "Portal del equipo", "Video con scroll"],
+    },
+  },
+  {
+    slug: "hoteles-rosario", name: "Hoteles Rosario", sector: "Hospitality", type: "Website + Booking",
+    url: "https://rosario-hotels.vercel.app/",
+    tagline: "Four houses on the roof of the Andes.",
+    desc: "A site for four handcrafted hotels on Lake Titicaca, in Uyuni and in La Paz. Guests check live availability and prices and book online or on WhatsApp, Rosar-IA answers questions as an AI concierge, and staff manage bookings, arrivals and an occupancy calendar from an admin panel.",
+    langs: "English · Spanish", tags: ["Hotel booking", "AI concierge", "Admin panel", "Bilingual", "Motion"],
+    es: {
+      sector: "Hotelería", type: "Sitio web + reservas",
+      tagline: "Cuatro casas en el techo de los Andes.",
+      desc: "Un sitio para cuatro hoteles hechos a mano en el Lago Titicaca, Uyuni y La Paz. Los huéspedes ven disponibilidad y precios en vivo y reservan en línea o por WhatsApp, Rosar-IA responde como concierge con IA, y el personal gestiona reservas, llegadas y un calendario de ocupación desde un panel de administración.",
+      langs: "Inglés · Español", tags: ["Reservas de hotel", "Concierge con IA", "Panel de administración", "Bilingüe", "Animación"],
+    },
+  },
+  {
+    slug: "ame-coffee", name: "AMÉ Specialty Coffee", sector: "Food · Café & bar", type: "Website",
+    url: "https://ame-coffee-2.vercel.app/",
+    tagline: "Love, laugh and live.",
+    desc: "A one-page site for a specialty coffee shop and cocktail bar in Santa Cruz. As you scroll, a 3D cappuccino is made in front of you, from falling beans to latte art. Every drink on the bar menu pours with liquid physics, tables are booked through a WhatsApp flow, and Amel-IA answers as the virtual host.",
+    langs: "Spanish", tags: ["3D scroll story", "WhatsApp bookings", "AI host", "Interactive menu"],
+    es: {
+      sector: "Gastronomía · Café y bar", type: "Sitio web",
+      tagline: "Ama, ríe y vive.",
+      desc: "Un sitio de una página para una cafetería de especialidad y coctelería en Santa Cruz. Al hacer scroll se prepara un cappuccino en 3D frente a ti, desde los granos que caen hasta el arte latte. Cada bebida de la barra se sirve con física de líquidos, las mesas se reservan por WhatsApp y Amel-IA atiende como anfitriona virtual.",
+      langs: "Español", tags: ["Historia 3D con scroll", "Reservas por WhatsApp", "Anfitriona con IA", "Menú interactivo"],
+    },
+  },
+  {
+    slug: "coded", name: "Coded", sector: "Education · Travel", type: "Website",
+    url: "https://coded-five.vercel.app/es",
+    tagline: "The world is the classroom.",
+    desc: "A bilingual site for a borderless STEAM school that takes 11 to 17-year-olds to Orlando, the UK and Tokyo for hands-on tech programs. Families and schools compare programs and upcoming cohorts, read the safety model and book a call, and Cody, an AI assistant, answers their questions.",
+    langs: "Spanish · English", tags: ["Programs & cohorts", "AI assistant", "Bilingual", "Lead generation"],
+    es: {
+      sector: "Educación · Viajes", type: "Sitio web",
+      tagline: "El mundo es el aula.",
+      desc: "Un sitio bilingüe para una escuela STEAM sin fronteras que lleva a jóvenes de 11 a 17 años a Orlando, el Reino Unido y Tokio a programas prácticos de tecnología. Familias y colegios comparan programas y próximas cohortes, conocen el modelo de seguridad y agendan una llamada, y Cody, un asistente con IA, responde sus preguntas.",
+      langs: "Español · Inglés", tags: ["Programas y cohortes", "Asistente con IA", "Bilingüe", "Captación de clientes"],
+    },
+  },
+  {
+    slug: "haciendas-urucu", name: "Haciendas Urucú", sector: "Agribusiness", type: "Website",
+    url: "https://haciendas-urucu.vercel.app/es/",
+    tagline: "Bolivia's productive zebu.",
+    desc: "A site for a Nelore, Nelore Mocho and Sindi cattle breeder in eastern Bolivia. It shows the herd, award-winning genetics and field results, lists upcoming auctions and shows, and connects buyers on WhatsApp or with Marvin, an AI assistant that knows every animal on the site.",
+    langs: "Spanish · English · Portuguese", tags: ["Herd catalog", "AI assistant", "3 languages", "WhatsApp concierge"],
+    es: {
+      sector: "Agroganadería", type: "Sitio web",
+      tagline: "El cebú productivo de Bolivia.",
+      desc: "Un sitio para un criador de ganado Nelore, Nelore Mocho y Sindi del oriente boliviano. Muestra el plantel, la genética premiada y los resultados de campo, lista los próximos remates y ferias, y conecta a los compradores por WhatsApp o con Marvin, un asistente con IA que conoce cada animal del sitio.",
+      langs: "Español · Inglés · Portugués", tags: ["Catálogo del plantel", "Asistente con IA", "3 idiomas", "Concierge por WhatsApp"],
+    },
+  },
+  {
+    slug: "ventura-mall", name: "Ventura Mall", sector: "Retail · Shopping center", type: "Website",
+    url: "https://ventura-mall.vercel.app/",
+    tagline: "Live it big.",
+    desc: "A one-page site for a shopping mall in Equipetrol Norte, Santa Cruz. About 18,000 WebGL particles spell VENTURA and scatter into a galaxy as you scroll. Below that, visitors browse a searchable store directory, the food court and experiences, and see whether the mall is open right now.",
+    langs: "Spanish", tags: ["WebGL", "Store directory", "Scroll motion", "Opening hours"],
+    es: {
+      sector: "Retail · Centro comercial", type: "Sitio web",
+      tagline: "Vívilo en grande.",
+      desc: "Un sitio de una página para un centro comercial en Equipetrol Norte, Santa Cruz. Unas 18.000 partículas WebGL forman la palabra VENTURA y se dispersan en una galaxia al hacer scroll. Más abajo, el visitante recorre un directorio de tiendas con buscador, la gastronomía y las experiencias, y ve si el mall está abierto ahora.",
+      langs: "Español", tags: ["WebGL", "Directorio de tiendas", "Animación con scroll", "Horarios"],
+    },
+  },
+  {
+    slug: "sarumadi", name: "Sarumadi", sector: "Hardware · E-commerce", type: "Online store",
+    url: "https://sarumadi-srl.vercel.app/",
+    tagline: "A world of solutions.",
+    desc: "An online store for a tools and hardware importer in Santa Cruz carrying Truper, Pretul, Volteck and more. Shoppers search 500 products by department and brand, send their cart as an order on WhatsApp or book a showroom visit, and an AI assistant finds the right product from a plain description of the job.",
+    langs: "Spanish", tags: ["E-commerce", "500 products", "AI shopping assistant", "WhatsApp orders"],
+    es: {
+      sector: "Ferretería · E-commerce", type: "Tienda en línea",
+      tagline: "Un mundo de soluciones.",
+      desc: "Una tienda en línea para un importador de herramientas y ferretería de Santa Cruz con Truper, Pretul, Volteck y más. Los clientes buscan entre 500 productos por departamento y marca, envían el carrito como pedido por WhatsApp o reservan una visita al showroom, y un asistente con IA encuentra el producto indicado a partir de una descripción del trabajo.",
+      langs: "Español", tags: ["E-commerce", "500 productos", "Asistente de compras con IA", "Pedidos por WhatsApp"],
+    },
+  },
+  {
+    slug: "bencar", name: "Bencar", sector: "Tech retail · E-commerce", type: "Online store",
+    url: "https://bencar-store.vercel.app/",
+    tagline: "Apple products and more.",
+    desc: "A premium online store for an Apple and Anker reseller. A 3D logo opens the site, then the iPhone plays as you scroll. Product pages turn through every angle and colour, the bag sends the order to WhatsApp with totals in dollars and bolivianos, and Kleber, an AI receptionist, answers from the catalog.",
+    langs: "Spanish", tags: ["E-commerce", "3D & scroll motion", "AI receptionist", "WhatsApp checkout"],
+    es: {
+      sector: "Tecnología · E-commerce", type: "Tienda en línea",
+      tagline: "Productos Apple y más.",
+      desc: "Una tienda en línea premium para un revendedor de Apple y Anker. Un logo en 3D abre el sitio y luego el iPhone se reproduce al hacer scroll. Las fichas de producto giran por cada ángulo y color, la bolsa envía el pedido por WhatsApp con totales en dólares y bolivianos, y Kleber, un recepcionista con IA, responde desde el catálogo.",
+      langs: "Español", tags: ["E-commerce", "Animación 3D y scroll", "Recepcionista con IA", "Compra por WhatsApp"],
+    },
+  },
+  {
+    slug: "isotek", name: "ISOTEK LATAM", sector: "Industrial engineering", type: "Website",
+    url: "https://isotek-amber.vercel.app/es",
+    tagline: "One supplier. Turnkey EPC projects.",
+    desc: "A bilingual site for an industrial engineering, procurement and construction company working across Latin America: motor control centers, low and medium voltage, instrumentation and metal fabrication. The whole site is drawn like a single-line electrical diagram, and the team updates projects and news from its own content studio.",
+    langs: "Spanish · English", tags: ["B2B", "Project portfolio", "CMS", "Bilingual", "Art direction"],
+    es: {
+      sector: "Ingeniería industrial", type: "Sitio web",
+      tagline: "Un solo proveedor. Proyectos EPC llave en mano.",
+      desc: "Un sitio bilingüe para una empresa de ingeniería, procura y construcción industrial que trabaja en Latinoamérica: centros de control de motores, baja y media tensión, instrumentación y fabricación metalmecánica. Todo el sitio está dibujado como un diagrama unifilar eléctrico, y el equipo actualiza proyectos y novedades desde su propio gestor de contenido.",
+      langs: "Español · Inglés", tags: ["B2B", "Portafolio de proyectos", "CMS", "Bilingüe", "Dirección de arte"],
+    },
+  },
+  {
     slug: "haras-la-alhambra", name: "Haras La Alhambra", sector: "Equestrian", type: "Website",
     url: "https://haras-la-alhambra.vercel.app/",
     tagline: "Raised with patience. Selected with rigor.",
@@ -265,6 +382,9 @@ const EXTRAS = [
 const TICKER = [
   { en: `${PROJECTS.length} projects live and counting`, es: `${PROJECTS.length} proyectos en línea y contando` },
   { en: "Now booking projects for the new year", es: "Agenda abierta para proyectos del nuevo año" },
+  { en: "Hoteles Rosario takes bookings with live availability", es: "Hoteles Rosario recibe reservas con disponibilidad en vivo" },
+  { en: "Rosario Travel plans journeys through the Andes in 6 languages", es: "Rosario Travel planifica viajes por los Andes en 6 idiomas" },
+  { en: "Sarumadi's AI assistant finds the right tool among 500 products", es: "El asistente con IA de Sarumadi encuentra la herramienta indicada entre 500 productos" },
   { en: "FuerzaFlow ships in 6 languages", es: "FuerzaFlow está disponible en 6 idiomas" },
   { en: "SCCS SIS search answers in under 72 ms", es: "La búsqueda de SCCS SIS responde en menos de 72 ms" },
   { en: "Fogo de Chão Ventura Sur takes reservations in 6 languages", es: "Fogo de Chão Ventura Sur recibe reservas en 6 idiomas" },
@@ -321,13 +441,13 @@ const loc = (p) => (lang === "es" && p.es ? { ...p, ...p.es } : p);
 function groupKey(p) {
   const s = p.sector.toLowerCase();
   if (s.includes("education")) return "Education";
-  if (s.includes("saas") || s.includes("ai") || s.includes("marketplace") || s.includes("wellness")) return "Apps & SaaS";
+  if (s.includes("saas") || /\bai\b/.test(s) || s.includes("marketplace") || s.includes("wellness")) return "Apps & SaaS";
   if (s.includes("hospitality") || s.includes("food")) return "Food & Hospitality";
   if (s.includes("personal")) return "Portfolios";
   return "Brands & Business";
 }
 const GROUP_ORDER = ["Apps & SaaS", "Education", "Food & Hospitality", "Brands & Business", "Portfolios"];
-// Number projects in index order so 01–17 reads top to bottom.
+// Number projects in index order so 01, 02, 03… reads top to bottom.
 PROJECTS.map((p, k) => [GROUP_ORDER.indexOf(groupKey(p)), k, p]).sort((a, b) => a[0] - b[0] || a[1] - b[1])
   .forEach(([, , p], i) => (p.i = i));
 PROJECTS.sort((a, b) => a.i - b.i);
@@ -380,7 +500,9 @@ function buildTicker() {
 /* ---------- Infinite canvas ---------- */
 const stage = $("#stage");
 const world = $("#world");
-const COLS = 6, ROWS = 3;
+// Enough columns for every project plus at least one "your project" tile. Odd columns sit
+// half a row lower, so the count stays even to keep that pattern across the wrap-around.
+const ROWS = 3, COLS = 2 * Math.ceil((PROJECTS.length + 1) / (2 * ROWS));
 let slots = [];      // [{p|null, x, y}]
 let tiles = [];      // [{el, slot, ci, cj}]
 let L = {};          // layout metrics
@@ -401,9 +523,16 @@ function layout() {
   slots = [];
   for (let c = 0; c < COLS; c++)
     for (let r = 0; r < ROWS; r++) slots.push({ x: c * cw, y: r * rh + (c % 2 ? rh / 2 : 0) });
-  // Spread projects so neighbours vary; the spare slot becomes a "your project" tile.
-  const order = [0, 9, 3, 1, 10, 4, 7, 13, 5, 2, 11, 6, 14, 8, 12, 16, 15];
-  slots.forEach((s, k) => (s.p = k < order.length ? PROJECTS[order[k]] : null));
+  // Spread projects so neighbours vary: stepping through the index order puts projects from
+  // different groups side by side. Spare slots become evenly spaced "your project" tiles.
+  const n = PROJECTS.length, gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  let step = 7;
+  while (gcd(step, n) !== 1) step++;
+  const order = PROJECTS.map((_, k) => (k * step) % n);
+  const spare = slots.length - n;
+  const cta = new Set(Array.from({ length: spare }, (_, j) => Math.floor(((j + 0.5) * slots.length) / spare)));
+  let next = 0;
+  slots.forEach((s, k) => (s.p = cta.has(k) ? null : PROJECTS[order[next++]]));
 
   world.innerHTML = "";
   tiles = [];

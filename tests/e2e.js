@@ -59,7 +59,7 @@ async function run(browser, [dev, opts]) {
   // Canvas tiles render with loaded images.
   const tileImgs = await page.evaluate(() => [...document.querySelectorAll(".tile img")].slice(0, 18)
     .every((i) => i.complete && i.naturalWidth > 0 || i.loading === "lazy"));
-  check(dev, "canvas tiles render", (await page.locator(".tile").count()) > 17 && tileImgs);
+  check(dev, "canvas tiles render", (await page.locator(".tile").count()) > 26 && tileImgs);
 
   // Drag the canvas and confirm it moves.
   const before = await page.locator(".tile").first().getAttribute("style");
@@ -105,7 +105,7 @@ async function run(browser, [dev, opts]) {
 
   // List view.
   await tap(page.locator("[data-view-toggle]"));
-  check(dev, "list view shows all projects", (await page.locator("#listGrid .card").count()) === 17);
+  check(dev, "list view shows all projects", (await page.locator("#listGrid .card").count()) === 26);
   await page.screenshot({ path: `${SHOTS}/${dev}-3-list.png` });
   await page.locator("#listGrid .card").nth(16).scrollIntoViewIfNeeded();
   await tap(page.locator("#listGrid .card").nth(16));

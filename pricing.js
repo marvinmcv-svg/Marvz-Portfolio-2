@@ -114,7 +114,7 @@ const PACKAGES = [
 ];
 
 // Clients whose live work is in the portfolio.
-const CLIENTS = ["Fogo de Chão", "Helibol", "SPC Impresores", "Haras La Alhambra", "Santa Cruz Cooperative School", "Don Corte Fino", "ACS Calvert", "FiruWalk"];
+const CLIENTS = ["Hoteles Rosario", "Fogo de Chão", "Ventura Mall", "Helibol", "Rosario Travel", "SPC Impresores", "Haras La Alhambra", "ISOTEK LATAM", "Santa Cruz Cooperative School", "Haciendas Urucú", "Don Corte Fino", "Coded", "Sarumadi", "ACS Calvert", "AMÉ Specialty Coffee", "Bencar", "FiruWalk"];
 
 const PT = {
   en: {
@@ -122,7 +122,7 @@ const PT = {
     title: "Your next customer is <em>already looking for you.</em>",
     lead: "Get a website that turns them into WhatsApp messages. One fixed price in bolivianos, and one person who builds it from the first call to launch day.",
     ctaPkgs: "See the packages", ctaBuild: "Build your own",
-    stats: [["17", "live projects"], ["2–9", "weeks to launch"], ["6", "languages on one site"], ["1", "person, start to finish"]],
+    stats: [[String(PROJECTS.length), "live projects"], ["2–9", "weeks to launch"], ["6", "languages on one site"], ["1", "person, start to finish"]],
     trusted: "Trusted by",
     pkgEyebrow: "Packages", pkgTitle: "Pick a package. <em>Launch in weeks.</em>",
     pkgSub: "Each package costs less than buying its parts one by one.",
@@ -174,7 +174,7 @@ const PT = {
     title: "Tu próximo cliente <em>ya te está buscando.</em>",
     lead: "Ten una web que lo convierta en un mensaje de WhatsApp. Un precio fijo en bolivianos y una sola persona que la construye desde la primera llamada hasta el lanzamiento.",
     ctaPkgs: "Ver los paquetes", ctaBuild: "Arma el tuyo",
-    stats: [["17", "proyectos en línea"], ["2–9", "semanas al lanzamiento"], ["6", "idiomas en un solo sitio"], ["1", "persona, de principio a fin"]],
+    stats: [[String(PROJECTS.length), "proyectos en línea"], ["2–9", "semanas al lanzamiento"], ["6", "idiomas en un solo sitio"], ["1", "persona, de principio a fin"]],
     trusted: "Confían en mí",
     pkgEyebrow: "Paquetes", pkgTitle: "Elige un paquete. <em>Lanza en semanas.</em>",
     pkgSub: "Cada paquete cuesta menos que comprar sus partes por separado.",

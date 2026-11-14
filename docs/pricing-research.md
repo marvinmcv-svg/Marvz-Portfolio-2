@@ -1,6 +1,6 @@
 # Pricing research: US, Canada, Mexico, UK, Europe and Australia (November 2026)
 
-This is the reasoning behind the prices in `pricing.js`. The goal: priced above a typical freelancer and well below an agency, with an offer stacked so the restaurant feels it would be silly to say no.
+This is the reasoning behind the prices in `pricing.js`. The market research used restaurants as the benchmark, but the page itself speaks to every client type in the portfolio: hotels, restaurants, travel agencies, schools, shops, industry and personal brands. The goal: priced above a typical freelancer and well below an agency, with an offer stacked so the restaurant feels it would be silly to say no.
 
 ## What the market charges
 

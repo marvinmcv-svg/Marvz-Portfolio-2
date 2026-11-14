@@ -22,7 +22,7 @@ Everything lives at the top of `app.js`:
 - `TICKER`: the scrolling news line at the bottom, in English and Spanish.
 - `UI`: other interface text that the script writes, including the WhatsApp message wording.
 
-The Pricing page is built by `pricing.js` (styles in `pricing.css`). It's a restaurant-first sales page with prices for six markets: the United States, Canada, Mexico, the United Kingdom, Europe (euro) and Australia. Prices follow each market, never bolivianos: visitors from anywhere else, Bolivia included, see US$. Visitors get their market from their time zone or browser language, can switch it, and the choice is remembered. `?market=uk` (or `us`, `ca`, `mx`, `eu`, `au`) opens a market directly, which is handy for ads. The research behind the prices is in `docs/pricing-research.md`. Everything you'd edit is at the top of `pricing.js`:
+The Pricing page is built by `pricing.js` (styles in `pricing.css`). It's a sales page for any business that takes bookings, orders, enrolments or enquiries (hotels, restaurants, travel agencies, schools, shops and more), with prices for six markets: the United States, Canada, Mexico, the United Kingdom, Europe (euro) and Australia. Prices follow each market, never bolivianos: visitors from anywhere else, Bolivia included, see US$. Visitors get their market from their time zone or browser language, can switch it, and the choice is remembered. `?market=uk` (or `us`, `ca`, `mx`, `eu`, `au`) opens a market directly, which is handy for ads. The research behind the prices is in `docs/pricing-research.md`. Everything you'd edit is at the top of `pricing.js`:
 
 - `PRICING`: the base site and hourly rate in US$, and `slots`, the number of new projects you take each month (said in the final call to action).
 - `MARKETS`: each market's currency and its factor. US$ prices are multiplied by the factor and rounded to clean numbers.
@@ -48,7 +48,7 @@ This rewrites the structured data and the crawlable project list in `index.html`
 - A project index grouped by sector. Hovering a project highlights its tile, and clicking flies the canvas to it.
 - A project drawer with prev/next buttons and deep links (`/#helibol`).
 - A four-step "Start a project" funnel (what you need, details, about you, send). A phone mock-up previews the WhatsApp message live, and the last step opens WhatsApp with the message ready to send. A floating WhatsApp button opens the funnel too.
-- A Pricing page (also at `/#pricing`) built to sell to restaurants: the problem in numbers, a calculator of what delivery apps cost, three packages with bonuses and savings, four guarantees, a comparison with the alternatives, how it works, build your own with monthly care plans, a live quote in the visitor's currency that goes to WhatsApp, an FAQ, and a "claim a spot" button.
+- A Pricing page (also at `/#pricing`) built to sell: the problem in numbers, a calculator of what middlemen (apps, booking sites, marketplaces) cost, three packages with bonuses and savings, four guarantees, a comparison with the alternatives, how it works, build your own with monthly care plans, a live quote in the visitor's currency that goes to WhatsApp, an FAQ, and a "claim a spot" button.
 - An About overlay, a news ticker, and a List view.
 - Responsive layout. Animations are reduced when the visitor has `prefers-reduced-motion` turned on.
 

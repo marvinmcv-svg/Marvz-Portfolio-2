@@ -157,7 +157,7 @@ async function run(browser, [dev, opts]) {
   check(dev, "care plan sets the monthly", /US\$ 518/.test(await page.locator("#qMo").textContent()));
   const qtext = new URL(await page.locator("#qWa").getAttribute("href")).searchParams.get("text") || "";
   check(dev, "quote goes to WhatsApp with every line",
-    ["Full House package", "Online booking + no-show protection", "Bonus: Table QR kit", "AI host — US$ 1,290 + US$ 69/mo", "Extra language — US$ 390", "Rush delivery +25%", "Growth Partner", "*One-time:* US$ 9,475", "50% upfront", "*Prices for:* United States (US$)"].every((x) => qtext.includes(x)) &&
+    ["Full House package", "Online booking + no-show protection", "Bonus: QR kit", "AI assistant — US$ 1,290 + US$ 69/mo", "Extra language — US$ 390", "Rush delivery +25%", "Growth Partner", "*One-time:* US$ 9,475", "50% upfront", "*Prices for:* United States (US$)"].every((x) => qtext.includes(x)) &&
     (await page.locator("#qWa").getAttribute("href")).startsWith(`https://wa.me/${PHONE}?`), qtext.slice(0, 60));
   await page.locator("#pMarket").selectOption("UK");
   await page.waitForTimeout(100);
@@ -368,7 +368,7 @@ async function runSpanish(browser, [dev, opts]) {
   await page.waitForTimeout(350);
   await tap(page.locator("[data-pkg='presence']"));
   const pes = new URL(await page.locator("#qWa").getAttribute("href")).searchParams.get("text") || "";
-  check(d, "pricing in Spanish", /llenar mesas/.test(await page.locator("#pricing h2").textContent()) &&
+  check(d, "pricing in Spanish", /traerte clientes/.test(await page.locator("#pricing h2").textContent()) &&
     ["*Quiero cotizar este proyecto:*", "Paquete Presencia — US$ 2.900", "*Pago único:* US$ 2.900", "*Precios para:* Estados Unidos (US$)"].every((x) => pes.includes(x)), pes.slice(0, 80));
   check(d, "Spanish browser in Bolivia is charged in US$", (await page.locator("#pMarket").inputValue()) === "US");
   const pBody = await page.locator("#pricing").evaluate((e) => e.innerText);

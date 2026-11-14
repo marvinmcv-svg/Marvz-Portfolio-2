@@ -298,7 +298,7 @@
   .psec__head { margin-top: 88px; }
   .psec__sub { font-size: 16px; }
   .pglow::before { width: 480px; height: 480px; top: -60px; right: -240px; }
-  .phero__ctas .btn { flex: 1; height: 50px; }
+  .phero__ctas .btn { flex: 1 1 100%; height: auto; min-height: 50px; padding: 12px 20px; white-space: normal; text-align: center; line-height: 1.3; }
   .pstats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; margin-top: 52px; }
   .ptrust { flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 40px; }
   .ptrust__track { width: 100%; }

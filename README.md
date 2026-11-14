@@ -22,14 +22,15 @@ Everything lives at the top of `app.js`:
 - `TICKER`: the scrolling news line at the bottom, in English and Spanish.
 - `UI`: other interface text that the script writes, including the WhatsApp message wording.
 
-The Pricing page is built by `pricing.js` (styles in `pricing.css`). Everything you'd edit is at the top of that file:
+The Pricing page is built by `pricing.js` (styles in `pricing.css`). It's a restaurant-first sales page with prices for seven markets: Bolivia, the United States, Canada, Mexico, the United Kingdom, Europe (euro) and Australia. Visitors get their market from their time zone or browser language, can switch it, and the choice is remembered. `?market=uk` (or `us`, `ca`, `mx`, `eu`, `au`, `bo`) opens a market directly, which is handy for ads. The research behind the prices is in `docs/pricing-research.md`. Everything you'd edit is at the top of `pricing.js`:
 
-- `PRICING`: the base-site price (Bs 3,500) and the exchange rate used for the US$ view. Update the rate every few months.
-- `PACKAGES`: the three packages (Presence, Growth, Flagship): price, delivery time, what's included, the four or five highlights shown on each card, and which case study each one links to.
-- `ADDONS`: every build-your-own add-on, with its price in bolivianos (`monthly` for recurring fees, `qty` for ones that can be added more than once) and one line that sells it. `popular: true` puts it on the "Popular" tab the list opens on.
-- `CARE`: the monthly care plans.
+- `PRICING`: the base site and hourly rate (each as `[US$, Bs]`), the exchange rate for the approximate US$ line Bolivians see, and `slots`, the number of new projects you take each month (said in the final call to action).
+- `MARKETS`: each market's currency and its factor. US$ prices are multiplied by the factor and rounded to clean numbers.
+- `PACKAGES`: Presence, Full House and Flagship: an explicit price for each market, delivery time, what's included, the bonuses, the highlights and which case study each one links to.
+- `ADDONS`: every build-your-own add-on, priced `[US$, Bs]` (`monthly` for recurring fees, `qty` for ones that can be added more than once, `only` to offer one in some markets). `popular: true` puts it on the "Popular" tab.
+- `CARE`: the monthly care plans. `BONUSES`: the free bonuses and what each is worth.
 - `CLIENTS`: the names in the "Trusted by" strip.
-- `PT`: every other line of text on the page (headline, how it works, promises, FAQ), in English and Spanish.
+- `PT`: every other line of text (headline, the problem, the calculator, guarantees, comparison, how it works, FAQ), in English and Spanish.
 
 The "bought separately" price and the savings percentage are worked out from the add-on prices, so they stay correct when you change a price.
 
@@ -47,7 +48,7 @@ This rewrites the structured data and the crawlable project list in `index.html`
 - A project index grouped by sector. Hovering a project highlights its tile, and clicking flies the canvas to it.
 - A project drawer with prev/next buttons and deep links (`/#helibol`).
 - A four-step "Start a project" funnel (what you need, details, about you, send). A phone mock-up previews the WhatsApp message live, and the last step opens WhatsApp with the message ready to send. A floating WhatsApp button opens the funnel too.
-- A Pricing page (also at `/#pricing`) built to sell: a headline and proof, three packages with the recommended one highlighted, how it works, a build-your-own list of add-ons with monthly care plans, a live quote in Bs or US$ that goes to WhatsApp, an FAQ, and a "help me choose" button.
+- A Pricing page (also at `/#pricing`) built to sell to restaurants: the problem in numbers, a calculator of what delivery apps cost, three packages with bonuses and savings, four guarantees, a comparison with the alternatives, how it works, build your own with monthly care plans, a live quote in the visitor's currency that goes to WhatsApp, an FAQ, and a "claim a spot" button.
 - An About overlay, a news ticker, and a List view.
 - Responsive layout. Animations are reduced when the visitor has `prefers-reduced-motion` turned on.
 
@@ -78,7 +79,9 @@ Page views (including each case study page) are counted on every Vercel plan. Th
 | Project Open | A project drawer opens | project |
 | Live Site Click / Case Study Click | A link to the live site or a case study is clicked | project |
 | Pricing Open | The Pricing overlay opens | from (header, hero, list, link, case-study) |
-| Package Chosen / Add-on Added | A package or add-on is picked | package / addon |
+| Package Chosen / Add-on Added | A package or add-on is picked | package, market, from / addon |
+| Calculator Used | The commission calculator is moved for the first time | — |
+| Market Switch | The visitor changes the pricing market | to |
 | Quote WhatsApp / Quote Copied | The pricing quote is sent or copied | package, total |
 | Funnel Open | "Start a project" opens | from |
 | Funnel Step | The visitor reaches step 2, 3 or 4 | step |

@@ -131,30 +131,43 @@ async function run(browser, [dev, opts]) {
   await page.waitForTimeout(350);
   check(dev, "pricing opens from hero", await isOpen("#pricing"));
   const total = () => page.locator("#qTotal").textContent();
-  check(dev, "quote starts at the base site", (await total()) === "Bs 3,500");
-  check(dev, "three packages with savings", (await page.locator(".pkg").count()) === 3 && /Save 31%/.test(await page.locator(".pkg--featured").textContent()));
+  check(dev, "market picked from the browser (United States)", (await page.locator("#pMarket").inputValue()) === "US");
+  check(dev, "quote starts at the base site", (await total()) === "US$ 1,900");
+  check(dev, "three packages with savings and bonuses", (await page.locator(".pkg").count()) === 3 && /Save 46%/.test(await page.locator(".pkg--featured").textContent()) &&
+    (await page.locator(".pkg--featured .pkg__bonus li").count()) === 3);
+  check(dev, "calculator shows the cost of the apps", (await page.locator("#cLost").textContent()) === "US$ 36,000" &&
+    (await page.locator("#cKeep").textContent()) === "US$ 9,504" && /about 8 months/.test(await page.locator("#cPay").textContent()));
+  await page.locator("#cShare").fill("60");
+  check(dev, "calculator follows the sliders", (await page.locator("#cKeep").textContent()) === "US$ 19,008");
+  check(dev, "four guarantees and a comparison", (await page.locator(".guars li").count()) === 4 && (await page.locator(".cmp tbody tr").count()) === 5);
   await page.screenshot({ path: `${SHOTS}/${dev}-9-pricing.png` });
-  await tap(page.locator("[data-pkg='growth']"));
-  check(dev, "choosing Growth loads it into the quote", (await total()) === "Bs 9,900" && (await page.locator("[data-ptog='booking']").count()) === 0);
-  await page.locator("[data-ptog='qr']").scrollIntoViewIfNeeded();
-  await tap(page.locator("[data-ptog='qr']"));
+  await tap(page.locator("[data-pkg='fullhouse']"));
+  check(dev, "choosing Full House loads it into the quote", (await total()) === "US$ 5,900" && (await page.locator("[data-ptog='booking']").count()) === 0);
+  await page.locator("[data-ptog='ai']").scrollIntoViewIfNeeded();
+  await tap(page.locator("[data-ptog='ai']"));
   await page.locator(".addons__more").scrollIntoViewIfNeeded();
   await tap(page.locator(".addons__more"));
   await page.locator("[data-pinc='lang']").scrollIntoViewIfNeeded();
   await tap(page.locator("[data-pinc='lang']"));
-  check(dev, "add-ons add to the total", (await total()) === "Bs 12,500");
+  check(dev, "add-ons add to the total", (await total()) === "US$ 7,580");
   await page.locator("#qRush").scrollIntoViewIfNeeded();
   await tap(page.locator("#qRush"));
-  check(dev, "rush adds 25%", (await total()) === "Bs 15,625");
+  check(dev, "rush adds 25%", (await total()) === "US$ 9,475");
   await tap(page.locator("[data-pcare='partner']"));
-  check(dev, "care plan sets the monthly", /Bs 1,290/.test(await page.locator("#qMo").textContent()));
+  check(dev, "care plan sets the monthly", /US\$ 518/.test(await page.locator("#qMo").textContent()));
   const qtext = new URL(await page.locator("#qWa").getAttribute("href")).searchParams.get("text") || "";
   check(dev, "quote goes to WhatsApp with every line",
-    ["Growth package", "Online booking", "QR & card payments — Bs 1,900", "Extra language — Bs 700", "Rush delivery +25%", "Digital Partner", "*One-time:* Bs 15,625", "50% upfront"].every((x) => qtext.includes(x)) &&
+    ["Full House package", "Online booking + no-show protection", "Bonus: Table QR kit", "AI host — US$ 1,290 + US$ 69/mo", "Extra language — US$ 390", "Rush delivery +25%", "Growth Partner", "*One-time:* US$ 9,475", "50% upfront", "*Prices for:* United States (US$)"].every((x) => qtext.includes(x)) &&
     (await page.locator("#qWa").getAttribute("href")).startsWith(`https://wa.me/${PHONE}?`), qtext.slice(0, 60));
-  await tap(page.locator("[data-pcur='USD']"));
-  check(dev, "US$ view", (await total()) === "US$ 1,341" && /US\$ 850/.test(await page.locator(".pkg--featured .pkg__price").textContent()));
-  await tap(page.locator("[data-pcur='BOB']"));
+  await page.locator("#pMarket").selectOption("UK");
+  await page.waitForTimeout(100);
+  check(dev, "UK prices in pounds", /£4,900/.test(await page.locator(".pkg--featured .pkg__price").textContent()) && (await total()) === "£7,850");
+  await page.locator("#pMarket").selectOption("BO");
+  await page.waitForTimeout(100);
+  check(dev, "Bolivia prices in bolivianos", /Bs 10,900/.test(await page.locator(".pkg--featured .pkg__price").textContent()) &&
+    /≈ US\$/.test(await page.locator("#qOneAlt").textContent()) && (await page.locator(".cmp").count()) === 0);
+  await page.locator("#pMarket").selectOption("US");
+  await page.waitForTimeout(100);
   if (vw <= 860) {
     await page.locator("#pricing").evaluate((e) => e.scrollTo(0, 0));
     await page.waitForTimeout(200);
@@ -355,8 +368,9 @@ async function runSpanish(browser, [dev, opts]) {
   await page.waitForTimeout(350);
   await tap(page.locator("[data-pkg='presence']"));
   const pes = new URL(await page.locator("#qWa").getAttribute("href")).searchParams.get("text") || "";
-  check(d, "pricing in Spanish", /ya te está buscando/.test(await page.locator("#pricing h2").textContent()) &&
-    ["*Quiero cotizar este proyecto:*", "Paquete Presencia — Bs 4.900", "*Pago único:* Bs 4.900"].every((x) => pes.includes(x)), pes.slice(0, 80));
+  check(d, "pricing in Spanish", /llenar mesas/.test(await page.locator("#pricing h2").textContent()) &&
+    ["*Quiero cotizar este proyecto:*", "Paquete Presencia — Bs 4.900", "*Pago único:* Bs 4.900", "*Precios para:* Bolivia (Bs)"].every((x) => pes.includes(x)), pes.slice(0, 80));
+  check(d, "Spanish browser in Bolivia gets Bolivian prices", (await page.locator("#pMarket").inputValue()) === "BO");
   const pBody = await page.locator("#pricing").evaluate((e) => e.innerText);
   const pLeft = ["Your quote", "Build your own", "Packages", "One-time", "Add"].filter((w) => new RegExp(`\\b${w}\\b`).test(pBody));
   check(d, "no English left in pricing", pLeft.length === 0, pLeft.join(", "));

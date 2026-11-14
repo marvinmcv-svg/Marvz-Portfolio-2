@@ -107,7 +107,7 @@ const CASES = [
         "Directions to the mall, one tap from every page",
       ],
       caps: { a: "The cuts, one by one.", b: "Reservations: fill in three fields, then WhatsApp opens with the request written.", phone: "On phones, reserving is always one tap away." },
-      pkg: ["Growth", "Closest to the Growth package, with five extra languages and a content manager."],
+      pkg: ["Full House", "Closest to the Full House package, with five extra languages and a content manager."],
     },
     es: {
       sector: "Gastronomía",
@@ -135,7 +135,7 @@ const CASES = [
         "Cómo llegar al mall, a un toque desde cada página",
       ],
       caps: { a: "Los cortes, uno por uno.", b: "Reservas: tres datos y WhatsApp se abre con el pedido escrito.", phone: "En el celular, reservar siempre está a un toque." },
-      pkg: ["Crecimiento", "Lo más parecido al paquete Crecimiento, con cinco idiomas más y un gestor de contenido."],
+      pkg: ["Casa Llena", "Lo más parecido al paquete Casa Llena, con cinco idiomas más y un gestor de contenido."],
     },
   },
   {

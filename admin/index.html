@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Marvz Studio</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Roboto+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+
+<!-- Sign in -->
+<main class="login" id="login" hidden>
+  <form class="login__card" id="loginForm">
+    <p class="mono kicker">Marvz Studio · Admin</p>
+    <h1>Edit your <em>portfolio.</em></h1>
+    <p class="muted">Changes are saved to GitHub and Vercel puts them live about a minute later. Sign in with a GitHub token that can write to the portfolio repo.</p>
+    <label class="field">
+      <span>GitHub token</span>
+      <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+    </label>
+    <label class="check"><input type="checkbox" id="remember" checked> Remember on this device</label>
+    <button class="btn btn--red" type="submit" id="loginBtn">Sign in</button>
+    <p class="error" id="loginError" role="alert"></p>
+    <details class="help">
+      <summary>How do I get a token?</summary>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens → Generate new token</a>.</li>
+        <li>Repository access: <b>Only select repositories</b> → <code id="repoName">marvinmcv-svg/marvz-portfolio-2</code>.</li>
+        <li>Permissions → Repository → <b>Contents: Read and write</b>.</li>
+        <li>Generate, copy it and paste it here. It stays in this browser and is only sent to GitHub.</li>
+      </ol>
+    </details>
+  </form>
+</main>
+
+<!-- Editor -->
+<div class="app" id="app" hidden>
+  <header class="top">
+    <a class="brand" href="/" target="_blank" rel="noopener"><span class="dot"></span>Marvz Studio <em>admin</em></a>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="projects" aria-selected="true">Projects <small id="countProjects" class="mono"></small></button>
+      <button role="tab" data-tab="settings">Contact</button>
+      <button role="tab" data-tab="ticker">Ticker</button>
+      <button role="tab" data-tab="json">JSON</button>
+    </nav>
+    <div class="top__actions">
+      <span class="status mono" id="status"></span>
+      <button class="btn btn--ghost" id="previewBtn" title="Open the site with your unpublished changes">Preview</button>
+      <button class="btn btn--ghost" id="discardBtn" hidden>Discard</button>
+      <button class="btn btn--red" id="publishBtn" disabled>Publish</button>
+      <button class="btn btn--ghost btn--sm" id="signOut">Sign out</button>
+    </div>
+  </header>
+
+  <!-- Projects -->
+  <section class="panel panel--projects" data-panel="projects">
+    <aside class="list">
+      <div class="list__tools">
+        <input type="search" id="search" placeholder="Search projects…" aria-label="Search projects">
+        <button class="btn btn--red btn--sm" id="addProject">+ New</button>
+      </div>
+      <ol class="list__items" id="projectList"></ol>
+    </aside>
+    <div class="editor" id="editor">
+      <div class="empty" id="emptyState">
+        <p class="serif">Pick a project on the left, or add a new one.</p>
+      </div>
+      <form id="projectForm" hidden autocomplete="off">
+        <div class="editor__head">
+          <button type="button" class="icon-btn back" id="backToList" aria-label="Back to list">←</button>
+          <h2 id="formTitle">Project</h2>
+          <div class="editor__moves">
+            <button type="button" class="btn btn--ghost btn--sm" id="moveUp" title="Move up">↑</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="moveDown" title="Move down">↓</button>
+            <button type="button" class="btn btn--ghost btn--sm danger" id="deleteProject">Delete</button>
+          </div>
+        </div>
+
+        <div class="shot">
+          <div class="shot__img" id="shotDrop">
+            <img id="shotImg" alt="">
+            <div class="shot__hint" id="shotHint">Drop a screenshot here</div>
+          </div>
+          <div class="shot__side">
+            <p class="muted small">Thumbnail. Any image works: it's cropped to 16:10 from the top and saved in three sizes (1440×900, 800×500, 480×300).</p>
+            <label class="btn btn--ghost btn--sm file">Upload image<input type="file" id="shotFile" accept="image/*" hidden></label>
+            <label class="check small"><input type="checkbox" id="shotCenter"> Crop from the middle instead of the top</label>
+            <p class="small mono" id="shotState"></p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <label class="field"><span>Name</span><input name="name" required></label>
+          <label class="field"><span>Slug <small>(URL id, image file name)</small></span><input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*"></label>
+          <label class="field span2"><span>Live URL</span><input name="url" type="url" required placeholder="https://…"></label>
+          <label class="field"><span>Category <small>(from the sector: “Food”, “Hospitality”, “Education”, “SaaS”, “AI”, “Personal”…)</small></span><input id="groupFlag" disabled></label>
+          <label class="field"><span>Case study</span><input id="caseFlag" disabled></label>
+        </div>
+
+        <div class="langs">
+          <fieldset>
+            <legend>English</legend>
+            <label class="field"><span>Type</span><input name="type" placeholder="Website"></label>
+            <label class="field"><span>Sector</span><input name="sector" placeholder="Restaurant"></label>
+            <label class="field"><span>Tagline</span><input name="tagline"></label>
+            <label class="field"><span>Description</span><textarea name="desc" rows="6"></textarea></label>
+            <label class="field"><span>Languages</span><input name="langs" placeholder="Spanish · English"></label>
+            <label class="field"><span>Tags <small>(comma separated)</small></span><input name="tags"></label>
+          </fieldset>
+          <fieldset>
+            <legend>Español</legend>
+            <label class="field"><span>Tipo</span><input name="es.type" placeholder="Sitio web"></label>
+            <label class="field"><span>Sector</span><input name="es.sector"></label>
+            <label class="field"><span>Frase</span><input name="es.tagline"></label>
+            <label class="field"><span>Descripción</span><textarea name="es.desc" rows="6"></textarea></label>
+            <label class="field"><span>Idiomas</span><input name="es.langs" placeholder="Español · Inglés"></label>
+            <label class="field"><span>Etiquetas <small>(separadas por coma)</small></span><input name="es.tags"></label>
+          </fieldset>
+        </div>
+        <p class="error" id="formError" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="panel panel--pad" data-panel="settings" hidden>
+    <h2>Contact details</h2>
+    <p class="muted">Used by the “Start a project” funnel, the pricing quote and the About panel.</p>
+    <form id="settingsForm" class="stack" autocomplete="off">
+      <label class="field"><span>WhatsApp number <small>(digits only, with country code)</small></span><input name="whatsapp" inputmode="numeric" pattern="\d{8,15}"></label>
+      <label class="field"><span>Email <small>(optional)</small></span><input name="email" type="email"></label>
+      <label class="field"><span>Instagram URL <small>(optional)</small></span><input name="instagram" type="url"></label>
+      <label class="field"><span>LinkedIn URL <small>(optional)</small></span><input name="linkedin" type="url"></label>
+      <label class="field"><span>GitHub URL <small>(optional)</small></span><input name="github" type="url"></label>
+    </form>
+  </section>
+
+  <!-- Ticker -->
+  <section class="panel panel--pad" data-panel="ticker" hidden>
+    <h2>News ticker</h2>
+    <p class="muted">The scrolling line at the bottom of the site. The first line (“<span id="tickerCount"></span> projects live and counting”) is added automatically.</p>
+    <ol class="ticker" id="tickerList"></ol>
+    <button class="btn btn--ghost btn--sm" id="addTicker">+ Add line</button>
+  </section>
+
+  <!-- JSON -->
+  <section class="panel panel--pad" data-panel="json" hidden>
+    <h2>Everything, as JSON</h2>
+    <p class="muted">For changes the forms don't cover, like the case-study list. Apply checks it before replacing your draft.</p>
+    <textarea id="jsonText" class="code" spellcheck="false"></textarea>
+    <div class="row">
+      <button class="btn btn--ghost btn--sm" id="jsonApply">Apply JSON</button>
+      <p class="error" id="jsonError" role="alert"></p>
+    </div>
+  </section>
+</div>
+
+<!-- Publish dialog -->
+<dialog class="modal" id="publishDialog">
+  <form method="dialog" class="modal__card">
+    <h2>Publish changes</h2>
+    <ul class="changes" id="changeList"></ul>
+    <label class="field"><span>Note <small>(optional, saved with the change)</small></span><input id="commitMsg" placeholder="Add Hattori, new thumbnails"></label>
+    <p class="error" id="publishError" role="alert"></p>
+    <div class="row row--end">
+      <button class="btn btn--ghost" value="cancel">Cancel</button>
+      <button class="btn btn--red" id="confirmPublish" value="ok">Publish</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/admin/seo-core.js"></script>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

@@ -911,6 +911,7 @@
     <button class="link" type="button" data-toggle-index data-i18n="index">Index</button>
     <button class="link" type="button" data-view-toggle aria-pressed="false"><span class="hide-sm">List view</span><span class="show-sm">List</span></button>
     <button class="link" type="button" data-open="about" data-i18n="about">About</button>
+    <a class="link hide-sm" href="/services/" data-i18n="services">Services</a>
     <button class="link nav__pricing" type="button" data-open="pricing" data-i18n="pricing">Pricing</button>
     <button class="btn btn--red" type="button" data-open="contact" data-i18n="start">Start a project</button>
     <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:langGroup">
@@ -937,6 +938,7 @@
     <button class="btn btn--line" type="button" data-open="pricing" data-i18n="seePricing">See pricing</button>
     <span class="mono hero__hint" id="heroHint">Drag to explore ↔</span>
   </div>
+  <a class="hero__scan" href="/scan/?from=hero" data-i18n="heroScan"><b>Free:</b> what is your website costing you each month? <u>Run the 2-minute scan →</u></a>
 </section>
 
 <section class="list" id="list" aria-label="All projects" data-i18n-attr="aria-label:listLabel" hidden>
@@ -954,6 +956,7 @@
     <div class="about__cta list__cta">
       <h3 data-i18n="listCta">Your project <em>could be next.</em></h3>
       <div class="cta__btns">
+        <a class="btn btn--line" href="/scan/?from=list" data-i18n="freeScan">Free leak scan</a>
         <button class="btn btn--line" type="button" data-open="pricing" data-i18n="seePricing">See pricing</button>
         <button class="btn btn--red" type="button" data-open="contact" data-i18n="start">Start a project</button>
       </div>
@@ -1035,6 +1038,7 @@
         <h4 class="mono" data-i18n="svcBrand">Brand &amp; story</h4>
         <ul data-i18n="svcBrandList"><li>Brand identity</li><li>Art direction</li><li>Copywriting</li><li>Scroll storytelling</li><li>Motion design</li><li>Video &amp; film</li></ul>
       </div>
+      <a class="link mono services__more" href="/services/" data-i18n="servicesMore">See every service: what's included, prices, and what going without it costs →</a>
     </div>
 
     <div class="about__cta">
@@ -1042,7 +1046,10 @@
         <h3 data-i18n="aboutCtaTitle">Have a project in mind? <em>Let's talk.</em></h3>
         <p data-i18n="aboutCtaText">Tell me what you're working on. I'll reply with next steps and a rough plan.</p>
       </div>
-      <button class="btn btn--red" type="button" data-open="contact" data-i18n="start">Start a project</button>
+      <div class="cta__btns">
+        <a class="btn btn--line" href="/scan/?from=about" data-i18n="freeScan">Free leak scan</a>
+        <button class="btn btn--red" type="button" data-open="contact" data-i18n="start">Start a project</button>
+      </div>
     </div>
   </div>
 </section>
@@ -1170,5 +1177,6 @@
 <script src="/content.js" defer></script>
 <script src="/app.js" defer></script>
 <script src="/pricing.js" defer></script>
+<script src="/funnel/trigger.js" defer></script>
 </body>
 </html>

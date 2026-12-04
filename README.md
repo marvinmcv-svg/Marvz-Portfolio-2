@@ -62,8 +62,52 @@ This rewrites the structured data and the crawlable project list in `index.html`
 - A project drawer with prev/next buttons and deep links (`/#helibol`).
 - A four-step "Start a project" funnel (what you need, details, about you, send). A phone mock-up previews the WhatsApp message live, and the last step opens WhatsApp with the message ready to send. A floating WhatsApp button opens the funnel too.
 - A Pricing page (also at `/#pricing`) built to sell: the problem in numbers, a calculator of what middlemen (apps, booking sites, marketplaces) cost, three packages with bonuses and savings, four guarantees, a comparison with the alternatives, how it works, build your own with monthly care plans, a live quote in the visitor's currency that goes to WhatsApp, an FAQ, and a "claim a spot" button.
+- A free Revenue Leak Scan at `/scan/` and a Services page at `/services/` (see Lead funnel below).
 - An About overlay, a news ticker, and a List view.
 - Responsive layout. Animations are reduced when the visitor has `prefers-reduced-motion` turned on.
+
+## Lead funnel: Revenue Leak Scan and Services
+
+Most visitors aren't ready to message about a project. The scan gives them something useful first, then sorts the leads.
+
+- **`/scan/` (and `/scan/es/`)**: 8 one-tap questions (sector, monthly customers, value of one, the website today, reply speed, online booking, middlemen, Google). If the visitor has a site, an optional step runs Google's real mobile speed test on it. They see their headline number for free ("your website may be costing you about X a month"). Name, email and 3 qualifying questions (budget, who decides, when) unlock the full report: now vs fixed, every leak with the service that fixes it, and the method with sources.
+  - **Qualified** (budget at least Presence, decides or shares the decision, wants it within 3 months): the recommended package (capped at their budget), the payback time and a "Claim my spot on WhatsApp" button with the whole report in the message.
+  - **Everyone else**: 5 free fixes for this week, chosen from their biggest leaks, a report link to send to whoever decides, and Presence with its payment plan.
+  - A report link (`/scan/#r=…`) carries only the answers, never contact details, so it's safe to forward.
+- **`/services/` (and `/services/es/`)**: the 8 services, each with the outcome, who it's for, what's included, the "from" price in the visitor's currency, how long it takes, a case study, and **what going without it costs**, with numbered sources. Then a "cost of doing nothing" table, the guarantees and a call to action that points to the scan.
+- **Entry points**: a Services link in the header, a line under the hero, a "Free leak scan" button in the List view and About, a box under "The problem" in Pricing, and a one-time "before you go" card on the home page (desktop: pointer leaves the window; phones: after 50 seconds; then not again for 14 days). Every "Start a project" button is unchanged.
+
+**Edit it** in `funnel/config.js`: the 5 headlines (`HEADLINES.winner` is shown; `?h=1` to `?h=5` forces one for split tests, and the lead records which one was shown), the sectors, how much each answer leaks (`LEAKS`, conservative on purpose), the qualification rules, every line of text in both languages, and the services. Prices aren't set there: they come from `pricing.js`. After editing either file, or the WhatsApp number, run:
+
+```bash
+node scripts/funnel.js
+node scripts/seo.js
+```
+
+The first writes `funnel/prices.js` and the four pages in `services/` and `scan/`; the second keeps them in `sitemap.xml`. Other files: `funnel/scan.js` (the scan), `funnel/core.js` (currency, language, WhatsApp), `funnel/services.js`, `funnel/trigger.js` (the "before you go" card), `funnel/funnel.css`.
+
+### Saving leads (Cloudflare, one-time setup)
+
+Two Pages Functions in `functions/api/` run on Cloudflare Pages (not on the old Vercel project, where the scan still works but leads only go to WhatsApp):
+
+- `POST /api/lead` saves each lead in a D1 database and, if email is set up, sends the visitor their report and you a notification ("🔥 Qualified lead" in the subject when it is). It rejects bad input, ignores bots that fill a hidden field and allows 6 leads an hour per connection.
+- `GET /api/speed?url=…` runs Google PageSpeed (mobile) and caches each result for 6 hours. Without it, the page calls Google straight from the browser.
+
+To turn it on, in the Cloudflare dashboard:
+
+1. **Storage & Databases → D1 → Create** a database (for example `marvz-leads`). Open its **Console**, paste the contents of `migrations/0001_leads.sql` and run it.
+2. **Workers & Pages → this project → Settings → Bindings → Add → D1 database**: variable name `DB`, the database you just made.
+3. Optional, for emails, under **Settings → Variables and Secrets**: `RESEND_API_KEY` (secret, from resend.com), `LEAD_FROM` (for example `Marvz Studio <scan@marvzstudio.com>`, a domain verified in Resend) and `LEAD_NOTIFY` (your email).
+4. Optional: `PSI_API_KEY`, a free Google Cloud API key with the PageSpeed Insights API turned on, so the speed test isn't limited by Google's shared quota.
+5. Redeploy (Deployments → the latest → Retry deployment) so the bindings apply.
+
+Without step 1–2 the scan still works; the visitor is told to keep their report link. **See your leads** in the D1 Console:
+
+```sql
+SELECT created_at, qualified, name, business, email, whatsapp, leak, currency, recommended, budget, timeline FROM leads ORDER BY id DESC LIMIT 50;
+```
+
+The `status` column is there for you to track follow-up (`UPDATE leads SET status = 'contacted' WHERE id = 12;`).
 
 ## Case studies
 
@@ -101,6 +145,9 @@ The Vercel Web Analytics loader (`/_vercel/insights/script.js`) is not included.
 | Funnel WhatsApp | The funnel's "Send on WhatsApp" is clicked | service, budget |
 | Language Switch | EN/ES is switched | to |
 | Case Live Site / Case Pricing / Case Start Project | Buttons on a case study page | project |
+| Scan Start / Scan Step / Scan Hook | The Leak Scan starts, each question, the headline number is shown | from, h / step / leak |
+| Scan Lead / Scan WhatsApp / Scan Share | The form is sent, a WhatsApp button or the report link is used | qualified, rec, saved / kind |
+| Scan Nudge / Services Scan / Services WhatsApp | The "before you go" card shows, Services page buttons | trigger / service |
 
 Those names used to be Vercel custom events. They are only queued in the browser now, so a funnel comparison needs a separate analytics tool if you want it again.
 
@@ -132,9 +179,15 @@ node tests/e2e.js            # MOTION=1 to run with animations on
 
 Screenshots are saved to `tests/screenshots/`.
 
+The lead funnel has its own checks: the scan's qualified and unqualified paths in English and Spanish on desktop and a phone, a shared report link, the Services page and the new entry points (`node tests/funnel.e2e.js`, same local server). The Pages Functions are tested without Cloudflare, against Node's built-in SQLite:
+
+```bash
+node tests/functions.test.mjs
+```
+
 ## Deploy
 
-Cloudflare Pages, free plan, connected to this GitHub repo. No build step and no Pages Functions.
+Cloudflare Pages, free plan, connected to this GitHub repo. No build step. The two Pages Functions in `functions/` (lead capture and the speed test) are deployed automatically; see Lead funnel for their one-time setup.
 
 | Setting | Value |
 | --- | --- |

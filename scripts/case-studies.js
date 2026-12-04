@@ -11,7 +11,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
-const SITE = "https://marvz-portfolio.vercel.app";
+const SITE = "https://marvzstudio.com";
 
 const CASES = [
   {

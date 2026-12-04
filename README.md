@@ -14,7 +14,7 @@ Then open http://localhost:4173.
 
 ## Edit content
 
-The easy way is the admin page at **/admin** (https://marvz-portfolio-2.vercel.app/admin/). Sign in with a GitHub token and you can:
+The easy way is the admin page at **/admin** (https://marvzstudio.com/admin/). Sign in with a GitHub token and you can:
 
 - add, edit, reorder and remove projects, in English and Spanish;
 - upload a new thumbnail (any image: it's cropped to 16:10 and saved at the three sizes below);
@@ -108,7 +108,7 @@ Those names used to be Vercel custom events. They are only queued in the browser
 
 The whole site, including the WhatsApp message, is in English and Spanish. Visitors whose browser is set to Spanish get Spanish automatically. Anyone can switch with the EN/ES button in the header, and the site remembers their choice.
 
-- Share `https://marvz-portfolio.vercel.app/?lang=es` to open the Spanish version directly.
+- Share `https://marvzstudio.com/?lang=es` to open the Spanish version directly.
 - Static page text is English in `index.html`. Elements opt in with `data-i18n="key"` (or `data-i18n-attr` for labels and placeholders), and the Spanish text for each key is in `i18n.js`.
 - Project text and other script-written text are in `app.js`, as described above.
 - If you change some English text in `index.html`, update the matching key in `i18n.js` too.
@@ -119,7 +119,7 @@ The whole site, including the WhatsApp message, is in English and Spanish. Visit
 - `index.html` has a canonical URL, Open Graph and Twitter tags, and JSON-LD (the studio plus every project). It also has a `<noscript>` list of all projects, which search engines and visitors without JavaScript see.
 - `robots.txt`, `sitemap.xml` and `site.webmanifest` (home-screen icons) are in the root.
 - `_headers` (Cloudflare Pages) caches `/assets` for a week and adds the same security headers as `vercel.json`. Pages does not read `vercel.json`; that file stays so the current Vercel project is unchanged.
-- If you move to a custom domain, replace `marvz-portfolio.vercel.app` in `index.html`, the case study pages under `work/`, `robots.txt`, `sitemap.xml`, `scripts/seo.js`, `scripts/case-studies.js` and `admin/seo-core.js`, then run `node scripts/seo.js` and `node scripts/case-studies.js`.
+- The public origin is `https://marvzstudio.com`, set in `index.html`, the case study pages under `work/`, `robots.txt`, `sitemap.xml`, `scripts/seo.js`, `scripts/case-studies.js` and `admin/seo-core.js`. After editing those generators, run `node scripts/seo.js` and `node scripts/case-studies.js`.
 
 ## Test
 

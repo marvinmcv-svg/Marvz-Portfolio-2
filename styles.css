@@ -542,3 +542,20 @@ body:has(.overlay.is-open) .wa-float, body:has(.drawer.is-open) .wa-float { opac
   .cta__btns { flex-direction: column-reverse; }
   .cta__btns .btn { height: 48px; }
 }
+
+/* Lead funnel entry points (the scan and services pages live in /funnel) */
+.hero__scan { display: block; margin-top: 14px; max-width: 46ch; font-size: 14px; line-height: 1.4; color: var(--cream-60); text-decoration: none; pointer-events: auto; transition: color .2s; }
+.hero__scan b { color: var(--red); font-weight: 600; }
+.hero__scan u { color: var(--cream); text-underline-offset: 3px; }
+.hero__scan:hover { color: var(--cream); }
+.services__more { grid-column: 1 / -1; justify-self: start; }
+.scan-nudge {
+  position: fixed; left: 20px; bottom: calc(var(--tick) + var(--safe-b) + 20px); z-index: 60; width: min(360px, calc(100vw - 40px));
+  padding: 20px; border-radius: 16px; background: var(--ink-2); border: 1px solid var(--cream-30); box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+  transform: translateY(16px); opacity: 0; transition: transform .5s var(--ease), opacity .4s;
+}
+.scan-nudge.is-on { transform: none; opacity: 1; }
+.scan-nudge strong { display: block; font-size: 19px; line-height: 1.2; letter-spacing: -.02em; }
+.scan-nudge p { margin: 8px 0 16px; color: var(--cream-60); font-size: 14px; }
+.scan-nudge div { display: flex; align-items: center; gap: 14px; }
+@media (prefers-reduced-motion: reduce) { .scan-nudge { transition: none; } }

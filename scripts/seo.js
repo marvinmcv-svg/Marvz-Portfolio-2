@@ -25,7 +25,8 @@ const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${SITE}/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+${["services", "scan"].flatMap((p) => ["", "es/"].map((l) => `  <url><loc>${SITE}/${p}/${l}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>`)).join("\n")}
 ${CASES.flatMap((c) => ["", "es/"].map((l) => `  <url><loc>${SITE}/work/${c.slug}/${l}</loc><lastmod>${today}</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>`)).join("\n")}
 </urlset>
 `);
-console.log(`Wrote JSON-LD and <noscript> for ${PROJECTS.length} projects, and sitemap.xml with ${CASES.length * 2} case-study pages`);
+console.log(`Wrote JSON-LD and <noscript> for ${PROJECTS.length} projects, and sitemap.xml with ${CASES.length * 2} case-study pages plus Services and the Leak Scan`);

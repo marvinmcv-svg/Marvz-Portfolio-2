@@ -187,6 +187,7 @@ const PT = {
       ["15–30%", "to the middlemen", "Delivery apps, booking sites and marketplaces keep 15–30% of every order or booking. Every customer who buys direct is money you keep."],
     ],
     painFoot: "None of this needs a bigger team. It needs a website built to sell.",
+    scanBox: ["Not sure which of these is costing you the most?", "Run the free 2-minute Leak Scan. You'll get your number, leak by leak, and which package fixes it first.", "Run the free scan", "See every service in detail"],
 
     calcEyebrow: "The math", calcTitle: "What are the middlemen <em>really costing you?</em>",
     calcSub: "Move the sliders and use your own numbers.",
@@ -284,6 +285,7 @@ const PT = {
       ["15–30%", "para los intermediarios", "Las apps de delivery, los portales de reservas y los marketplaces se quedan con el 15–30% de cada pedido o reserva. Cada cliente que te compra directo es dinero que te quedas."],
     ],
     painFoot: "Nada de esto requiere más personal. Requiere una web hecha para vender.",
+    scanBox: ["¿No sabes cuál de estos te está costando más?", "Haz el Escaneo de Fugas gratis de 2 minutos. Verás tu número, fuga por fuga, y qué paquete lo arregla primero.", "Hacer el escaneo gratis", "Ver cada servicio en detalle"],
 
     calcEyebrow: "Los números", calcTitle: "¿Cuánto te cuestan <em>de verdad los intermediarios?</em>",
     calcSub: "Mueve los controles y usa tus propios números.",
@@ -508,6 +510,13 @@ function renderShell() {
     ${head("", pt("painEyebrow"), pt("painTitle"))}
     <ul class="pains">${pt("pains").map(([n, h, p]) => `<li class="reveal"><b>${n}</b><strong>${h}</strong><span>${p}</span></li>`).join("")}</ul>
     <p class="pains__foot reveal">${pt("painFoot")}</p>
+    <div class="pscan reveal">
+      <div><strong>${pt("scanBox")[0]}</strong><p>${pt("scanBox")[1]}</p></div>
+      <div class="pscan__btns">
+        <a class="btn btn--red" href="/scan/${lang === "es" ? "es/" : ""}?from=pricing&amp;market=${P.mkt.toLowerCase()}">${pt("scanBox")[2]} →</a>
+        <a class="link mono" href="/services/${lang === "es" ? "es/" : ""}">${pt("scanBox")[3]} →</a>
+      </div>
+    </div>
 
     ${head("calcHead", pt("calcEyebrow"), pt("calcTitle"), pt("calcSub"))}
     <div class="calc reveal">

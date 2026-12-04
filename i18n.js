@@ -127,6 +127,10 @@ const STATIC_ES = {
   // Pricing
   pricing: "Precios",
   seePricing: "Ver precios",
+  services: "Servicios",
+  freeScan: "Escaneo de fugas gratis",
+  heroScan: "<b>Gratis:</b> ¿cuánto te cuesta tu web cada mes? <u>Haz el escaneo de 2 minutos →</u>",
+  servicesMore: "Ver cada servicio: qué incluye, precios y cuánto te cuesta no tenerlo →",
   pricingLabel: "Precios",
 };
 

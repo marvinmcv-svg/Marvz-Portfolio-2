@@ -34,8 +34,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Roboto+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/pricing.css">
-<!-- Vercel Web Analytics (page views + custom events). Skipped on localhost. -->
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};if(!/^(localhost|127\.|\[::1\])/.test(location.hostname)){var s=document.createElement("script");s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s)}</script>
+<!-- Queues va() calls in memory. Does not load a script or send analytics. -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <noscript><style>
   .loader, .stage, .hero, .index, .ticker { display: none !important; }
   body { overflow: auto !important; }

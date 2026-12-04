@@ -1,0 +1,14 @@
+# Cloudflare Pages equivalent of vercel.json.
+# A request inherits every matching rule. The same header name is not repeated,
+# because Pages joins duplicate values with a comma.
+# /* covers every path, including nested files. /assets/* adds the week-long
+# cache on top of the security headers (Vercel applied both rules to /assets).
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400

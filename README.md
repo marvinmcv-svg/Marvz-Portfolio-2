@@ -2,7 +2,7 @@
 
 A bird's-eye, draggable canvas of every website and app I've built. Visitors can open any project in a detail drawer and click through to the live site. The layout is inspired by agency "labs" portfolios.
 
-It's static HTML, CSS and JS with no build step, so it deploys as-is to Vercel, Netlify or GitHub Pages.
+It's static HTML, CSS and JS with no build step, so it deploys as-is. Cloudflare Pages is the intended host (see Deploy). `vercel.json` is still in the repo for the existing Vercel project; Pages ignores it and uses `_headers` instead.
 
 ## Run locally
 
@@ -83,9 +83,9 @@ Three projects have a full case study page: Haras La Alhambra, Fogo de Chão Ven
 
 ## Analytics
 
-The site loads Vercel Web Analytics on the live site (not on localhost). For data to show up, open the project in the Vercel dashboard, go to **Analytics** and click **Enable**.
+The Vercel Web Analytics loader (`/_vercel/insights/script.js`) is not included. Nothing is sent from the page. Page views can be turned on with no code: Cloudflare dashboard → **Workers & Pages** → this project → **Metrics** → **Enable** under Web Analytics. Cloudflare injects the beacon on the next deployment.
 
-Page views (including each case study page) are counted on every Vercel plan. The site also sends these custom events, which show up under Analytics → Events on plans that include custom events:
+`window.va` is still defined as an in-memory queue so existing `va()` calls (and `tests/e2e.js`) do not throw. Those names are not delivered anywhere, including to Cloudflare Web Analytics:
 
 | Event | When | Extra data |
 | --- | --- | --- |
@@ -102,7 +102,7 @@ Page views (including each case study page) are counted on every Vercel plan. Th
 | Language Switch | EN/ES is switched | to |
 | Case Live Site / Case Pricing / Case Start Project | Buttons on a case study page | project |
 
-To see how many visitors open the funnel compared with how many send it, compare **Funnel Open** with **Funnel WhatsApp**.
+Those names used to be Vercel custom events. They are only queued in the browser now, so a funnel comparison needs a separate analytics tool if you want it again.
 
 ## English and Spanish
 
@@ -118,8 +118,8 @@ The whole site, including the WhatsApp message, is in English and Spanish. Visit
 - `assets/og.jpg` is the 1200×630 preview image shown when the link is shared on WhatsApp, iMessage, LinkedIn or X.
 - `index.html` has a canonical URL, Open Graph and Twitter tags, and JSON-LD (the studio plus every project). It also has a `<noscript>` list of all projects, which search engines and visitors without JavaScript see.
 - `robots.txt`, `sitemap.xml` and `site.webmanifest` (home-screen icons) are in the root.
-- `vercel.json` caches `/assets` for a week and adds basic security headers.
-- If you move to a custom domain, replace `marvz-portfolio.vercel.app` in `index.html`, `robots.txt` and `scripts/seo.js`, then run `node scripts/seo.js`.
+- `_headers` (Cloudflare Pages) caches `/assets` for a week and adds the same security headers as `vercel.json`. Pages does not read `vercel.json`; that file stays so the current Vercel project is unchanged.
+- If you move to a custom domain, replace `marvz-portfolio.vercel.app` in `index.html`, the case study pages under `work/`, `robots.txt`, `sitemap.xml`, `scripts/seo.js`, `scripts/case-studies.js` and `admin/seo-core.js`, then run `node scripts/seo.js` and `node scripts/case-studies.js`.
 
 ## Test
 
@@ -134,4 +134,15 @@ Screenshots are saved to `tests/screenshots/`.
 
 ## Deploy
 
-The Vercel project is connected to this repo, so every push deploys automatically.
+Cloudflare Pages, free plan, connected to this GitHub repo. No build step and no Pages Functions.
+
+| Setting | Value |
+| --- | --- |
+| Framework preset | None |
+| Build command | empty |
+| Build output directory | `/` (repository root) |
+| Production branch | `claude/gallant-ramanujan-83g9dq` |
+
+Custom domains, both added on the Pages project (Cloudflare issues the certificates): `marvzstudio.com` as the primary hostname, and `marvzstudio.co.uk`. Both serve this same static site. Point DNS using the records Pages shows after each domain is added. There is no redirect between the two domains in the repo.
+
+`vercel.json` is unchanged and unused by Pages. Publishing from `/admin` still commits to GitHub; Pages rebuilds that commit. The admin screen's wording still mentions Vercel.

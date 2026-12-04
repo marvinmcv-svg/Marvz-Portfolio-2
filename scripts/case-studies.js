@@ -227,8 +227,8 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const pagePath = (slug, lang) => `/work/${slug}/${lang === "es" ? "es/" : ""}`;
 const home = (lang) => (lang === "es" ? "/?lang=es" : "/");
 
-// Analytics loader, shared with index.html: no-op on localhost.
-const ANALYTICS = `<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};if(!/^(localhost|127\\.|\\[::1\\])/.test(location.hostname)){var s=document.createElement("script");s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s)}</script>`;
+// In-memory va() queue, shared with index.html. Does not load or send analytics.
+const ANALYTICS = `<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>`;
 
 function page(c, lang, next) {
   const u = UI[lang], d = c[lang], nd = next[lang];

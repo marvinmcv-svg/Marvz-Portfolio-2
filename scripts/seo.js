@@ -9,7 +9,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
-const SITE = "https://marvz-portfolio.vercel.app";
+const SITE = "https://marvzstudio.com";
 const ctx = { window: {} };
 new Function("window", fs.readFileSync(path.join(ROOT, "content.js"), "utf8"))(ctx.window);
 const PROJECTS = ctx.window.MARVZ_CONTENT.projects;

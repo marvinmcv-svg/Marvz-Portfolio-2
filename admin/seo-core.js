@@ -1,7 +1,7 @@
 /* Builds the SEO blocks in index.html from the project list.
    Shared by scripts/seo.js (Node) and the admin page (browser), so both write the same thing. */
 (function (root) {
-  const SITE = "https://marvz-portfolio.vercel.app";
+  const SITE = "https://marvzstudio.com";
   const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
   function jsonld(projects) {

@@ -3,4 +3,4 @@ Allow: /
 Disallow: /tests/
 Disallow: /admin/
 
-Sitemap: https://marvz-portfolio.vercel.app/sitemap.xml
+Sitemap: https://marvzstudio.com/sitemap.xml

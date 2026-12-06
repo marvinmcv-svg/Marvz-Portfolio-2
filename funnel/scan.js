@@ -31,6 +31,10 @@
 
   // ---------- State ----------
   const S = { i: 0, a: {}, speed: null, contact: null, qual: null, saved: null, shared: false };
+  let leadWidgetId = null;
+  let turnstileGen = 0;
+  let turnstileReady = Promise.resolve();
+  let turnstileScript = null;
   const sector = () => FN.SECTORS.find((s) => s.id === S.a.sector) || FN.SECTORS[0];
   const unit = (n) => sector()[lang][n === 1 ? 2 : 1];
   const hasSite = () => ["outdated", "slow", "modern"].includes(S.a.site);
@@ -249,6 +253,7 @@
           ${sel("timeline", T.qual.timeline, T.qual.timelineOpts)}
         </div>
         <div class="scan__hp" aria-hidden="true"><label>Company website<input name="company_site" tabindex="-1" autocomplete="off"></label></div>
+        <div class="scan__turnstile" id="scanTurnstile"></div>
         <p class="scan__err" id="gErr" hidden></p>
         <button class="btn btn--red scan__submit" type="submit">${esc(T.gateBtn)}</button>
         <p class="fx-note">${esc(T.gateNote)}</p>
@@ -256,7 +261,44 @@
       </form>`);
     $("#scanBack2").addEventListener("click", () => { S.i = steps().length - 1; renderStep(); });
     $("#scanGate").addEventListener("submit", submitGate);
+    turnstileReady = prepareTurnstile($("#scanTurnstile"));
     track("Scan Hook", { leak: Math.round(r.total / M.f) });
+  }
+
+  function loadTurnstileScript() {
+    if (window.turnstile) return Promise.resolve();
+    if (turnstileScript) return turnstileScript;
+    turnstileScript = new Promise((resolve, reject) => {
+      window.__marvzTurnstileLoaded = () => resolve();
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__marvzTurnstileLoaded";
+      s.async = true;
+      s.onerror = () => reject(new Error("turnstile"));
+      document.head.appendChild(s);
+    });
+    return turnstileScript;
+  }
+
+  // The site key is public. The secret stays on the server. No key means no widget.
+  async function prepareTurnstile(el) {
+    const gen = ++turnstileGen;
+    leadWidgetId = null;
+    if (!el) return;
+    let cfg = null;
+    try {
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 5000);
+      const res = await fetch("/api/lead", { signal: ctl.signal });
+      clearTimeout(t);
+      if (res.ok) cfg = await res.json();
+    } catch (e) { cfg = null; }
+    if (gen !== turnstileGen || !el.isConnected) return;
+    const siteKey = cfg && typeof cfg.siteKey === "string" ? cfg.siteKey : "";
+    if (!/^[0-9A-Za-z_-]{10,128}$/.test(siteKey)) return;
+    try {
+      await loadTurnstileScript();
+      if (gen !== turnstileGen || !el.isConnected || !window.turnstile) return;
+      leadWidgetId = window.turnstile.render(el, { sitekey: siteKey, action: "lead", theme: "dark" });
+    } catch (e) { leadWidgetId = null; }
   }
 
   async function submitGate(e) {
@@ -269,6 +311,16 @@
     S.qual = { budget: v("budget"), authority: v("authority"), timeline: v("timeline") };
     const btn = f.querySelector("[type=submit]");
     btn.disabled = true;
+    await turnstileReady;
+    if (leadWidgetId != null && window.turnstile) {
+      const token = window.turnstile.getResponse(leadWidgetId) || "";
+      if (!token) {
+        err.textContent = T.errBot || T.errReq;
+        err.hidden = false;
+        btn.disabled = false;
+        return;
+      }
+    }
     const r = compute(S.a, S.speed), qualified = isQualified(S.qual), rec = qualified ? fitBudget(r.rec, S.qual.budget) : r.rec;
     const payload = {
       lang, market: mkt, currency: M.cur, headline: hv, source, hp: v("company_site"),
@@ -277,7 +329,21 @@
       money: { leak: money(r.total), year: money(r.gain * 12), fixed: money(r.fixed), now: money(r.R), leaks: r.leaks.filter((l) => l.amount > 0).map((l) => `${T.leakNames[l.id][0]}: ${money(l.amount)}${T.perMonth}`) },
       package: pkgName(rec), reportUrl: reportUrl(),
     };
-    S.saved = await sendLead(payload);
+    if (leadWidgetId != null && window.turnstile) payload["cf-turnstile-response"] = window.turnstile.getResponse(leadWidgetId) || "";
+    const sent = await sendLead(payload);
+    // Stay on the form when the visitor can fix it: invalid input, or a failed check
+    // while the widget is actually on the page. A missing widget still shows the report.
+    const stay = sent && (sent.status === 422 || (leadWidgetId != null && (sent.status === 403 || sent.status === 429)));
+    if (stay) {
+      err.textContent = sent.status === 429 ? (T.errRate || T.errReq) : sent.status === 422 ? T.errReq : (T.errBot || T.errReq);
+      err.hidden = false;
+      btn.disabled = false;
+      if (sent.status !== 422 && window.turnstile && leadWidgetId != null) {
+        try { window.turnstile.reset(leadWidgetId); } catch (e) {}
+      }
+      return;
+    }
+    S.saved = sent && sent.ok && sent.data && sent.data.ok ? sent.data : null;
     track("Scan Lead", { qualified, rec, saved: !!(S.saved && S.saved.stored) });
     renderResults({ qualified, rec });
   }
@@ -286,8 +352,8 @@
       const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 10000);
       const res = await fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload), signal: ctl.signal });
       clearTimeout(t);
-      if (!res.ok) return null;
-      return await res.json();
+      const data = await res.json().catch(() => null);
+      return { ok: res.ok, status: res.status, data };
     } catch (e) { return null; }
   }
 

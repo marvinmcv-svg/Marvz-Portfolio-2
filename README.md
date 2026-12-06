@@ -90,18 +90,54 @@ The first writes `funnel/prices.js` and the four pages in `services/` and `scan/
 
 Two Pages Functions in `functions/api/` run on Cloudflare Pages (not on the old Vercel project, where the scan still works but leads only go to WhatsApp):
 
-- `POST /api/lead` saves each lead in a D1 database and, if email is set up, sends the visitor their report and you a notification ("🔥 Qualified lead" in the subject when it is). It rejects bad input, ignores bots that fill a hidden field and allows 6 leads an hour per connection.
-- `GET /api/speed?url=…` runs Google PageSpeed (mobile) and caches each result for 6 hours. Without it, the page calls Google straight from the browser.
+- `POST /api/lead` saves each lead in a D1 database and, if email is set up, notifies you ("🔥 Qualified lead" in the subject when it is). A copy to the visitor is sent only after Cloudflare Turnstile passes, the lead is stored, and that address is still under its daily cap. The function rejects bad or oversized input, ignores bots that fill a hidden field, allows 6 leads an hour per connection, and stops accepting leads once the daily cap is reached (100 a day unless you change it).
+- `GET /api/lead` returns the public Turnstile site key and nothing else. The scan uses it to draw the widget.
+- `GET /api/speed?url=…` runs Google PageSpeed (mobile) and caches each result for 6 hours, but only for an allowlisted hostname (this site, plus any you add) or a request that sends `SPEED_TOKEN`. One connection can call it 12 times an hour. The scan still tests a visitor's own site: when this function refuses the address, the page calls Google straight from the browser, which does not use your API key.
 
 To turn it on, in the Cloudflare dashboard:
 
-1. **Storage & Databases → D1 → Create** a database (for example `marvz-leads`). Open its **Console**, paste the contents of `migrations/0001_leads.sql` and run it.
+1. **Storage & Databases → D1 → Create** a database (for example `marvz-leads`). Open its **Console**, paste the contents of `migrations/0001_leads.sql` and run it. Then paste `migrations/0002_rate_limits.sql` and run that too. The second file only adds an index and a counter table. It does not change or delete existing leads, and it is safe to run again.
 2. **Workers & Pages → this project → Settings → Bindings → Add → D1 database**: variable name `DB`, the database you just made.
-3. Optional, for emails, under **Settings → Variables and Secrets**: `RESEND_API_KEY` (secret, from resend.com), `LEAD_FROM` (for example `Marvz Studio <scan@marvzstudio.com>`, a domain verified in Resend) and `LEAD_NOTIFY` (your email).
-4. Optional: `PSI_API_KEY`, a free Google Cloud API key with the PageSpeed Insights API turned on, so the speed test isn't limited by Google's shared quota.
-5. Redeploy (Deployments → the latest → Retry deployment) so the bindings apply.
+3. **Turnstile** (required before a lead is saved or any email is sent). See the steps below. Set `TURNSTILE_SITE_KEY` as a variable and `TURNSTILE_SECRET_KEY` as a secret. Until the secret is set, `POST /api/lead` answers `503` with `turnstile_unconfigured`, stores nothing and sends nothing. The scan still shows the report and tells the visitor to keep the link.
+4. Optional, for emails, under **Settings → Variables and Secrets**: `RESEND_API_KEY` (secret, from resend.com), `LEAD_FROM` (for example `Marvz Studio <scan@marvzstudio.com>`, a domain verified in Resend) and `LEAD_NOTIFY` (your email, the only address that is notified for every accepted lead).
+5. Optional: `PSI_API_KEY`, a free Google Cloud API key with the PageSpeed Insights API turned on. It is sent only for allowlisted speed checks.
+6. Redeploy (Deployments → the latest → Retry deployment) so the bindings and variables apply.
 
-Without step 1–2 the scan still works; the visitor is told to keep their report link. **See your leads** in the D1 Console:
+**Environment variables and secrets** (names only; set the values in the dashboard, never in the repo):
+
+| Name | Kind | What it does |
+| --- | --- | --- |
+| `DB` | D1 binding | Stores leads and the speed-check counter |
+| `TURNSTILE_SITE_KEY` | Variable (public) | Site key the widget asks for |
+| `TURNSTILE_SECRET_KEY` | Secret | Server-side siteverify. Required for saving a lead |
+| `TURNSTILE_HOSTNAMES` | Variable | Extra hostnames, comma-separated. `localhost` and `127.0.0.1` are ignored |
+| `RESEND_API_KEY` | Secret | Sends mail when set, together with `LEAD_FROM` |
+| `LEAD_FROM` | Variable | From address, on a domain verified in Resend |
+| `LEAD_NOTIFY` | Variable | Your address. Visitors cannot change it |
+| `LEAD_DAILY_CAP` | Variable | Accepted leads per 24 hours. Default 100, maximum 1000 |
+| `LEAD_VISITOR_EMAIL_PER_DAY` | Variable | Confirmations to one address per 24 hours. Default 1, maximum 3. `0` sends none |
+| `LEAD_SALT` | Secret | Optional extra mixed into the IP hash |
+| `SPEED_ALLOW_HOSTS` | Variable | Extra hostnames `/api/speed` may analyse |
+| `SPEED_TOKEN` | Secret | Bearer token that may analyse a hostname outside the list |
+| `SPEED_PER_HOUR` | Variable | Calls per IP per hour. Default 12, maximum 120 |
+| `PSI_API_KEY` | Secret | Optional Google PageSpeed key |
+
+### Turnstile widget
+
+The widget is drawn on the scan's contact step. The browser never calls siteverify. `POST /api/lead` does, and it requires `success`, the action `lead`, and a hostname of `marvzstudio.com`, `www.marvzstudio.com`, `marvzstudio.co.uk` or `www.marvzstudio.co.uk` (plus any real hostname in `TURNSTILE_HOSTNAMES`).
+
+1. In the Cloudflare dashboard open **Turnstile → Add widget**.
+2. Name it (for example `Marvz lead form`). Choose **Managed**.
+3. Add the hostnames the form is actually served from: `marvzstudio.com`, `www.marvzstudio.com`, `marvzstudio.co.uk`, `www.marvzstudio.co.uk`. Add a `pages.dev` preview hostname too if you test the form there, and put that same hostname in `TURNSTILE_HOSTNAMES`. Do not rely on `localhost` for production: the function ignores it.
+4. Create the widget. Copy the **site key** into the Pages project as the variable `TURNSTILE_SITE_KEY`. Copy the **secret key** in as the secret `TURNSTILE_SECRET_KEY`. Do not commit either value, and do not put the secret in the site key variable (that one is public: `GET /api/lead` repeats it to the browser).
+5. Redeploy so the function can see them.
+6. Open `/scan/`, finish the questions and confirm the Turnstile checkbox appears above the button. Submit once. A second submit of the same page needs a fresh check: tokens are single-use, and the page resets the widget when the save is refused.
+
+If you later add a Content-Security-Policy, allow `https://challenges.cloudflare.com` in `script-src` and `frame-src`. This site does not send a CSP today.
+
+Until both keys are in place the form fails safe: nothing is written to D1 and Resend is not called, even if `RESEND_API_KEY` is set. There is no switch to turn that off.
+
+Without the database the scan still works; the visitor is told to keep their report link, and no email is sent, because the daily caps live in D1. **See your leads** in the D1 Console:
 
 ```sql
 SELECT created_at, qualified, name, business, email, whatsapp, leak, currency, recommended, budget, timeline FROM leads ORDER BY id DESC LIMIT 50;
@@ -187,7 +223,7 @@ node tests/functions.test.mjs
 
 ## Deploy
 
-Cloudflare Pages, free plan, connected to this GitHub repo. No build step. The two Pages Functions in `functions/` (lead capture and the speed test) are deployed automatically; see Lead funnel for their one-time setup.
+Cloudflare Pages, free plan, connected to this GitHub repo. No build step. The Pages Functions in `functions/` (lead capture and the speed test) are deployed automatically; see Lead funnel for their one-time setup.
 
 | Setting | Value |
 | --- | --- |

@@ -111,6 +111,8 @@ button.link { background: none; border: 0; padding: 4px 0; color: inherit; curso
 .scan__grid .scan__field { margin-top: 0; max-width: none; }
 .scan__grid .scan__wide { grid-column: 1 / -1; }
 .scan__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.scan__turnstile { margin-top: 16px; }
+.scan__turnstile:empty { display: none; }
 .scan__submit { margin-top: 22px; height: 54px !important; padding: 0 26px !important; font-size: 12px; }
 
 .scan__delta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }

@@ -21,7 +21,7 @@ BASE_URL=https://marvzstudio.com node tests/marvin.e2e.js   # after deploy (book
 ```
 
 ## Content
-- `/` is the home page (`index.html`, `assets/home/`): the squishy Marvin (`squish.js`), the services playground (`playground.js`, Matter.js in `assets/vendor/`) and the motion lab. Shared effects in `assets/fx/`: jumping-letter titles (`jump.js`, opt in with `data-jump` or `data-jump-auto` on `<body>`), the 4-step WhatsApp funnel (`wa-funnel.js`, drop in `<div data-wa-funnel>`) and tilt cards (`tilt.js`).
+- `/` is the home page (`index.html`, `assets/home/`), built on the Elevated poster system with Marvz's own voice (Marvz red `#ff3831`, warm blacks, Bricolage Grotesque headlines, Geist body): a 4-slide hero carousel with the squishy Marvin in the middle (`squish.js`), stats, the problem story (the shop that reacts to each card), service scenes, case studies, the motion lab, the services playground (`playground.js`, Matter.js in `assets/vendor/`) with packages, process and the quote funnel. GSAP, ScrollTrigger and Lenis load from `marvin/vendor/`. Main action everywhere: "Get a quote on WhatsApp". Never copy Elevated's name, robot, clients or numbers here. Shared effects in `assets/fx/`: jumping-letter titles (`jump.js`, opt in with `data-jump` or `data-jump-auto` on `<body>`), the 4-step WhatsApp funnel (`wa-funnel.js`, drop in `<div data-wa-funnel>`) and tilt cards (`tilt.js`).
 - The drag-around project canvas lives at `/projects/` (`projects/index.html`, `app.js`, `content.js`). `scripts/seo.js` and the admin write `projects/index.html`.
 - `/terms/` holds the concept-work disclaimer. Keep it in sync with the footer note.
 - `/marvin/` pages are generated: edit `marvin/kb.js`, then run `node scripts/marvin-site.js` and `node scripts/seo.js`.

@@ -1,174 +1,313 @@
-/* Marvz Studio · Home page
-   Intro, cursor, magnetic buttons, reveals, count-ups, kinetic type, the work rail,
-   the motion lab tiles, and mounting the squishy Marvin and the services playground.
-   Everything degrades: with JS off the page is plain and readable; with reduced
-   motion the decorative movement stops. */
+/* Marvz Studio · home page behaviour
+   Hero carousel (colour flood, pieces, tabs), squishy Marvin, scroll motion (GSAP +
+   ScrollTrigger + Lenis when they load, IntersectionObserver otherwise), the problem
+   story, service scenes, the motion lab, the work rail and the floating quote button.
+   Everything here is an enhancement: the HTML already reads as a finished page. */
 (function () {
   "use strict";
+
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const track = (name, extra) => { try { window.va && window.va("event", Object.assign({ name }, extra || {})); } catch (e) {} };
-
-  /* ---------- Intro (once per visit) ---------- */
-  const intro = $("#intro");
-  const done = () => { document.documentElement.classList.add("is-ready"); intro && intro.remove(); };
-  if (!intro || reduce || document.documentElement.classList.contains("no-intro")) done();
-  else {
-    try { sessionStorage.setItem("marvz-intro", "1"); } catch (e) {}
-    intro.classList.add("is-on");
-    setTimeout(() => intro.classList.add("is-out"), 1050);
-    setTimeout(done, 1650);
-  }
+  const fine = matchMedia("(pointer: fine)").matches;
+  const G = window.gsap, ST = window.ScrollTrigger;
+  const hasGsap = !!(G && ST) && !reduce;
+  window.__motionReady = true;
+  const track = (name) => { try { window.MarvzTrack && window.MarvzTrack(name); } catch (e) {} };
 
   /* ---------- Header ---------- */
   const hd = $("#hd");
-  let lastY = 0;
-  addEventListener("scroll", () => {
-    const y = scrollY;
-    hd.classList.toggle("is-solid", y > 20);
-    hd.classList.toggle("is-hidden", y > 400 && y > lastY && !document.body.classList.contains("sheet-open"));
-    lastY = y;
-  }, { passive: true });
+  const onScroll = () => {
+    hd.classList.toggle("is-scrolled", scrollY > 12);
+    document.body.classList.toggle("past-hero", scrollY > innerHeight * 0.8);
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
   const burger = $("#burger"), sheet = $("#sheet");
-  const setSheet = (open) => {
+  const setMenu = (open) => {
     burger.setAttribute("aria-expanded", String(open));
     burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     sheet.hidden = !open;
-    document.body.classList.toggle("sheet-open", open);
+    sheet.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open);
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    if (lenis) open ? lenis.stop() : lenis.start();
+    if (open) sheet.querySelector("a").focus();
   };
-  burger.addEventListener("click", () => setSheet(sheet.hidden));
-  sheet.addEventListener("click", (e) => { if (e.target.closest("a")) setSheet(false); });
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) { setSheet(false); burger.focus(); } });
+  burger.addEventListener("click", () => setMenu(burger.getAttribute("aria-expanded") !== "true"));
+  sheet.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) { setMenu(false); burger.focus(); } });
 
-  /* ---------- Tracking ---------- */
-  document.addEventListener("click", (e) => { const a = e.target.closest("[data-track]"); if (a) track(a.dataset.track); });
+  /* ---------- Smooth scrolling ---------- */
+  let lenis = null;
+  if (hasGsap && window.Lenis) {
+    G.registerPlugin(ST);
+    lenis = new window.Lenis({ lerp: 0.11 });
+    lenis.on("scroll", ST.update);
+    G.ticker.add((t) => lenis.raf(t * 1000));
+    G.ticker.lagSmoothing(0);
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute("href").length < 2) return;
+      const target = document.getElementById(a.getAttribute("href").slice(1));
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: -72, duration: 1.2 });
+      history.replaceState(null, "", a.getAttribute("href"));
+    });
+  } else if (G && ST) G.registerPlugin(ST);
 
-  /* ---------- Cursor + magnetic ---------- */
-  if (fine && !reduce) {
-    const cur = $("#cursor"), label = $(".cursor__label", cur);
-    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
-    addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; cur.classList.add("is-on"); }, { passive: true });
-    document.addEventListener("pointerover", (e) => {
-      const t = e.target.closest("a, button, [data-cursor], canvas.toon, .rail");
-      cur.classList.toggle("is-big", !!t);
-      label.textContent = (t && t.dataset.cursor) || (t && t.matches("canvas.toon") ? "Pull" : t && t.matches(".rail") ? "Drag" : "");
-      cur.classList.toggle("has-label", !!label.textContent);
-    });
-    document.addEventListener("pointerleave", () => cur.classList.remove("is-on"));
-    (function loop() {
-      rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
-      cur.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      cur.querySelector(".cursor__ring").style.transform = `translate3d(${rx - x}px, ${ry - y}px, 0)`;
-      requestAnimationFrame(loop);
-    })();
-    $$(".magnetic").forEach((b) => {
-      b.addEventListener("pointermove", (e) => {
-        const r = b.getBoundingClientRect();
-        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.22}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
-      });
-      b.addEventListener("pointerleave", () => { b.style.transform = ""; });
-    });
+  /* ================= Hero ================= */
+  const SETS = [
+    { bg: "#ffd21f", disc: "#ffe36b", b: "#ff4f9a", c: "#5b3df5" },
+    { bg: "#2cc8ff", disc: "#73dbff", b: "#ffd21f", c: "#ff4f9a" },
+    { bg: "#ff6aa9", disc: "#ff92c0", b: "#ffd21f", c: "#1557ff" },
+    { bg: "#19e36b", disc: "#62ef9b", b: "#ffd21f", c: "#5b3df5" },
+  ];
+  const hero = $(".hero"), heroBg = $("#heroBg"), stage = $("#stage");
+  const slides = $$(".hs"), sets = $$(".stage__set"), tabs = $$(".tab");
+  const pauseBtn = $("#heroPause"), theme = $('meta[name="theme-color"]');
+  const DUR = 7500;
+  let active = 0;
+
+  // Pieces behind Marvin get a lower layer.
+  $$(".hp").forEach((p) => { if (parseFloat(p.style.getPropertyValue("--z")) < 0) p.classList.add("is-back"); });
+
+  function backdrop(i, flood) {
+    const s = SETS[i];
+    const el = document.createElement("div");
+    el.className = "hb" + (flood ? " is-flood" : "");
+    el.style.background = s.bg;
+    el.innerHTML = `<i class="hb__disc mg-drift" style="background:${s.disc}"></i>
+      <span class="hb__burst" style="color:${s.b}"><i></i></span>
+      <i class="hb__c mg-drift" style="background:${s.c}"></i>
+      <svg class="hb__sq mg-sway" viewBox="0 0 220 34" fill="none"><path d="M8 17c17-20 34-20 51 0s34 20 51 0 34-20 51 0 34 20 51 0" stroke="${s.b}" stroke-width="11" stroke-linecap="round"/></svg>
+      <svg class="hb__plus mg-spin" viewBox="0 0 24 24"><path d="M9 0h6v9h9v6h-9v9H9v-9H0V9h9z" fill="${s.c}"/></svg>
+      <span class="hb__dots"></span>`;
+    if (flood) {
+      // The colour opens from behind Marvin.
+      const hr = hero.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+      el.style.setProperty("--fx", `${((sr.left + sr.width / 2 - hr.left) / hr.width) * 100}%`);
+      el.style.setProperty("--fy", `${((sr.top + sr.height * 0.42 - hr.top) / hr.height) * 100}%`);
+    }
+    heroBg.appendChild(el);
+    if (flood) setTimeout(() => { while (heroBg.children.length > 1) heroBg.firstElementChild.remove(); }, 1050);
+  }
+  backdrop(0, false);
+
+  function go(i, user) {
+    i = (i + slides.length) % slides.length;
+    if (i === active) return;
+    active = i;
+    slides.forEach((s, k) => { s.dataset.active = String(k === i); s.inert = k !== i; });
+    sets.forEach((s, k) => { s.dataset.active = String(k === i); });
+    tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; t.style.setProperty("--p", 0); });
+    backdrop(i, !reduce);
+    hero.style.background = SETS[i].bg;
+    if (theme) theme.setAttribute("content", SETS[i].bg);
+    elapsed = 0;
+    if (user) track("hero-tab-" + i);
   }
 
-  /* ---------- Reveals + count-ups ---------- */
-  const countUp = (el) => {
-    const to = +el.dataset.count, t0 = performance.now(), dur = 1400;
-    const step = (now) => { const p = Math.min(1, (now - t0) / dur); el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 4)))); if (p < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
+  // Autoplay with a real clock, so pausing keeps the progress.
+  let elapsed = 0, last = performance.now(), hover = false, focus = false, userPaused = reduce, onScreen = true;
+  const playing = () => !hover && !focus && !userPaused && onScreen && !document.hidden;
+  (function tick(now) {
+    const dt = Math.min(100, now - last); last = now;
+    if (playing()) {
+      elapsed += dt;
+      tabs[active].style.setProperty("--p", Math.min(1, elapsed / DUR).toFixed(4));
+      if (elapsed >= DUR) go(active + 1);
+    }
+    requestAnimationFrame(tick);
+  })(last);
+  hero.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
+  hero.addEventListener("pointerleave", () => { hover = false; });
+  hero.addEventListener("focusin", () => { focus = true; });
+  hero.addEventListener("focusout", (e) => { if (!hero.contains(e.relatedTarget)) focus = false; });
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }, { threshold: 0.3 }).observe(hero);
+  const setPause = (p) => {
+    userPaused = p;
+    pauseBtn.setAttribute("aria-label", p ? "Play the slides" : "Pause the slides");
+    pauseBtn.querySelector("use").setAttribute("href", p ? "#i-play" : "#i-pause");
   };
-  if ("IntersectionObserver" in window && !reduce) {
-    const io = new IntersectionObserver((en) => en.forEach((e) => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add("is-in");
-      if (e.target.dataset.count) countUp(e.target);
-      io.unobserve(e.target);
-    }), { threshold: 0.15 });
-    $$(".reveal, [data-count], .sec__head, .tile, .about__copy, .quote__intro, .kin").forEach((el, i) => { el.style.setProperty("--i", i % 6); io.observe(el); });
-  } else {
-    $$(".reveal, .sec__head, .tile, .about__copy, .quote__intro, .kin").forEach((el) => el.classList.add("is-in"));
+  setPause(userPaused);
+  pauseBtn.addEventListener("click", () => setPause(!userPaused));
+  tabs.forEach((t, k) => t.addEventListener("click", () => go(k, true)));
+  $(".tabs").addEventListener("keydown", (e) => {
+    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    go(active + d, true);
+    tabs[active].focus();
+  });
+
+  // Pieces follow the cursor by depth.
+  if (fine && !reduce) {
+    let raf = 0, px = 0, py = 0;
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      px = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      py = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; hero.style.setProperty("--px", px.toFixed(3)); hero.style.setProperty("--py", py.toFixed(3)); });
+    });
   }
 
   /* ---------- Squishy Marvin ---------- */
   const toon = $("#toon");
   if (toon && window.MarvzSquish) {
-    const api = window.MarvzSquish.mount(toon, { say: $("#toonSay"), count: $("#toonCount"), hint: $("#toonHint") });
+    const hint = $("#toonHint"), countWrap = $(".stage__count");
+    const api = window.MarvzSquish.mount(toon, { say: $("#toonSay"), count: $("#toonCount"), hint });
     window.__squish = api;
+    toon.addEventListener("pointerdown", () => { hover = true; countWrap.classList.add("is-on"); });
   }
 
-  /* ---------- Services playground ---------- */
-  const pg = $("#playground");
-  if (pg && window.MarvzPlayground) window.MarvzPlayground.mount(pg);
+  /* ================= Scroll motion ================= */
+  function revealFallback() {
+    const els = $$("[data-reveal]");
+    if (!("IntersectionObserver" in window) || reduce) { els.forEach((el) => (el.style.opacity = 1)); return; }
+    const io = new IntersectionObserver((en) => en.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      el.style.transition = "opacity 1.1s cubic-bezier(.16,1,.3,1), transform 1.1s cubic-bezier(.16,1,.3,1)";
+      el.style.transform = "translateY(28px)";
+      requestAnimationFrame(() => { el.style.opacity = 1; el.style.transform = ""; });
+      io.unobserve(el);
+    }), { rootMargin: "0px 0px -10% 0px" });
+    els.forEach((el) => io.observe(el));
+  }
 
-  /* ---------- Kinetic type: weight follows the cursor ---------- */
-  $$("[data-kinetic]").forEach((el) => {
-    const text = el.textContent;
-    el.textContent = "";
-    const sr = document.createElement("span"); sr.className = "sr-jump"; sr.textContent = text; el.appendChild(sr);
-    const wrap = document.createElement("span"); wrap.setAttribute("aria-hidden", "true"); el.appendChild(wrap);
-    const letters = [...text].map((ch) => { const s = document.createElement("span"); s.className = "kl"; s.textContent = ch === " " ? " " : ch; wrap.appendChild(s); return s; });
-    if (reduce) return;
-    let px = -9999, py = -9999, active = false, raf = 0;
-    const paint = () => {
-      raf = 0;
-      for (const l of letters) {
-        const r = l.getBoundingClientRect();
-        const d = Math.hypot(px - (r.left + r.width / 2), py - (r.top + r.height / 2));
-        const k = active ? Math.max(0, 1 - d / 360) : 0;
-        const e = k * k * (3 - 2 * k);
-        l.style.fontVariationSettings = `"wght" ${Math.round(260 + 540 * e)}, "wdth" ${Math.round(75 + 25 * e)}, "opsz" 96`;
-        l.style.transform = `translateY(${(-e * 0.08).toFixed(3)}em)`;
-        l.style.color = e > 0.55 ? "var(--red)" : "";
-      }
-    };
-    const sec = el.closest("section");
-    sec.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; active = true; if (!raf) raf = requestAnimationFrame(paint); });
-    sec.addEventListener("pointerleave", () => { active = false; if (!raf) raf = requestAnimationFrame(paint); });
-    // Touch / idle: a slow wave runs through the word when nobody is pointing.
-    let t = 0;
-    const idle = () => {
-      if (!active && el.getBoundingClientRect().top < innerHeight && el.getBoundingClientRect().bottom > 0) {
-        t += 0.02;
-        letters.forEach((l, i) => {
-          const e = (Math.sin(t * 2 - i * 0.45) + 1) / 2;
-          l.style.fontVariationSettings = `"wght" ${Math.round(260 + 420 * e)}, "wdth" ${Math.round(80 + 20 * e)}, "opsz" 96`;
-          l.style.transform = "";
-          l.style.color = "";
+  function countUp(el) {
+    const to = Number(el.dataset.count);
+    if (reduce || !to) { el.textContent = String(to); return; }
+    const t0 = performance.now(), d = 1800;
+    const step = (now) => { const k = Math.min(1, (now - t0) / d); el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { countUp(e.target); io.unobserve(e.target); } }), { threshold: 0.6 });
+    $$("[data-count]").forEach((el) => io.observe(el));
+  }
+
+  if (hasGsap) {
+    G.set("[data-reveal]", { y: 28 });
+    ST.batch("[data-reveal]", {
+      start: "top 90%", once: true,
+      onEnter: (els) => G.to(els, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, overwrite: true }),
+    });
+    // Section titles: words rise in.
+    $$(".sh__t, .loud").forEach((el) => {
+      const words = el.querySelectorAll(".jw");
+      if (!words.length) return;
+      G.from(words, { yPercent: 70, opacity: 0, rotate: 4, duration: 1.1, ease: "expo.out", stagger: 0.045, scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+    });
+    // Case-study objects move at different speeds.
+    $$("[data-speed]").forEach((el) => {
+      G.fromTo(el, { y: () => -Number(el.dataset.speed) * 300 }, { y: () => Number(el.dataset.speed) * 300, ease: "none", scrollTrigger: { trigger: el.closest(".case"), start: "top bottom", end: "bottom top", scrub: 0.5, invalidateOnRefresh: true } });
+    });
+    // Statement: words light up as you read.
+    const st = $(".statement__text");
+    if (st) {
+      const walk = (node) => {
+        [...node.childNodes].forEach((n) => {
+          if (n.nodeType === 1) { walk(n); return; }
+          if (n.nodeType !== 3 || !n.nodeValue.trim()) return;
+          const frag = document.createDocumentFragment();
+          n.nodeValue.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const s = document.createElement("span"); s.className = "wd"; s.textContent = part; frag.appendChild(s);
+          });
+          n.replaceWith(frag);
         });
-      }
-      requestAnimationFrame(idle);
-    };
-    requestAnimationFrame(idle);
+      };
+      st.setAttribute("aria-label", st.textContent.replace(/\s+/g, " ").trim());
+      walk(st);
+      st.dataset.splitReady = "";
+      const words = $$(".wd", st);
+      words.forEach((w) => w.style.setProperty("--o", 0.22));
+      ST.create({
+        trigger: st, start: "top 80%", end: "bottom 45%", scrub: 0.5,
+        onUpdate: (s) => {
+          const n = s.progress * words.length;
+          words.forEach((w, k) => w.style.setProperty("--o", (0.22 + 0.78 * Math.max(0, Math.min(1, n - k))).toFixed(3)));
+          $$("mark", st).forEach((m) => { const first = m.querySelector(".wd"); m.classList.toggle("is-on", words.indexOf(first) < n - 1); });
+        },
+      });
+    }
+    // Process line fills, Marvin rides down it, steps light up.
+    const steps = $("#steps");
+    if (steps) {
+      const items = $$(".step", steps);
+      ST.create({
+        trigger: steps, start: "top 65%", end: "bottom 65%", scrub: 0.5,
+        onUpdate: (s) => {
+          steps.style.setProperty("--prog", s.progress.toFixed(4));
+          const y = steps.getBoundingClientRect().top + s.progress * steps.offsetHeight;
+          items.forEach((it) => { const r = it.getBoundingClientRect(); it.classList.toggle("is-lit", r.top + r.height / 2 <= y + 2); });
+        },
+      });
+      steps.style.setProperty("--prog", 0);
+    }
+    document.fonts && document.fonts.ready.then(() => ST.refresh());
+    addEventListener("load", () => ST.refresh());
+  } else {
+    revealFallback();
+    $$(".step").forEach((s) => s.classList.add("is-lit"));
+  }
+
+  /* ---------- Problem story: the shop reacts to each card ---------- */
+  const shop = $("#shop"), problem = $("#problem");
+  if (shop && "IntersectionObserver" in window && !reduce) {
+    const setState = (n) => { shop.dataset.state = String(n); problem.classList.toggle("is-fixed", n === 4); };
+    const io = new IntersectionObserver((en) => en.forEach((e) => {
+      if (!e.isIntersecting) return;
+      setState(Number(e.target.dataset.step || 0));
+    }), { rootMargin: "-48% 0px -48% 0px" });
+    $$(".pcard").forEach((c) => io.observe(c));
+    const head = $(".problem__head");
+    head.dataset.step = 0;
+    io.observe(head);
+  } else if (shop) { shop.dataset.state = "4"; problem.classList.add("is-fixed"); }
+
+  /* ---------- Loops play only on screen ---------- */
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((en) => en.forEach((e) => e.target.classList.toggle("is-on", e.isIntersecting)), { threshold: 0.15 });
+    $$(".svc__scene, .lc__stage").forEach((el) => io.observe(el));
+  }
+
+  /* ---------- Marquee: a hidden copy makes the loop seamless ---------- */
+  $$(".marq__track").forEach((t) => {
+    const move = document.createElement("div"); move.className = "marq__move";
+    t.replaceWith(move); move.appendChild(t);
+    const c = t.cloneNode(true); c.setAttribute("aria-hidden", "true"); move.appendChild(c);
   });
 
   /* ---------- Work rail ---------- */
   const WORK = [
-    ["haras-la-alhambra", "Haras La Alhambra", "Equestrian · Santa Cruz", "A cinematic, bilingual site that sells horses, lessons and events.", "/marvin/work/websites/#haras-la-alhambra", "#c9a46a"],
-    ["bencar", "Bencar", "Apple reseller · Bolivia", "3D motion, and an AI receptionist answering from the live catalog.", "/marvin/work/stores/#bencar", "#7aa8ff"],
+    ["bencar", "Bencar", "Apple reseller · Bolivia", "3D motion, and an AI receptionist answering from the live catalog.", "/marvin/work/stores/#bencar", "#2cc8ff"],
     ["hattori", "Hattori", "Nikkei restaurant · Santa Cruz", "Orders taken at peak hour without a person typing a word.", "/marvin/work/ai/#hattori", "#ff3831"],
-    ["restobar-os", "RestoBar OS", "Restaurant ERP · Bolivia", "The owner runs the restaurant from their phone.", "/marvin/work/systems/#restobar-os", "#ff8a3d"],
-    ["macororo", "Macororó 16 | 17", "Real estate · Santa Cruz", "Buyers tour two unfinished towers from their phone.", "/marvin/work/websites/#macororo", "#d9d2c0"],
-    ["fuerzaflow", "FuerzaFlow", "Fitness app · 6 languages", "An AI coach that changes the plan when life does.", "/marvin/work/apps/#fuerzaflow", "#3ddc84"],
-    ["sarumadi", "Sarumadi", "Hardware store · Santa Cruz", "500 tools, and orders that arrive already written out.", "/marvin/work/stores/#sarumadi", "#ffd23d"],
-    ["rosario-travel", "Rosario Travel", "Travel · Andes", "Travellers plan and book in one visit, in their own language.", "/marvin/work/websites/#rosario-travel", "#7fd3c7"],
-    ["firuwalk", "FiruWalk", "Pet marketplace · Santa Cruz", "Owners watch the walk live on GPS.", "/marvin/work/apps/#firuwalk", "#ff6ad5"],
+    ["macororo", "Macororó 16 | 17", "Real estate · Santa Cruz", "Buyers tour two unfinished towers from their phone.", "/marvin/work/websites/#macororo", "#19e36b"],
+    ["fuerzaflow", "FuerzaFlow", "Fitness app · 6 languages", "An AI coach that changes the plan when life does.", "/marvin/work/apps/#fuerzaflow", "#5b3df5"],
+    ["sarumadi", "Sarumadi", "Hardware store · Santa Cruz", "500 tools, and orders that arrive already written out.", "/marvin/work/stores/#sarumadi", "#ffd21f"],
+    ["rosario-travel", "Rosario Travel", "Travel · Andes", "Travellers plan and book in one visit, in their own language.", "/marvin/work/websites/#rosario-travel", "#ff7a1a"],
+    ["firuwalk", "FiruWalk", "Pet marketplace · Santa Cruz", "Owners watch the walk live on GPS.", "/marvin/work/apps/#firuwalk", "#ff6aa9"],
+    ["zapi-piza", "Zapi Piza", "Pizza chain · 9 branches", "One board for every order, and a customer list the business owns.", "/marvin/work/systems/#zapi-piza", "#1557ff"],
+    ["ame-coffee", "AMÉ Specialty Coffee", "Café & bar · Santa Cruz", "A 3D cappuccino is made in front of you as you scroll.", "/projects/", "#ff4f9a"],
   ];
   const trackEl = $("#railTrack");
   if (trackEl) {
     trackEl.innerHTML = WORK.map(([slug, name, sector, result, href, tint], i) => `
-      <a class="card tilt" href="${href}" style="--tint:${tint}" data-cursor="Open">
-        <div class="card__shot"><div class="card__bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <img loading="lazy" decoding="async" src="/assets/work/${slug}-sm.webp" srcset="/assets/work/${slug}-xs.webp 480w, /assets/work/${slug}-sm.webp 800w" sizes="(max-width: 760px) 78vw, 440px" width="800" height="500" alt="${name} website"></div>
-        <div class="card__meta"><p class="mono">${String(i + 1).padStart(2, "0")} · ${sector}</p><h3>${name}</h3><p>${result}</p><span class="card__go" aria-hidden="true">↗</span></div>
+      <a class="card" href="${href}" style="--tint:${tint}">
+        <div class="card__shot"><div class="win"><div class="win__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img loading="lazy" decoding="async" src="/assets/work/${slug}-sm.webp" srcset="/assets/work/${slug}-xs.webp 480w, /assets/work/${slug}-sm.webp 800w" sizes="(max-width: 760px) 78vw, 400px" width="800" height="500" alt="${name} website"></div></div>
+        <div class="card__meta"><p class="mono">${String(i + 1).padStart(2, "0")} · ${sector}</p><h3>${name}</h3><p>${result}</p><span class="card__go" aria-hidden="true"><svg><use href="#i-arrow-ur"/></svg></span></div>
       </a>`).join("");
-    const rail = $("#rail"), bar = $("#railBar");
-    const upd = () => { const max = rail.scrollWidth - rail.clientWidth; bar.style.transform = `scaleX(${max > 0 ? Math.max(0.08, rail.scrollLeft / max) : 1})`; };
-    rail.addEventListener("scroll", upd, { passive: true }); upd();
-    // Mouse drag with momentum (touch already scrolls natively).
+    const rail = $("#rail");
     let down = false, sx = 0, sl = 0, v = 0, lx = 0, moved = 0;
-    rail.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; moved = 0; sx = lx = e.clientX; sl = rail.scrollLeft; v = 0; rail.classList.add("is-drag"); });
-    addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); rail.scrollLeft = sl - dx; v = e.clientX - lx; lx = e.clientX; });
+    rail.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; moved = 0; sx = lx = e.clientX; sl = rail.scrollLeft; v = 0; });
+    addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); if (moved > 6) rail.classList.add("is-drag"); rail.scrollLeft = sl - dx; v = e.clientX - lx; lx = e.clientX; });
     addEventListener("pointerup", () => {
       if (!down) return; down = false; rail.classList.remove("is-drag");
       const glide = () => { if (Math.abs(v) < 0.5) return; rail.scrollLeft -= v; v *= 0.92; requestAnimationFrame(glide); };
@@ -176,49 +315,70 @@
     });
     rail.addEventListener("click", (e) => { if (moved > 6) { e.preventDefault(); moved = 0; } }, true);
     rail.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") rail.scrollBy({ left: 360, behavior: "smooth" }); if (e.key === "ArrowLeft") rail.scrollBy({ left: -360, behavior: "smooth" }); });
+    // Lenis must not hijack the rail's horizontal wheel.
+    rail.setAttribute("data-lenis-prevent-wheel", "");
   }
 
-  /* ---------- Tilt with glare ---------- */
-  if (fine && !reduce) {
-    document.addEventListener("pointermove", (e) => {
-      const t = e.target.closest && e.target.closest(".tilt");
-      $$(".tilt.is-tilting").forEach((el) => { if (el !== t) { el.classList.remove("is-tilting"); el.style.transform = ""; } });
-      if (!t) return;
-      const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      t.classList.add("is-tilting");
-      t.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateZ(0)`;
-      t.style.setProperty("--gx", `${(x + 0.5) * 100}%`); t.style.setProperty("--gy", `${(y + 0.5) * 100}%`);
-    }, { passive: true });
-  }
+  /* ---------- Services playground ---------- */
+  const pg = $("#playground");
+  if (pg && window.MarvzPlayground) window.MarvzPlayground.mount(pg);
+  if (pg) pg.setAttribute("data-lenis-prevent", "");
 
-  /* ---------- Motion lab ---------- */
-  // 01 Branding: click to remix the palette.
-  const PALETTES = [["#ff3831", "#fffddb"], ["#3ddc84", "#0e0d0d"], ["#7aa8ff", "#fffddb"], ["#ff8a3d", "#1d1a1a"], ["#ff6ad5", "#fffddb"], ["#ffd23d", "#0e0d0d"]];
-  const brand = $(".tile--brand");
+  /* ================= Motion lab ================= */
+  const PALETTES = [["#ff3831", "#0d0a0a"], ["#ffd21f", "#5b3df5"], ["#0d0a0a", "#19e36b"], ["#fff", "#ff4f9a"], ["#1557ff", "#ffd21f"], ["#ff7a1a", "#fff"]];
+  const brand = $("#labBrand");
   if (brand) {
     let pi = 0;
     const remix = () => { pi = (pi + 1) % PALETTES.length; brand.style.setProperty("--b1", PALETTES[pi][0]); brand.style.setProperty("--b2", PALETTES[pi][1]); brand.classList.remove("is-remix"); void brand.offsetWidth; brand.classList.add("is-remix"); track("lab-brand"); };
     brand.addEventListener("click", remix);
-    brand.setAttribute("tabindex", "0");
+    brand.tabIndex = 0;
     brand.setAttribute("role", "button");
     brand.setAttribute("aria-label", "Remix the brand palette");
     brand.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); remix(); } });
   }
-  // 02 3D ring of type
-  const ring = $("#ring3d");
-  if (ring) {
-    const words = "WEBSITES ✦ STORES ✦ APPS ✦ AI ✦ BRANDING ✦ MOTION ✦ ".split("");
-    const n = words.length;
-    ring.innerHTML = words.map((c, i) => `<span style="transform: rotateY(${(360 / n) * i}deg) translateZ(var(--r))">${c === " " ? "&nbsp;" : c}</span>`).join("");
-    ring.style.setProperty("--n", n);
-  }
-  // 03 Goo follows the cursor
+
+  // Kinetic type: weight and width follow the cursor.
+  $$("[data-kinetic]").forEach((el) => {
+    const text = el.textContent;
+    el.textContent = "";
+    const sr = document.createElement("span"); sr.className = "sr-jump"; sr.textContent = text; el.appendChild(sr);
+    const wrap = document.createElement("span"); wrap.setAttribute("aria-hidden", "true"); el.appendChild(wrap);
+    const letters = [...text].map((ch) => { const s = document.createElement("span"); s.className = "kl"; s.textContent = ch === " " ? "\u00a0" : ch; wrap.appendChild(s); return s; });
+    const set = (l, e) => { l.style.fontVariationSettings = `"wght" ${Math.round(300 + 500 * e)}, "wdth" ${Math.round(75 + 25 * e)}`; };
+    letters.forEach((l) => set(l, 0.3));
+    if (reduce) return;
+    const stageEl = el.closest(".lc__stage");
+    let px = 0, py = 0, activeK = false, raf = 0, t = 0;
+    const paint = () => {
+      raf = 0;
+      letters.forEach((l) => {
+        const r = l.getBoundingClientRect();
+        const d = Math.hypot(px - (r.left + r.width / 2), py - (r.top + r.height / 2));
+        const k = Math.max(0, 1 - d / 180), e = k * k * (3 - 2 * k);
+        set(l, e);
+        l.style.color = e > 0.6 ? "var(--red-ink)" : "";
+      });
+    };
+    stageEl.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; activeK = true; if (!raf) raf = requestAnimationFrame(paint); });
+    stageEl.addEventListener("pointerleave", () => { activeK = false; letters.forEach((l) => (l.style.color = "")); });
+    const idle = () => {
+      if (!activeK && stageEl.classList.contains("is-on")) {
+        t += 0.025;
+        letters.forEach((l, i) => set(l, (Math.sin(t * 2 - i * 0.5) + 1) / 2));
+      }
+      requestAnimationFrame(idle);
+    };
+    requestAnimationFrame(idle);
+  });
+
+  // Goo follows the cursor.
   const gooStage = $("#gooStage"), me = $(".goo__me");
   if (gooStage && me) {
     gooStage.addEventListener("pointermove", (e) => { const r = gooStage.getBoundingClientRect(); me.style.transform = `translate(${e.clientX - r.left - 40}px, ${e.clientY - r.top - 40}px)`; me.classList.add("is-on"); });
     gooStage.addEventListener("pointerleave", () => me.classList.remove("is-on"));
   }
-  // 04 Micro-interaction button
+
+  // Micro-interaction button.
   const mb = $("#microBtn");
   if (mb) {
     mb.addEventListener("click", () => {
@@ -230,7 +390,7 @@
           const s = document.createElement("i");
           s.className = "confetti";
           s.style.setProperty("--a", `${(360 / 18) * i}deg`);
-          s.style.setProperty("--c", PALETTES[i % PALETTES.length][0]);
+          s.style.setProperty("--c", PALETTES[i % PALETTES.length][0] === "#fff" ? "#ffd21f" : PALETTES[i % PALETTES.length][0]);
           mb.parentElement.appendChild(s);
           setTimeout(() => s.remove(), 900);
         }
@@ -238,29 +398,12 @@
       }, 900);
     });
   }
-  // 06 Odometer
-  const odo = $("[data-odo]");
-  if (odo && "IntersectionObserver" in window) {
-    new IntersectionObserver((en, o) => {
-      if (!en[0].isIntersecting) return;
-      o.disconnect();
-      const to = +odo.dataset.odo;
-      if (reduce) { odo.textContent = String(to); return; }
-      let n = 0;
-      const tick = () => { n++; odo.textContent = String(n).padStart(2, "0"); odo.classList.remove("is-tick"); void odo.offsetWidth; odo.classList.add("is-tick"); if (n < to) setTimeout(tick, 14 + Math.pow(n / to, 6) * 160); };
-      tick();
-    }, { threshold: 0.6 }).observe(odo);
-  }
 
-  /* ---------- Marquee: a hidden copy makes the loop seamless ---------- */
-  $$(".marq__track").forEach((t) => { const c = t.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.querySelectorAll("[data-jump-done]").forEach((x) => x.removeAttribute("data-jump-done")); t.after(c); });
-
-  /* ---------- Hide the floating WhatsApp button while the funnel is on screen ---------- */
+  /* ---------- Hide the floating button while the funnel is on screen ---------- */
   const quote = $("#quote");
   if (quote && "IntersectionObserver" in window) {
     new IntersectionObserver((en) => document.body.classList.toggle("at-quote", en[0].isIntersecting), { threshold: 0.2 }).observe(quote);
   }
 
-  /* ---------- Misc ---------- */
   $$("[data-year]").forEach((el) => (el.textContent = String(new Date().getFullYear())));
 })();

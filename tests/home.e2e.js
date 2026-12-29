@@ -3,8 +3,8 @@
  *   python3 -m http.server 4173 &        # from the repo root
  *   node tests/home.e2e.js               # or BASE_URL=https://marvzstudio.com node tests/home.e2e.js
  *
- * On every device: no script errors, no sideways scrolling, the squishy Marvin can be pulled
- * (the pull counter goes up and he says something), the services playground drops blocks and
+ * On every device: no script errors, no sideways scrolling, the hero windows scroll real homepages,
+ * the AI receptionist opens and greets, project cards roam on hover, the services playground drops blocks and
  * tapping one shows its price, titles split into jumping letters, the 4-step WhatsApp funnel
  * ends in a wa.me link with the whole brief, and the header's Projects tab opens the canvas.
  * Screenshots go to tests/screenshots/home/. Exits non-zero if any check fails.
@@ -69,32 +69,30 @@ const overflow = (page) => page.evaluate(() => document.documentElement.scrollWi
     await page.waitForTimeout(1200);
     check(dev, "hero: main action in the hero", /Get a quote on WhatsApp/.test(await page.locator('.hs[data-active="true"] .btn--dark').textContent()));
 
-    // Squishy Marvin: pull a cheek.
-    const toon = page.locator("#toon");
-    await toon.scrollIntoViewIfNeeded();
-    const box = await toon.boundingBox();
-    const cx = box.x + box.width * ((145 + 56) / 512), cy = box.y + box.height * ((286 + 56) / 612);
-    if (touch) {
-      // Drive the pointer events directly: Playwright's touchscreen only taps.
-      await page.evaluate(([x, y]) => {
-        const c = document.querySelector("#toon");
-        const ev = (type, px, py) => c.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 7, pointerType: "touch", isPrimary: true, clientX: px, clientY: py }));
-        ev("pointerdown", x, y); ev("pointermove", x - 60, y + 20); ev("pointermove", x - 90, y + 30);
-      }, [cx, cy]);
-      await page.waitForTimeout(300);
-      await page.screenshot({ path: path.join(SHOTS, `${dev}-pull.png`) });
-      await page.evaluate(([x, y]) => document.querySelector("#toon").dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 7, pointerType: "touch", clientX: x - 90, clientY: y + 30 })), [cx, cy]);
-    } else {
-      await page.mouse.move(cx, cy); await page.mouse.down();
-      await page.mouse.move(cx - 90, cy + 30, { steps: 10 });
-      await page.waitForTimeout(300);
-      await page.screenshot({ path: path.join(SHOTS, `${dev}-pull.png`) });
-      await page.mouse.up();
+    // No more squishy Marvin; the hero windows scroll through real homepages instead.
+    check(dev, "hero: no cartoon canvas", (await page.locator("#toon").count()) === 0);
+    check(dev, "hero: each slide has a scrolling project window", (await page.locator(".hp--main .win__view img").count()) === 4);
+
+    // AI receptionist is on the home page and answers.
+    await page.locator("#rxFab").click();
+    await page.waitForTimeout(400);
+    check(dev, "receptionist: opens from the floating button", await page.locator("#rxPanel").isVisible());
+    check(dev, "receptionist: greets with a message", (await page.locator("#rxLog .msg").count()) >= 1);
+    await page.locator("#rxClose").click();
+
+    // Marvin section with the photo replaces About
+    check(dev, "marvin: section with the photo", (await page.locator("#marvin .mv__photo img").count()) === 1 && (await page.locator("#about").count()) === 0);
+
+    // Hover roam on a project card (mouse devices)
+    if (!touch) {
+      const rc = page.locator("#railTrack .card .win").nth(0);
+      await rc.scrollIntoViewIfNeeded();
+      const rb = await rc.boundingBox();
+      await page.mouse.move(rb.x + rb.width / 2, rb.y + rb.height / 2);
+      await page.waitForTimeout(1500);
+      check(dev, "hover roam: the homepage capture slides in", await rc.evaluate((w) => w.classList.contains("is-roam") && !!w.querySelector(".roam")));
+      await page.mouse.move(5, 5);
     }
-    await page.waitForTimeout(200);
-    check(dev, "Marvin: pulling his cheek counts", (await page.locator("#toonCount").textContent()) === "1");
-    check(dev, "Marvin: he says something", ((await page.locator("#toonSay").textContent()) || "").length > 4);
-    check(dev, "Marvin: drawn with WebGL", await page.evaluate(() => !!(window.__squish && window.__squish.webgl)));
 
     // Services playground
     await page.locator("#playground").scrollIntoViewIfNeeded();

@@ -1,0 +1,49 @@
+/* Marvz Studio · AI receptionist widget (light poster look), used on the home page.
+   Behaviour: marvin/rx.js. */
+.rx { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 60; font-family: "Geist", ui-sans-serif, system-ui, sans-serif; color: #0d0a0a; }
+.rx__fab { position: relative; display: flex; align-items: center; gap: 12px; padding: 7px 20px 7px 7px; border: 0; border-radius: 999px; background: #0d0a0a; color: #fff; box-shadow: 0 20px 44px -16px rgba(20, 10, 8, .6); cursor: pointer; text-align: left; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+.rx__fab:hover { transform: translateY(-3px) scale(1.02); }
+.rx__face { position: relative; width: 46px; height: 46px; flex: none; border-radius: 50%; overflow: hidden; background: #ffd21f; }
+.rx__face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.rx__fab .rx__face::after { content: ""; position: absolute; right: 1px; bottom: 1px; width: 12px; height: 12px; border-radius: 50%; background: #19e36b; box-shadow: 0 0 0 2px #0d0a0a; }
+.rx__fabtxt b { display: block; font: 600 14.5px/1.2 inherit; }
+.rx__fabtxt small { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255, 255, 255, .78); }
+.rx__fabtxt .pulse { width: 7px; height: 7px; border-radius: 50%; background: #19e36b; position: relative; }
+.rx__fabtxt .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: rxPulse 2s ease-out infinite; }
+@keyframes rxPulse { to { transform: scale(3); opacity: 0; } }
+.rx[data-state="open"] .rx__fab { display: none; }
+.rx__panel { position: absolute; right: 0; bottom: 0; display: flex; flex-direction: column; width: min(400px, calc(100vw - 32px)); height: min(620px, calc(100svh - 110px)); overflow: hidden; border-radius: 26px; background: #fff; box-shadow: 0 40px 90px -30px rgba(20, 10, 8, .55), inset 0 0 0 1px rgba(13, 10, 10, .06); animation: rxIn .45s cubic-bezier(.16, 1, .3, 1); }
+.rx__panel[hidden] { display: none; }
+@keyframes rxIn { from { opacity: 0; transform: translateY(20px) scale(.97); } }
+.rx__head { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 16px; background: #ffd21f; }
+.rx__head b { display: block; font-size: 15px; }
+.rx__head small { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(13, 10, 10, .78); }
+.rx__head .pulse { width: 7px; height: 7px; border-radius: 50%; background: #0f8a3e; }
+.rx__close { margin-left: auto; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; color: #0d0a0a; font-size: 22px; line-height: 1; cursor: pointer; }
+.rx__log { flex: 1; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding: 16px; overscroll-behavior: contain; }
+.rx__log .msg { max-width: 86%; padding: 11px 14px; border-radius: 18px; font-size: 15px; line-height: 1.45; }
+.rx__log .msg--user { align-self: flex-end; background: #ff3831; color: #0d0a0a; border-bottom-right-radius: 5px; }
+.rx__log .msg--bot { align-self: flex-start; background: #f7f3f1; border-bottom-left-radius: 5px; }
+.rx__log .msg a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #ff3831; }
+.rx__log .msg--bot a.msg__btn { display: inline-block; margin-top: 8px; padding: 8px 14px; border-radius: 999px; background: #0d0a0a; color: #fff; text-decoration: none; font-weight: 500; }
+.rx__chips { display: flex; gap: 6px; overflow-x: auto; padding: 0 14px 10px; scrollbar-width: none; }
+.rx__chips button { flex: none; padding: 8px 12px; border: 0; border-radius: 999px; background: #f7f3f1; color: #0d0a0a; font: 500 13px inherit; white-space: nowrap; cursor: pointer; }
+.rx__chips button:hover { background: #0d0a0a; color: #fff; }
+.rx__form { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid #ebe4e1; }
+.rx__form input { flex: 1; min-width: 0; padding: 12px 15px; border: 1px solid #ebe4e1; border-radius: 999px; background: #f7f3f1; color: #0d0a0a; font: 400 16px inherit; }
+.rx__form input:focus { outline: none; border-color: #0d0a0a; }
+.rx__form button { flex: none; width: 46px; height: 46px; border: 0; border-radius: 50%; background: #ff3831; color: #0d0a0a; font-size: 20px; cursor: pointer; }
+.rx__foot { display: flex; justify-content: space-between; padding: 0 16px 12px; font: 500 10.5px "Geist Mono", ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: rgba(13, 10, 10, .6); }
+.rx__foot a { color: inherit; }
+.rx__foot a:hover { color: #0d0a0a; }
+.sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body.at-quote .rx, body.menu-open .rx, body.intro-on .rx { opacity: 0; pointer-events: none; transform: translateY(20px); }
+.rx { transition: opacity .4s, transform .5s cubic-bezier(.16, 1, .3, 1); }
+@media (max-width: 760px) {
+  .rx__fabtxt { display: none; }
+  .rx__fab { padding: 5px; }
+  .rx__face { width: 52px; height: 52px; }
+  .rx[data-state="open"] { inset: 0; }
+  .rx__panel { position: fixed; inset: 0; width: auto; height: 100%; border-radius: 0; padding-bottom: env(safe-area-inset-bottom); }
+}
+@media (prefers-reduced-motion: reduce) { .rx__panel, .rx__fabtxt .pulse::after { animation: none; } }

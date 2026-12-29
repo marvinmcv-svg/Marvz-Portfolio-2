@@ -91,14 +91,15 @@ function head(l, base, title, desc, extra = "") {
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Roboto+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/work/case.css">
 <link rel="stylesheet" href="/funnel/funnel.css">
+<link rel="stylesheet" href="/assets/site/poster.css?v=2">
 ${extra}${l === "en" ? `<script>try{var l=localStorage.getItem("lang");if((l==="es"||(!l&&/^es\\b/i.test(navigator.language||"")))&&!/[?&]lang=en/.test(location.search))location.replace("/${base}/es/"+location.search+location.hash)}catch(e){}</script>\n` : ""}<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 </head>
 <body class="fx-page">
 <header class="top">
-  <a class="brand" href="/">Marvz <em>Studio</em></a>
+  <a class="brand mz-logo" href="/" aria-label="Marvz Studio, home"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ff3831"/><path d="M32 13c13 0 20 8 20 21 0 13-9 22-20 22S12 47 12 34c0-13 7-21 20-21z" fill="#d9996f"/><path d="M12 33c-2-15 6-24 20-24 12 0 20 6 21 17-3-5-7-8-12-9-7 3-15 3-22 1-4 3-6 9-7 15z" fill="#141010"/><ellipse cx="25" cy="35" rx="4.6" ry="5.4" fill="#fff"/><ellipse cx="39" cy="35" rx="4.6" ry="5.4" fill="#fff"/><circle cx="25.5" cy="36" r="2.8" fill="#2a170b"/><circle cx="39.5" cy="36" r="2.8" fill="#2a170b"/><path d="M26 45c4 4 8 4 12 0" stroke="#5b1d16" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span>Marvz<b>.</b></span></a>
   <nav class="top__nav mono">
     <a class="link hide-sm" href="/projects/${l === "es" ? "?lang=es" : ""}">${l === "es" ? "← Proyectos" : "← All work"}</a>
     ${base === "scan" ? `<a class="link hide-sm" href="/services/${l === "es" ? "es/" : ""}">${l === "es" ? "Servicios" : "Services"}</a>` : `<a class="link hide-sm" href="/scan/${l === "es" ? "es/" : ""}">${l === "es" ? "Escaneo gratis" : "Free scan"}</a>`}

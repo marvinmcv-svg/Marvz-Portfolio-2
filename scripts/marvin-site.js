@@ -46,6 +46,7 @@ const V = "4"; // bump to bust caches of marvin.css / js
 <link rel="stylesheet" href="/assets/fx/jump.css?v=${V}">
 <link rel="stylesheet" href="/assets/fx/wa-funnel.css?v=${V}">
 <link rel="stylesheet" href="/marvin/marvin.css?v=${V}">
+<link rel="stylesheet" href="/assets/site/poster.css?v=2">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body${body} data-jump-auto="h1,h2,.h2">
@@ -219,7 +220,7 @@ ${scripts}
 
   const home = () => head({
     title: "Marvin · Websites, stores, apps & AI that sell · Marvz Studio",
-    desc: "Marvin designs and builds websites, online stores, AI receptionists, chatbots, automations, mobile apps, CRMs and ERPs that pay for themselves. 50 live projects. Book a free call.",
+    desc: "Marvin designs and builds websites, online stores, AI receptionists, chatbots, automations, mobile apps, CRMs and ERPs that pay for themselves. 70 projects. Book a free call.",
     url: "/marvin/", body: ' class="home"',
   }) + `
 <div class="pre" id="pre" aria-hidden="true"><div class="pre__name"><span>Marvin</span></div><div class="pre__bar"><i id="preBar"></i></div></div>
@@ -244,13 +245,13 @@ ${nav("/marvin/")}
       <span class="hero__line hero__line--b"><span class="hero__verb">that</span> <span class="rot rot--b" id="rotB" data-rot="${esc(JSON.stringify(ROT2))}" aria-hidden="true"><span class="rot__w">${ROT2[0]}</span></span></span>
       <span class="sr">Marvin builds websites, online stores, AI automations, chatbots, AI receptionists, mobile apps, CRMs and ERPs that sell.</span>
     </h1>
-    <p class="hero__lead">Most websites cost you money. Slow pages, unanswered messages, carts nobody finishes. I build the kind that pays for itself: it answers customers in seconds, books them and takes their money, even at 3 a.m. <b>50 live projects. One person, start to finish.</b></p>
+    <p class="hero__lead">Most websites cost you money. Slow pages, unanswered messages, carts nobody finishes. I build the kind that pays for itself: it answers customers in seconds, books them and takes their money, even at 3 a.m. <b>70 projects. One person, start to finish.</b></p>
     <div class="hero__ctas">
       <a class="btn btn--red btn--lg magnetic" href="/marvin/book/" data-cursor="Book" data-track="hero-book">Book a free 20-min call <span class="btn__arrow">→</span></a>
       <a class="btn btn--line btn--lg magnetic" href="#work" data-cursor="Scroll">See the work</a>
     </div>
     <ul class="hero__proof mono" aria-label="Highlights">
-      <li><b>50</b> live projects</li><li><b>7</b> AI assistants shipped</li><li><b>2–5</b> weeks to launch</li>
+      <li><b>70</b> projects</li><li><b>7</b> AI assistants shipped</li><li><b>2–5</b> weeks to launch</li>
     </ul>
   </div>
 
@@ -277,7 +278,7 @@ ${nav("/marvin/")}
 </section>
 
 <section class="stats" aria-label="In numbers">
-  <div class="stat"><span class="stat__num"><b data-count="50">50</b></span><span class="mono">Live websites &amp; apps</span></div>
+  <div class="stat"><span class="stat__num"><b data-count="70">70</b></span><span class="mono">Websites &amp; apps</span></div>
   <div class="stat"><span class="stat__num"><b data-count="7">7</b></span><span class="mono">AI assistants answering right now</span></div>
   <div class="stat"><span class="stat__num"><b data-count="20">20</b>+</span><span class="mono">Industries</span></div>
   <div class="stat"><span class="stat__num">0<b class="pct">%</b></span><span class="mono">Commission on your sales</span></div>

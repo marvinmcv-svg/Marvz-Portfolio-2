@@ -215,7 +215,7 @@ if (rx) {
     if (has(s, ["cuanto", "precio", "cuesta", "costo", "presupuesto"])) return `Respuesta directa (en US$):\n\n**Presencia** US$2,900 (2–3 semanas): sitio rápido, Google y consultas a WhatsApp.\n**Casa Llena** US$5,900 (4–5 semanas): tienda o reservas con cobro con tarjeta.\n**Insignia** US$11,900 (7–9 semanas): sitio cinematográfico, asistente con IA, marca y app.\n\nAsistente con IA: US$1,290 + US$69/mes. Apps, CRMs y ERPs: precio fijo tras una llamada de 20 min. Pagas en tu moneda y en cuotas.\n\n${BOOK_ES}`;
     if (has(s, ["llamada", "reunion", "reservar", "agendar", "zoom", "meet"])) return `Elige el horario que te quede mejor por Google Meet, Zoom o WhatsApp. Es gratis, dura 20 minutos y sales con un plan y un precio fijo en 48 horas.\n\n${BOOK_ES}\n\n¿Prefieres escribir? ${WA_ES}`;
     if (has(s, ["tiempo", "cuando", "semanas", "rapido"])) return `Un sitio web sale en 2–3 semanas, una tienda o sistema de reservas en 4–5, y un recepcionista con IA en tu web actual en 1–2 semanas. Si me atraso, te regalo un mes de soporte por cada semana. ${BOOK_ES}`;
-    return `¡Hola! Marvin diseña y construye sitios web, tiendas online, recepcionistas y chatbots con IA, automatizaciones, apps móviles, CRMs y ERPs. 50 proyectos en vivo. Cuéntame de tu negocio y te muestro el más parecido, o ve directo: ${BOOK_ES} · ${WA_ES}`;
+    return `¡Hola! Marvin diseña y construye sitios web, tiendas online, recepcionistas y chatbots con IA, automatizaciones, apps móviles, CRMs y ERPs. 70 proyectos. Cuéntame de tu negocio y te muestro el más parecido, o ve directo: ${BOOK_ES} · ${WA_ES}`;
   }
 
   // Deep link: ?ask=… opens the receptionist with a question

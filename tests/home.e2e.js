@@ -56,6 +56,19 @@ const overflow = (page) => page.evaluate(() => document.documentElement.scrollWi
     check(dev, "home: Projects tab points at the canvas", (await page.locator('a[href="/projects/"]').count()) >= 2);
     await page.screenshot({ path: path.join(SHOTS, `${dev}-hero.png`) });
 
+    // Hero carousel: tabs switch slides, only one slide is reachable, pause works.
+    check(dev, "hero: four slides, one active", (await page.locator('.hs[data-active="true"]').count()) === 1 && (await page.locator(".hs").count()) === 4);
+    check(dev, "hero: inactive slides are inert", (await page.locator(".hs[inert]").count()) === 3);
+    await page.locator('.tab[data-go="1"]').click();
+    await page.waitForTimeout(400);
+    check(dev, "hero: a tab opens its slide", (await page.locator('.hs[data-slide="1"]').getAttribute("data-active")) === "true" && (await page.locator('.tab[data-go="1"]').getAttribute("aria-selected")) === "true");
+    check(dev, "hero: the slide brings its own pieces", (await page.locator('.stage__set').nth(1).getAttribute("data-active")) === "true");
+    await page.locator("#heroPause").click();
+    check(dev, "hero: pause button toggles", /Play/.test(await page.locator("#heroPause").getAttribute("aria-label")));
+    await page.locator('.tab[data-go="0"]').click();
+    await page.waitForTimeout(1200);
+    check(dev, "hero: main action in the hero", /Get a quote on WhatsApp/.test(await page.locator('.hs[data-active="true"] .btn--dark').textContent()));
+
     // Squishy Marvin: pull a cheek.
     const toon = page.locator("#toon");
     await toon.scrollIntoViewIfNeeded();
@@ -84,7 +97,7 @@ const overflow = (page) => page.evaluate(() => document.documentElement.scrollWi
     check(dev, "Marvin: drawn with WebGL", await page.evaluate(() => !!(window.__squish && window.__squish.webgl)));
 
     // Services playground
-    await page.locator("#play").scrollIntoViewIfNeeded();
+    await page.locator("#playground").scrollIntoViewIfNeeded();
     await page.waitForTimeout(2200);
     const blocks = await page.locator(".pb").count();
     check(dev, "playground: blocks dropped in", blocks >= 6, `${blocks}`);

@@ -112,7 +112,7 @@
 
   // Autoplay with a real clock, so pausing keeps the progress.
   let elapsed = 0, last = performance.now(), hover = false, focus = false, userPaused = reduce, onScreen = true;
-  const playing = () => !hover && !focus && !userPaused && onScreen && !document.hidden;
+  const playing = () => !document.documentElement.classList.contains("intro-on") && !hover && !focus && !userPaused && onScreen && !document.hidden;
   (function tick(now) {
     const dt = Math.min(100, now - last); last = now;
     if (playing()) {

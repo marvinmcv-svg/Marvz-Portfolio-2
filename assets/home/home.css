@@ -765,23 +765,6 @@ body.at-quote .wa-fab, body.menu-open .wa-fab { transform: translateY(160%); }
 [data-active="true"] > .hp .win__view img { animation-play-state: running; }
 @keyframes heroRoam { 0%, 8% { transform: translateY(0); } 92%, 100% { transform: translateY(calc(-100% + 100cqh)); } }
 
-/* ================= Intro: Welcome to Marvz Studio ================= */
-.intro { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; overflow: hidden; background: var(--sun); color: var(--ink); }
-.js:not(.no-intro) .intro { display: grid; }
-.intro.is-done { display: none !important; }
-.intro__burst { position: absolute; right: -8vmax; top: -8vmax; width: 34vmax; aspect-ratio: 1; background: var(--hot); clip-path: var(--burst); animation: mg-spin 26s linear infinite; }
-.intro__disc { position: absolute; left: -10vmax; bottom: -16vmax; width: 44vmax; aspect-ratio: 1; border-radius: 50%; background: #ffe36b; }
-.intro__in { position: relative; display: grid; justify-items: center; text-align: center; }
-.intro__mark { width: clamp(72px, 9vw, 120px); height: auto; filter: drop-shadow(0 20px 30px rgb(20 10 8 / .3)); }
-.intro__welcome { margin-top: 1.4rem; font: 500 .8rem/1 var(--mono); letter-spacing: .3em; text-transform: uppercase; overflow: hidden; }
-.intro__word { display: flex; margin-top: .6rem; font: 700 clamp(3.2rem, 11vw, 9.5rem)/.9 var(--display); font-stretch: 92%; letter-spacing: -.045em; overflow: hidden; padding-bottom: .08em; }
-.intro__word span, .intro__word b { display: inline-block; }
-.intro__word b { color: var(--red); }
-.intro__count { position: absolute; left: 50%; bottom: -5.5rem; transform: translateX(-50%); font-size: .8rem; letter-spacing: .14em; font-variant-numeric: tabular-nums; }
-/* CSS-only fallback when GSAP is missing */
-.intro:not(.is-gsap) .intro__word span, .intro:not(.is-gsap) .intro__word b { animation: introUp .9s var(--expo) both; animation-delay: calc(var(--n, 0) * 40ms); }
-@keyframes introUp { from { transform: translateY(110%); } }
-
 /* ================= Marvin: photo, orbit and big type, driven by scroll ================= */
 .mv { position: relative; isolation: isolate; overflow: hidden; background: var(--night); color: #fff; }
 .mv__pin { position: relative; min-height: 100svh; display: grid; align-items: center; padding-block: 7rem; }
@@ -830,7 +813,7 @@ body.at-quote .wa-fab, body.menu-open .wa-fab { transform: translateY(160%); }
 @media (max-width: 760px) { .wa-fab { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 72px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .win__view img, .intro__burst, .mv__burst i, .mv__orbit, .mv__orbit li img { animation: none !important; }
+  .win__view img, .mv__burst i, .mv__orbit, .mv__orbit li img { animation: none !important; }
 }
 .wa-fab { transform: translateY(16px) scale(.8); opacity: 0; pointer-events: none; transition: transform .6s var(--spring), opacity .3s; }
 body.past-hero .wa-fab { transform: none; opacity: 1; pointer-events: auto; }

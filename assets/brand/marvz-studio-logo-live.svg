@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" width="1040" height="240">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&amp;family=Instrument+Serif:ital@1&amp;display=swap');
+      .a { font-family: 'Inter Tight', sans-serif; font-weight: 600; letter-spacing: -0.03em; }
+      .b { font-family: 'Instrument Serif', serif; font-style: italic; }
+    </style>
+  </defs>
+  <rect width="100%" height="100%" fill="#181616"/>
+  <text x="30" y="82" font-size="72" fill="#fffddb"><tspan class="a">Marvz </tspan><tspan class="b" font-size="78">Studio</tspan></text>
+</svg>

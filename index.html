@@ -24,23 +24,34 @@
 <link rel="stylesheet" href="/assets/fx/jump.css?v=2">
 <link rel="stylesheet" href="/assets/fx/wa-funnel.css?v=2">
 <link rel="stylesheet" href="/assets/fx/rx.css?v=1">
-<link rel="stylesheet" href="/assets/home/home.css?v=4">
-<script>(function(d){var h=d.documentElement;h.classList.add('js');try{if(sessionStorage.getItem('marvz-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-intro')}catch(e){h.classList.add('no-intro')}setTimeout(function(){if(!window.__motionReady){h.classList.remove('js');h.classList.add('no-intro')}},2500)})(document)</script>
+<link rel="stylesheet" href="/assets/home/home.css?v=5">
+<style>
+.intro{display:none}
+.intro-on .intro,.intro.is-out{display:block;position:fixed;inset:0;z-index:1000}
+.intro-on .intro{background:#181616;cursor:pointer}
+.intro.is-out{pointer-events:none}
+.intro canvas{display:block;width:100%;height:100%}
+.intro__skip{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));min-height:44px;padding:0 20px;border:0;border-radius:999px;background:rgb(24 22 22/.72);color:#fffddb;font:500 15px/1 Geist,system-ui,sans-serif;cursor:pointer}
+.intro__skip:hover{background:#181616}
+.intro__skip:focus-visible{outline:2px solid #fffddb;outline-offset:3px}
+.is-out .intro__skip{display:none}
+.intro-on,.intro-on body{overflow:hidden}
+.intro-on main *{animation-play-state:paused!important}
+</style>
+<script>/* Loading film: decided here so the page never flashes before it. See assets/intro/intro.js */
+(function(d,w){try{var r=d.documentElement,q=/[?&]intro\b/.test(location.search),S=sessionStorage,K=localStorage;
+if(!q&&(S.getItem('marvz-intro')||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+r.classList.add('intro-on');if(!q&&K.getItem('marvz-intro'))r.classList.add('intro-short');
+S.setItem('marvz-intro','1');K.setItem('marvz-intro','1');
+setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}catch(e){}})(document,window)</script>
+<script>(function(d){d.documentElement.classList.add('js');setTimeout(function(){if(!window.__motionReady)d.documentElement.classList.remove('js')},2500)})(document)</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Marvz Studio","url":"https://marvzstudio.com/","image":"https://marvzstudio.com/assets/og.jpg","founder":{"@type":"Person","name":"Marvin"},"address":{"@type":"PostalAddress","addressLocality":"Santa Cruz de la Sierra","addressCountry":"BO"},"areaServed":"Worldwide","telephone":"+59177165787","knowsAbout":["Web design","Web development","E-commerce","AI receptionists","Chatbots","Mobile apps","CRM","ERP","Branding","Motion design"]}
 </script>
 </head>
 <body data-jump-auto="h1,h2">
+<div class="intro" id="intro" role="region" aria-label="Marvz Studio intro"><canvas aria-hidden="true"></canvas><button class="intro__skip" type="button">Skip intro</button></div>
 <a class="skip" href="#main">Skip to content</a>
-<div class="intro" id="intro" aria-hidden="true">
-  <i class="intro__burst"></i><i class="intro__disc"></i>
-  <div class="intro__in">
-    <svg class="intro__mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ff3831"/><path d="M32 13c13 0 20 8 20 21 0 13-9 22-20 22S12 47 12 34c0-13 7-21 20-21z" fill="#d9996f"/><path d="M12 33c-2-15 6-24 20-24 12 0 20 6 21 17-3-5-7-8-12-9-7 3-15 3-22 1-4 3-6 9-7 15z" fill="#141010"/><ellipse cx="25" cy="35" rx="4.6" ry="5.4" fill="#fff"/><ellipse cx="39" cy="35" rx="4.6" ry="5.4" fill="#fff"/><circle cx="25.5" cy="36" r="2.8" fill="#2a170b"/><circle cx="39.5" cy="36" r="2.8" fill="#2a170b"/><path d="M26 45c4 4 8 4 12 0" stroke="#5b1d16" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
-    <p class="intro__welcome">Welcome to</p>
-    <p class="intro__word"><span>M</span><span>a</span><span>r</span><span>v</span><span>z</span><span class="sp">&nbsp;</span><span>S</span><span>t</span><span>u</span><span>d</span><span>i</span><span>o</span><b>.</b></p>
-    <p class="intro__count mono"><span id="introNum">00</span>%</p>
-  </div>
-</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -652,6 +663,9 @@
     <div class="rx__foot"><a href="/marvin/book/">Book a call</a><a href="https://wa.me/59177165787" target="_blank" rel="noopener">WhatsApp Marvin</a></div>
   </section>
 </div>
+<script src="/assets/intro/type.js?v=1" defer></script>
+<script src="/assets/intro/film.js?v=1" defer></script>
+<script src="/assets/intro/intro.js?v=1" defer></script>
 <script src="/marvin/vendor/gsap.min.js" defer></script>
 <script src="/marvin/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/marvin/vendor/lenis.min.js" defer></script>
@@ -660,7 +674,7 @@
 <script src="/assets/home/playground.js?v=2" defer></script>
 <script src="/assets/work/long.js?v=3" defer></script>
 <script src="/assets/fx/roam.js?v=3" defer></script>
-<script src="/assets/home/home.js?v=4" defer></script>
+<script src="/assets/home/home.js?v=5" defer></script>
 <script type="module" src="/marvin/rx.js?v=1"></script>
 </body>
 </html>

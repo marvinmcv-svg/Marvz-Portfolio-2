@@ -112,7 +112,7 @@
 
   // Autoplay with a real clock, so pausing keeps the progress.
   let elapsed = 0, last = performance.now(), hover = false, focus = false, userPaused = reduce, onScreen = true;
-  const playing = () => !hover && !focus && !userPaused && onScreen && !document.hidden;
+  const playing = () => !document.documentElement.classList.contains("intro-on") && !hover && !focus && !userPaused && onScreen && !document.hidden;
   (function tick(now) {
     const dt = Math.min(100, now - last); last = now;
     if (playing()) {
@@ -152,45 +152,6 @@
       py = ((e.clientY - r.top) / r.height - 0.5) * 2;
       if (!raf) raf = requestAnimationFrame(() => { raf = 0; hero.style.setProperty("--px", px.toFixed(3)); hero.style.setProperty("--py", py.toFixed(3)); });
     });
-  }
-
-  /* ---------- Intro: Welcome to Marvz Studio (once per visit) ---------- */
-  const introEl = $("#intro");
-  const introOn = introEl && !document.documentElement.classList.contains("no-intro") && getComputedStyle(introEl).display !== "none";
-  if (introOn) {
-    document.body.classList.add("intro-on");
-    if (lenis) lenis.stop();
-    const letters = $$(".intro__word span, .intro__word b", introEl);
-    letters.forEach((l, k) => l.style.setProperty("--n", k));
-    const num = $("#introNum");
-    let tl = null;
-    const finish = () => {
-      if (introEl.classList.contains("is-done")) return;
-      try { sessionStorage.setItem("marvz-intro", "1"); } catch (e) {}
-      introEl.classList.add("is-done");
-      document.body.classList.remove("intro-on");
-      if (lenis) lenis.start();
-      if (ST) ST.refresh();
-    };
-    const skip = () => { if (tl) tl.kill(); finish(); };
-    introEl.addEventListener("click", skip);
-    addEventListener("keydown", skip, { once: true });
-    if (G) {
-      introEl.classList.add("is-gsap");
-      const o = { v: 0 };
-      G.set(introEl, { clipPath: "circle(150% at 50% 50%)" });
-      tl = G.timeline({ onComplete: finish });
-      tl.from(".intro__mark", { scale: 0, rotate: -200, duration: 0.9, ease: "back.out(1.8)" })
-        .from(".intro__welcome", { yPercent: 120, opacity: 0, duration: 0.6, ease: "expo.out" }, "-=0.45")
-        .from(letters, { yPercent: 115, rotate: 8, duration: 0.85, ease: "expo.out", stagger: 0.035 }, "-=0.4")
-        .to(o, { v: 100, duration: 1.3, ease: "power2.inOut", onUpdate: () => { num.textContent = String(Math.round(o.v)).padStart(2, "0"); } }, 0.2)
-        .to(".intro__mark", { rotate: 360, duration: 0.9, ease: "power3.inOut" }, "-=0.5")
-        .to(".intro__in", { yPercent: -18, opacity: 0, duration: 0.6, ease: "power3.in" }, "+=0.15")
-        .to(introEl, { clipPath: "circle(0% at 50% 50%)", duration: 0.9, ease: "expo.inOut" }, "-=0.35");
-    } else {
-      let n = 0;
-      const t = setInterval(() => { n = Math.min(100, n + 4); num.textContent = String(n).padStart(2, "0"); if (n >= 100) { clearInterval(t); setTimeout(finish, 300); } }, 50);
-    }
   }
 
   /* ================= Scroll motion ================= */

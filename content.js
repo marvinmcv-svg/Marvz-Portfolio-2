@@ -1499,7 +1499,7 @@ window.MARVZ_CONTENT = {
       "name": "Coded",
       "sector": "Education · Travel",
       "type": "Website",
-      "url": "https://coded-five.vercel.app/es",
+      "url": "https://coded.marvinmcv.workers.dev/es",
       "tagline": "The world is the classroom.",
       "desc": "A bilingual site for a borderless STEAM school that takes 11 to 17-year-olds to Orlando, the UK and Tokyo for hands-on tech programs. Families and schools compare programs and upcoming cohorts, read the safety model and book a call, and Cody, an AI assistant, answers their questions.",
       "langs": "Spanish · English",
@@ -1522,14 +1522,15 @@ window.MARVZ_CONTENT = {
           "Captación de clientes"
         ]
       },
-      "v": "mih1127"
+      "v": "mm1229",
+      "long": 1
     },
     {
       "slug": "isotek",
       "name": "ISOTEK LATAM",
       "sector": "Industrial engineering",
       "type": "Website",
-      "url": "https://isotek-amber.vercel.app/es",
+      "url": "https://isotek.marvinmcv.workers.dev/es",
       "tagline": "One supplier. Turnkey EPC projects.",
       "desc": "A bilingual site for an industrial engineering, procurement and construction company working across Latin America: motor control centers, low and medium voltage, instrumentation and metal fabrication. The whole site is drawn like a single-line electrical diagram, and the team updates projects and news from its own content studio.",
       "langs": "Spanish · English",
@@ -1553,7 +1554,9 @@ window.MARVZ_CONTENT = {
           "Bilingüe",
           "Dirección de arte"
         ]
-      }
+      },
+      "v": "mm1229",
+      "long": 1
     },
     {
       "slug": "fogo-de-chao",
@@ -1714,7 +1717,7 @@ window.MARVZ_CONTENT = {
       "name": "Robin Thicke",
       "sector": "Music",
       "type": "Artist website",
-      "url": "https://robin-thicke.vercel.app/",
+      "url": "https://robin-thicke.marvinmcv.workers.dev/",
       "tagline": "Five-time GRAMMY nominee. Diamond-selling artist.",
       "desc": "The official site for a singer, songwriter and producer: the new single with DreamDoll front and center, streaming links, the full story from writing for Michael Jackson and Usher at sixteen to Blurred Lines, plus TV work and 2026 tour dates.",
       "langs": "English",
@@ -1737,14 +1740,15 @@ window.MARVZ_CONTENT = {
           "Dirección de arte"
         ]
       },
-      "v": "mih1127"
+      "v": "mm1229",
+      "long": 1
     },
     {
       "slug": "farruko",
       "name": "Farruko",
       "sector": "Music",
       "type": "Artist website",
-      "url": "https://farruko.vercel.app/",
+      "url": "https://farruko.marvinmcv.workers.dev/",
       "tagline": "El Talento del Bloque.",
       "desc": "A high-energy world for the Puerto Rican star's Cvrbon Vrmor era: the latest remix and singles up top, the EDM remixes with Steve Aoki and Alan Walker, and 15 years of records, videos and story to dig through.",
       "langs": "Spanish · English",
@@ -1767,14 +1771,15 @@ window.MARVZ_CONTENT = {
           "Animación"
         ]
       },
-      "v": "mih1127"
+      "v": "mm1229",
+      "long": 1
     },
     {
       "slug": "jerry-rivera",
       "name": "Jerry Rivera",
       "sector": "Music",
       "type": "Artist website",
-      "url": "https://jerry-rivera-oficial.vercel.app/",
+      "url": "https://jerry-rivera.marvinmcv.workers.dev/",
       "tagline": "El Bebé de la Salsa.",
       "desc": "The official site for the salsa icon from Humacao: the new album Mi Isla del Encanto, music and videos, a discography that includes the best-selling salsa album in history, Billboard number ones and upcoming shows.",
       "langs": "Spanish",
@@ -1797,14 +1802,15 @@ window.MARVZ_CONTENT = {
           "Shows"
         ]
       },
-      "v": "mih1127"
+      "v": "mm1229",
+      "long": 1
     },
     {
       "slug": "angello-miami",
       "name": "Angello Miami",
       "sector": "Photography & film",
       "type": "Portfolio",
-      "url": "https://angello-miami.vercel.app/",
+      "url": "https://angello-miami.marvinmcv.workers.dev/",
       "tagline": "Be the star of your own timeless masterpiece.",
       "desc": "A cinematic portfolio for a Miami Beach photographer, filmmaker and creative director with 15+ album covers and 50+ music videos. Artists, brands and couples see the work, the services from portraits to drone, and book a shoot.",
       "langs": "English",
@@ -1827,14 +1833,15 @@ window.MARVZ_CONTENT = {
           "Dirección de arte"
         ]
       },
-      "v": "mih1127"
+      "v": "mm1229",
+      "long": 1
     },
     {
       "slug": "cosmet",
       "name": "Cosmet",
       "sector": "Luxury beauty",
       "type": "E-commerce",
-      "url": "https://cosmet-sable.vercel.app/",
+      "url": "https://cosmet.marvinmcv.workers.dev/",
       "tagline": "The club that doesn't require a membership.",
       "desc": "A luxury beauty store for a retailer selling in Bolivia since 1975: fragrance, makeup and skincare from Chanel, Dior, Guerlain and 60+ houses, new arrivals, gift sets and in-store appointments across Santa Cruz, La Paz and Cochabamba.",
       "langs": "Spanish",
@@ -1857,14 +1864,15 @@ window.MARVZ_CONTENT = {
           "Citas"
         ]
       },
-      "v": "mih1127"
+      "v": "mm1229",
+      "long": 1
     },
     {
       "slug": "extracto-importado",
       "name": "Extracto Importado",
       "sector": "Fragrance",
       "type": "E-commerce",
-      "url": "https://extracto-importado-beryl.vercel.app/",
+      "url": "https://extracto-importado.marvinmcv.workers.dev/",
       "tagline": "Your scent speaks for you.",
       "desc": "A store built to sell during Black Friday: 156 high-concentration fragrances that last 8+ hours, 100 ml bottles at Bs 350, bundles of two and four, free shipping to all nine departments and a virtual assistant to pick the right scent.",
       "langs": "Spanish",
@@ -1887,14 +1895,15 @@ window.MARVZ_CONTENT = {
           "WhatsApp"
         ]
       },
-      "v": "mih1127"
+      "v": "mm1229",
+      "long": 1
     },
     {
       "slug": "prompt-atlas",
       "name": "Prompt Atlas",
       "sector": "AI tools",
       "type": "Web app",
-      "url": "https://prompt-library-seven-theta.vercel.app/",
+      "url": "https://prompt-atlas.marvinmcv.workers.dev/",
       "tagline": "Type this. Get this.",
       "desc": "An AI prompt library for images and video: 599 prompts and 1,799 copy-ready examples for Google Flow, Veo, ChatGPT, Midjourney and Higgsfield, each with real rendered results, plus prompt builders and step-by-step campaign workflows.",
       "langs": "English",
@@ -1917,7 +1926,8 @@ window.MARVZ_CONTENT = {
           "Biblioteca"
         ]
       },
-      "v": "mih1127"
+      "v": "mm1229",
+      "long": 1
     },
     {
       "slug": "product-suite",
@@ -1954,7 +1964,7 @@ window.MARVZ_CONTENT = {
       "name": "Chicken's Kingdom",
       "sector": "Food · Fast food chain",
       "type": "Website + ordering",
-      "url": "https://chickens-kingdom.vercel.app/",
+      "url": "https://chickens-kingdom.marvinmcv.workers.dev/",
       "tagline": "Con la pechuga en alto.",
       "desc": "An ordering site for a fried-chicken chain with 14 branches in Cochabamba and Santa Cruz since 2000. Combos and weekly promos up front, a live “open now” count, branch picker for delivery or pickup, checkout in the cart and Pollit-IA, an assistant that builds the order for WhatsApp.",
       "langs": "Spanish",
@@ -1979,14 +1989,15 @@ window.MARVZ_CONTENT = {
           "WhatsApp"
         ]
       },
-      "v": "mih1127"
+      "v": "mm1229",
+      "long": 1
     },
     {
       "slug": "pizza-rio",
       "name": "Pizza Río",
       "sector": "Food · Pizzeria chain",
       "type": "Website + ordering",
-      "url": "https://pizza-rio-orpin.vercel.app/",
+      "url": "https://pizza-rio.marvinmcv.workers.dev/",
       "tagline": "#ConVosEnTodas.",
       "desc": "An ordering site for a 21-branch pizza chain in Santa Cruz. Daily promos in a hero carousel, combos, reels, a branch picker for delivery or pickup, Rio-IA for ordering, and a private admin with reports.",
       "langs": "Spanish",
@@ -2011,14 +2022,15 @@ window.MARVZ_CONTENT = {
           "WhatsApp"
         ]
       },
-      "v": "mih1127"
+      "v": "mm1229",
+      "long": 1
     },
     {
       "slug": "patio-design",
       "name": "Patio Design",
       "sector": "Retail · Lifestyle center",
       "type": "Website",
-      "url": "https://patio-design-three.vercel.app/",
+      "url": "https://patio-design.marvinmcv.workers.dev/",
       "tagline": "Un lugar de estar.",
       "desc": "A site for a Santa Cruz lifestyle center where fashion and food meet among plants and fountains. A store and restaurant directory, events and seasonal campaigns like Black Week, opening hours and directions, with a calm editorial look.",
       "langs": "Spanish",
@@ -2041,14 +2053,15 @@ window.MARVZ_CONTENT = {
           "Diseño editorial"
         ]
       },
-      "v": "mih1127"
+      "v": "mm1229",
+      "long": 1
     },
     {
       "slug": "founders-ai",
       "name": "Founders AI",
       "sector": "Startups · AI · SaaS",
       "type": "SaaS",
-      "url": "https://founders-ai-bice.vercel.app/",
+      "url": "https://founders-ai.marvinmcv.workers.dev/",
       "tagline": "See the next generation of founders before anyone else.",
       "desc": "The intelligence engine of a startup ecosystem in Santa Cruz: live data on companies, founders, investors and deals across Latin America, with search, signals and an API. The marketing site, docs and status page sit alongside an invite-only app.",
       "langs": "English · Spanish",
@@ -2073,14 +2086,15 @@ window.MARVZ_CONTENT = {
           "Panel"
         ]
       },
-      "v": "mih1127"
+      "v": "mm1229",
+      "long": 1
     },
     {
       "slug": "volt-lab",
       "name": "Volt Lab",
       "sector": "Education · STEM for kids",
       "type": "Web app",
-      "url": "https://volt-lab-five.vercel.app/",
+      "url": "https://volt-lab.marvinmcv.workers.dev/",
       "tagline": "Build real gadgets with Arduino.",
       "desc": "A game that teaches kids Arduino. They snap code blocks together, wire LEDs, buttons and motors on a 3D breadboard, and work through 18 missions across 6 worlds for stars, XP and robot parts. Teachers create classes, set homework with due dates and watch progress.",
       "langs": "English",
@@ -2105,14 +2119,14 @@ window.MARVZ_CONTENT = {
           "Programación con bloques"
         ]
       },
-      "v": "mih1127"
+      "v": "mm1229"
     },
     {
       "slug": "ai-creators-guild",
       "name": "AI Creators Guild",
       "sector": "Education · AI course",
       "type": "Web app",
-      "url": "https://ai-creators-guild.vercel.app/",
+      "url": "https://ai-creators-guild.marvinmcv.workers.dev/",
       "tagline": "Learn AI by making things.",
       "desc": "A student hub for a 70-lesson AI course. Quests cover images, video, websites, agents, mobile apps and games and end in a Demo Day, with a Guild card, XP and streaks, tool guides and a help ladder for when students get stuck.",
       "langs": "English",
@@ -2135,14 +2149,15 @@ window.MARVZ_CONTENT = {
           "IA"
         ]
       },
-      "v": "mih1127"
+      "v": "mm1229",
+      "long": 1
     },
     {
       "slug": "ap-precalc",
       "name": "Precalc Playbook",
       "sector": "Education · AP study guide",
       "type": "Web app",
-      "url": "https://ap-precalc-playbook.vercel.app/",
+      "url": "https://ap-precalc-playbook.marvinmcv.workers.dev/",
       "tagline": "lim study→∞ score = A.",
       "desc": "An interactive AP Precalculus guide for Units 1 and 2. Every College Board topic is split into short levels with a quick check, then an MCQ Arena and FRQ Gym in exam style, a 7-day plan, topic-matched video lessons and an AI tutor. Progress saves on the device.",
       "langs": "English",
@@ -2165,14 +2180,15 @@ window.MARVZ_CONTENT = {
           "Tutor con IA"
         ]
       },
-      "v": "mih1127"
+      "v": "mm1229",
+      "long": 1
     },
     {
       "slug": "apush",
       "name": "US AP History",
       "sector": "Education · AP study guide",
       "type": "Web app",
-      "url": "https://apush-field-notes.vercel.app/",
+      "url": "https://apush-field-notes.marvinmcv.workers.dev/",
       "tagline": "Let's make history stick.",
       "desc": "An AP U.S. History study hub for Units 1 to 5 (1491–1877), told with real paintings, history's “group chats”, flashcards, timeline games and AP-style questions, with Mr Marvin, an AI tutor, on every page.",
       "langs": "English",
@@ -2195,7 +2211,8 @@ window.MARVZ_CONTENT = {
           "Tutor con IA"
         ]
       },
-      "v": "mih1127"
+      "v": "mm1229",
+      "long": 1
     }
   ],
   "ticker": [

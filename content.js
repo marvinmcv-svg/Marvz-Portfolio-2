@@ -16,6 +16,606 @@ window.MARVZ_CONTENT = {
   ],
   "projects": [
     {
+      "slug": "bubble-tea-house",
+      "name": "Bubble Tea House",
+      "sector": "Food · Bubble tea",
+      "type": "Website + Ordering",
+      "url": "https://bubble-tea-house.marvinmcv.workers.dev/",
+      "tagline": "La casa del bubble tea.",
+      "desc": "A loud, juicy site for a bubble tea house in Santa Cruz. Swipe through the flavours of the season, browse 76 drinks in 6 categories, build your own cup step by step, and order for pickup or book a table in one WhatsApp message. Perla, an AI assistant, helps you choose.",
+      "langs": "Spanish",
+      "tags": [
+        "Build-your-own",
+        "WhatsApp orders",
+        "AI assistant",
+        "Menu of 76"
+      ],
+      "es": {
+        "sector": "Gastronomía · Bubble tea",
+        "type": "Sitio web + pedidos",
+        "tagline": "La casa del bubble tea.",
+        "desc": "Un sitio ruidoso y jugoso para una casa de bubble tea en Santa Cruz. Desliza los sabores de temporada, explora 76 bebidas en 6 categorías, arma tu vaso paso a paso y pide para recoger o reserva mesa en un solo mensaje de WhatsApp. Perla, una asistente con IA, te ayuda a elegir.",
+        "langs": "Español",
+        "tags": [
+          "Arma el tuyo",
+          "Pedidos por WhatsApp",
+          "Asistente con IA",
+          "Carta de 76"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
+      "slug": "bubble-tea-play",
+      "name": "Bubble Tea House · Ten to play with",
+      "sector": "Food · Concept",
+      "type": "Interactive mockups",
+      "url": "https://bubble-tea-house-mockups.marvinmcv.workers.dev/",
+      "tagline": "Ten homepages you can play with.",
+      "desc": "Ten homepage concepts for Bubble Tea House, and every one is a toy: stir the screen to mix flavours, order from a claw machine, compose a beat where each cup is an instrument, catch falling fruit to pick your drink, or ride through a straw with the pearls.",
+      "langs": "Spanish",
+      "tags": [
+        "Concept work",
+        "Games",
+        "Motion",
+        "Sound"
+      ],
+      "es": {
+        "sector": "Gastronomía · Concepto",
+        "type": "Mockups interactivos",
+        "tagline": "Diez portadas para jugar.",
+        "desc": "Diez conceptos de portada para Bubble Tea House, y cada uno es un juguete: revuelve la pantalla para mezclar sabores, pide desde una máquina de garra, compone un ritmo donde cada vaso es un instrumento, atrapa fruta para elegir tu bebida o viaja por un sorbete con las perlas.",
+        "langs": "Español",
+        "tags": [
+          "Trabajo conceptual",
+          "Juegos",
+          "Animación",
+          "Sonido"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
+      "slug": "pollos-kiky",
+      "name": "Pollos Kiky",
+      "sector": "Food · Chicken chain",
+      "type": "Website + Ordering",
+      "url": "https://pollos-kiky.marvinmcv.workers.dev/",
+      "tagline": "Dame llopo.",
+      "desc": "A purple-and-yellow site with attitude for a wood-fired and broaster chicken chain with 12 branches in Santa Cruz. The deal of the day changes by weekday, customers build their order and send it on WhatsApp, find the nearest branch, and book the weekend Kids Party.",
+      "langs": "Spanish",
+      "tags": [
+        "WhatsApp orders",
+        "Daily promos",
+        "12 branches",
+        "Brand voice"
+      ],
+      "es": {
+        "sector": "Gastronomía · Cadena de pollos",
+        "type": "Sitio web + pedidos",
+        "tagline": "Dame llopo.",
+        "desc": "Un sitio morado y amarillo con actitud para una cadena de pollo a la leña y broaster con 12 locales en Santa Cruz. La promo cambia según el día, el cliente arma su pedido y lo manda por WhatsApp, encuentra su local más cercano y reserva la Kids Party del fin de semana.",
+        "langs": "Español",
+        "tags": [
+          "Pedidos por WhatsApp",
+          "Promos del día",
+          "12 locales",
+          "Voz de marca"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
+      "slug": "pollos-el-solar",
+      "name": "Pollos El Solar",
+      "sector": "Food · Chicken chain",
+      "type": "Website + Ordering",
+      "url": "https://pollos-el-solar.marvinmcv.workers.dev/",
+      "tagline": "Sabroso hasta los huesos.",
+      "desc": "A sunny, poster-style site for a broasted chicken chain that has kept the same recipe since 1983. Customers order online in about a minute and the nearest of its 14 branches prepares it, with no delivery-app commissions. Buckets, combos and the full menu sit one tap away.",
+      "langs": "Spanish",
+      "tags": [
+        "Online ordering",
+        "14 branches",
+        "Branch finder",
+        "AI assistant"
+      ],
+      "es": {
+        "sector": "Gastronomía · Cadena de pollos",
+        "type": "Sitio web + pedidos",
+        "tagline": "Sabroso hasta los huesos.",
+        "desc": "Un sitio soleado, estilo afiche, para una cadena de pollo broasted con la misma receta desde 1983. El cliente pide en línea en un minuto y lo prepara la más cercana de sus 14 sucursales, sin comisiones de apps. Baldes, combos y el menú completo a un toque.",
+        "langs": "Español",
+        "tags": [
+          "Pedidos en línea",
+          "14 sucursales",
+          "Buscador de sucursal",
+          "Asistente con IA"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
+      "slug": "pollo-brasil",
+      "name": "Pollo Brasil",
+      "sector": "Food · Chicken chain",
+      "type": "Website + Ordering",
+      "url": "https://pollo-brasil.marvinmcv.workers.dev/",
+      "tagline": "Hecho al carbón.",
+      "desc": "A green-and-yellow site for a charcoal-grilled chicken and burger chain with four branches in Santa Cruz. Each weekday has its own deal, the menu builds a WhatsApp order in four steps, TikTok videos show the chicken coming off the grill, and BrasIA answers questions.",
+      "langs": "Spanish",
+      "tags": [
+        "Weekly promos",
+        "WhatsApp orders",
+        "TikTok wall",
+        "AI assistant"
+      ],
+      "es": {
+        "sector": "Gastronomía · Cadena de pollos",
+        "type": "Sitio web + pedidos",
+        "tagline": "Hecho al carbón.",
+        "desc": "Un sitio verde y amarillo para una cadena de pollo a la brasa y hamburguesas con cuatro sucursales en Santa Cruz. Cada día tiene su promo, el menú arma el pedido de WhatsApp en cuatro pasos, los videos de TikTok muestran el pollo saliendo de la brasa y BrasIA responde dudas.",
+        "langs": "Español",
+        "tags": [
+          "Promos semanales",
+          "Pedidos por WhatsApp",
+          "Muro de TikTok",
+          "Asistente con IA"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
+      "slug": "pollos-pampeno",
+      "name": "Pollos Pampeño",
+      "sector": "Food · Chicken chain",
+      "type": "Website + Ordering",
+      "url": "https://pollos-pampeno.marvinmcv.workers.dev/",
+      "tagline": "Rico hasta el codo.",
+      "desc": "A bold red-and-yellow site for a broaster chicken brand in Santa Cruz and Cochabamba. Promos and the menu come first, branches have directions and delivery buttons, the story of finally owning its own building gets its own chapter, and Pampe AI helps people order.",
+      "langs": "Spanish",
+      "tags": [
+        "Promos",
+        "WhatsApp orders",
+        "3 branches",
+        "AI assistant"
+      ],
+      "es": {
+        "sector": "Gastronomía · Cadena de pollos",
+        "type": "Sitio web + pedidos",
+        "tagline": "Rico hasta el codo.",
+        "desc": "Un sitio rojo y amarillo para una marca de pollo broaster en Santa Cruz y Cochabamba. Primero las promos y el menú, cada sucursal tiene cómo llegar y botón de pedido, la historia de su casa propia tiene su propio capítulo y Pampe AI ayuda a pedir.",
+        "langs": "Español",
+        "tags": [
+          "Promos",
+          "Pedidos por WhatsApp",
+          "3 sucursales",
+          "Asistente con IA"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
+      "slug": "biguer",
+      "name": "BIGUER",
+      "sector": "Food · Smash burgers",
+      "type": "Website + Ordering",
+      "url": "https://biguer.marvinmcv.workers.dev/",
+      "tagline": "No vendemos hamburguesas, hacemos BIGUERS.",
+      "desc": "An orange, sticker-loud site for a smash burger brand with two locations in Santa Cruz. A carousel of the eight Biguers, a combo builder with fries and a drink, ordering in four steps, and BigIA, an assistant that helps people choose.",
+      "langs": "Spanish",
+      "tags": [
+        "Combo builder",
+        "WhatsApp orders",
+        "2 locations",
+        "AI assistant"
+      ],
+      "es": {
+        "sector": "Gastronomía · Smash burgers",
+        "type": "Sitio web + pedidos",
+        "tagline": "No vendemos hamburguesas, hacemos BIGUERS.",
+        "desc": "Un sitio naranja y lleno de stickers para una marca de smash burgers con dos locales en Santa Cruz. Un carrusel de las ocho Biguers, un armador de combo con papas y bebida, pedido en cuatro pasos y BigIA, un asistente que ayuda a elegir.",
+        "langs": "Español",
+        "tags": [
+          "Armador de combo",
+          "Pedidos por WhatsApp",
+          "2 locales",
+          "Asistente con IA"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
+      "slug": "papu-smash",
+      "name": "Papu Smash",
+      "sector": "Food · Smash burgers",
+      "type": "Website + Ordering",
+      "url": "https://papu-smash.marvinmcv.workers.dev/",
+      "tagline": "Smash sin piedad.",
+      "desc": "A heavy, grill-hot site for a smash burger spot in Equipetrol. It explains the smash and the crust, lists 15 burgers as order tickets, lets you build your own stack with a live price, and sends everything to WhatsApp.",
+      "langs": "Spanish · English",
+      "tags": [
+        "Build your stack",
+        "WhatsApp orders",
+        "Menu tickets",
+        "Bilingual"
+      ],
+      "es": {
+        "sector": "Gastronomía · Smash burgers",
+        "type": "Sitio web + pedidos",
+        "tagline": "Smash sin piedad.",
+        "desc": "Un sitio pesado y caliente como la plancha para un local de smash burgers en Equipetrol. Explica el smash y la costra, muestra 15 hamburguesas como comandas, deja armar tu stack con precio en vivo y lo manda todo a WhatsApp.",
+        "langs": "Español · Inglés",
+        "tags": [
+          "Arma tu stack",
+          "Pedidos por WhatsApp",
+          "Comandas",
+          "Bilingüe"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
+      "slug": "dyes-grill",
+      "name": "D'Yes Grill",
+      "sector": "Food · Grill",
+      "type": "Website + Ordering",
+      "url": "https://dyes-grill.marvinmcv.workers.dev/",
+      "tagline": "Fuego de verdad.",
+      "desc": "A smoky, ember-lit site for an American-style grill in Santa Cruz: BBQ burgers, smoked ribs and wings. Signature plates up front, the weekend specials, the full menu by category and an order builder that sends pickup or delivery orders to WhatsApp.",
+      "langs": "Spanish",
+      "tags": [
+        "Order builder",
+        "WhatsApp orders",
+        "Weekend specials",
+        "AI assistant"
+      ],
+      "es": {
+        "sector": "Gastronomía · Parrilla",
+        "type": "Sitio web + pedidos",
+        "tagline": "Fuego de verdad.",
+        "desc": "Un sitio ahumado y con brasas para una parrilla de estilo americano en Santa Cruz: hamburguesas BBQ, costillas ahumadas y alitas. Platos firma al frente, los especiales del fin de semana, la carta por categorías y un armador de pedido que manda el delivery o el recojo a WhatsApp.",
+        "langs": "Español",
+        "tags": [
+          "Armador de pedido",
+          "Pedidos por WhatsApp",
+          "Especiales",
+          "Asistente con IA"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
+      "slug": "tinto-carnes-vinos",
+      "name": "TINTO carnes & vinos",
+      "sector": "Food · Steakhouse",
+      "type": "Website + Reservations",
+      "url": "https://tinto-carnes-vinos.marvinmcv.workers.dev/",
+      "tagline": "Carnes al fuego, vinos seleccionados.",
+      "desc": "An elegant wine-red site for a steakhouse with two locations and a cellar of more than 1,500 wines. Cuts are shown as a slideshow with prices, guests browse the cellar by winery and country, book a table or a private room, and save dishes to a personal selection.",
+      "langs": "Spanish",
+      "tags": [
+        "Reservations",
+        "Wine cellar",
+        "Private rooms",
+        "AI assistant"
+      ],
+      "es": {
+        "sector": "Gastronomía · Parrilla",
+        "type": "Sitio web + reservas",
+        "tagline": "Carnes al fuego, vinos seleccionados.",
+        "desc": "Un sitio elegante color vino para una parrilla con dos locales y una cava de más de 1.500 vinos. Los cortes se muestran en un carrusel con precios, los invitados recorren la cava por bodega y país, reservan mesa o ambiente privado y guardan platos en su selección.",
+        "langs": "Español",
+        "tags": [
+          "Reservas",
+          "Cava de vinos",
+          "Ambientes privados",
+          "Asistente con IA"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
+      "slug": "caudilla",
+      "name": "Caudilla",
+      "sector": "Food · Grill",
+      "type": "Website + Reservations",
+      "url": "https://caudilla-parrilla.marvinmcv.workers.dev/",
+      "tagline": "Una parrilla contemporánea.",
+      "desc": "A deep-green, editorial site for the new concept from El Arriero, a grill founded in 1989. Signature dishes rotate in the hero with prices, the bar and wine list get their own chapter, and guests book a table or order pickup in four steps.",
+      "langs": "Spanish",
+      "tags": [
+        "Reservations",
+        "Pickup orders",
+        "Bar & wine",
+        "AI assistant"
+      ],
+      "es": {
+        "sector": "Gastronomía · Parrilla",
+        "type": "Sitio web + reservas",
+        "tagline": "Una parrilla contemporánea.",
+        "desc": "Un sitio editorial verde profundo para el nuevo concepto de El Arriero, parrilla fundada en 1989. Los platos firma rotan en la portada con precios, el bar y la carta de vinos tienen su capítulo y los invitados reservan mesa o piden para llevar en cuatro pasos.",
+        "langs": "Español",
+        "tags": [
+          "Reservas",
+          "Pedidos para llevar",
+          "Bar y vinos",
+          "Asistente con IA"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
+      "slug": "jardin-de-asia",
+      "name": "Jardín de Asia",
+      "sector": "Food · Asian restaurant",
+      "type": "Website + Reservations",
+      "url": "https://jardin-de-asia.marvinmcv.workers.dev/",
+      "tagline": "Asia, a otra altura.",
+      "desc": "A warm, cinematic site for an Asian restaurant on the 28th floor of Green Tower, with 18 years of history. Lunch with a view, dinners over the city, live teppanyaki and Sunday brunch with TeppanKids, all bookable online in four steps.",
+      "langs": "Spanish",
+      "tags": [
+        "Reservations",
+        "Brunch & events",
+        "Video",
+        "AI assistant"
+      ],
+      "es": {
+        "sector": "Gastronomía · Cocina asiática",
+        "type": "Sitio web + reservas",
+        "tagline": "Asia, a otra altura.",
+        "desc": "Un sitio cálido y cinematográfico para un restaurante asiático en el piso 28 del Green Tower, con 18 años de historia. Almuerzo con vista, cenas sobre la ciudad, teppanyaki en vivo y brunch dominical con TeppanKids, todo reservable en línea en cuatro pasos.",
+        "langs": "Español",
+        "tags": [
+          "Reservas",
+          "Brunch y eventos",
+          "Video",
+          "Asistente con IA"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
+      "slug": "chalet-la-suisse",
+      "name": "Chalet La Suisse",
+      "sector": "Food · Swiss restaurant",
+      "type": "Website + Reservations",
+      "url": "https://chalet-la-suisse.marvinmcv.workers.dev/",
+      "tagline": "Cocina de altura.",
+      "desc": "A candle-lit site for a Swiss restaurant in Barrio Sirari, open since 1998. Fondue, lobster tail and duck lead the menu, a gallery shows every plate as it reaches the table, and guests book in four steps on the site or on WhatsApp.",
+      "langs": "Spanish",
+      "tags": [
+        "Reservations",
+        "Menu gallery",
+        "Family story",
+        "AI assistant"
+      ],
+      "es": {
+        "sector": "Gastronomía · Cocina suiza",
+        "type": "Sitio web + reservas",
+        "tagline": "Cocina de altura.",
+        "desc": "Un sitio a la luz de las velas para un restaurante suizo en el Barrio Sirari, abierto desde 1998. Fondue, cola de langosta y magret de pato encabezan la carta, una galería muestra cada plato tal como llega a la mesa y los invitados reservan en cuatro pasos en el sitio o por WhatsApp.",
+        "langs": "Español",
+        "tags": [
+          "Reservas",
+          "Galería de platos",
+          "Historia familiar",
+          "Asistente con IA"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
+      "slug": "flow-bolivia",
+      "name": "FLOW",
+      "sector": "Drinks brand",
+      "type": "Brand website",
+      "url": "https://flow-bolivia.marvinmcv.workers.dev/",
+      "tagline": "Se festeja, se brinda, se fluye.",
+      "desc": "A neon, can-first site for a Bolivian party drink made in Santa Cruz. An age gate, four flavours in their own colours, a product page for each can, where to buy it across Bolivia and a form for shops that want to stock it.",
+      "langs": "Spanish",
+      "tags": [
+        "Brand",
+        "Product pages",
+        "Age gate",
+        "Stockist form"
+      ],
+      "es": {
+        "sector": "Marca de bebidas",
+        "type": "Sitio de marca",
+        "tagline": "Se festeja, se brinda, se fluye.",
+        "desc": "Un sitio neón, con la lata como protagonista, para una bebida de juntada boliviana hecha en Santa Cruz. Verificación de edad, cuatro sabores con su propio color, una página por lata, dónde comprar en toda Bolivia y un formulario para tiendas que quieren venderla.",
+        "langs": "Español",
+        "tags": [
+          "Marca",
+          "Páginas de producto",
+          "Verificación de edad",
+          "Formulario de distribuidores"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
+      "slug": "novafit",
+      "name": "NovaFit",
+      "sector": "Fitness",
+      "type": "Website + Bookings",
+      "url": "https://novafit.marvinmcv.workers.dev/",
+      "tagline": "Entrená con clase.",
+      "desc": "A black-and-yellow site for a gym chain with seven branches in southern Santa Cruz, open from 05:00. Disciplines, today's class schedule, plans from Bs 50 a day, a live branch list and class bookings on WhatsApp.",
+      "langs": "Spanish",
+      "tags": [
+        "Class bookings",
+        "7 branches",
+        "Plans",
+        "Schedule"
+      ],
+      "es": {
+        "sector": "Fitness",
+        "type": "Sitio web + reservas",
+        "tagline": "Entrená con clase.",
+        "desc": "Un sitio negro y amarillo para una cadena de gimnasios con siete sucursales en el sur de Santa Cruz, abiertas desde las 05:00. Disciplinas, las clases de hoy, planes desde Bs 50 por día, sucursales en vivo y reserva de clases por WhatsApp.",
+        "langs": "Español",
+        "tags": [
+          "Reserva de clases",
+          "7 sucursales",
+          "Planes",
+          "Horarios"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
+      "slug": "clinica-rengel",
+      "name": "Clínica Rengel",
+      "sector": "Health · Dental clinic",
+      "type": "Website",
+      "url": "https://clinica-rengel.marvinmcv.workers.dev/",
+      "tagline": "Cada sonrisa merece una segunda oportunidad.",
+      "desc": "A bright, reassuring site for a dental clinic in Santa Cruz. A 3D tooth walks you through root canal, post and crown, before-and-after sliders show real cases, the doctors introduce themselves, and the first visit is explained step by step before you book on WhatsApp.",
+      "langs": "Spanish · English",
+      "tags": [
+        "3D story",
+        "Before & after",
+        "Bilingual",
+        "WhatsApp booking"
+      ],
+      "es": {
+        "sector": "Salud · Clínica dental",
+        "type": "Sitio web",
+        "tagline": "Cada sonrisa merece una segunda oportunidad.",
+        "desc": "Un sitio luminoso y tranquilizador para una clínica dental en Santa Cruz. Un diente en 3D explica endodoncia, perno y corona, comparadores de antes y después muestran casos reales, los doctores se presentan y la primera visita se explica paso a paso antes de agendar por WhatsApp.",
+        "langs": "Español · Inglés",
+        "tags": [
+          "Historia en 3D",
+          "Antes y después",
+          "Bilingüe",
+          "Citas por WhatsApp"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
+      "slug": "halden-peaks",
+      "name": "Halden Peaks Residences",
+      "sector": "Real estate · Concept",
+      "type": "Website",
+      "url": "https://halden-peaks.marvinmcv.workers.dev/",
+      "tagline": "Live above the pines.",
+      "desc": "A concept site for luxury Alpine chalets: 245 m² homes in timber and glass, a residents' lounge, ski valet and infinity pool. Full-screen renders move from the lobby to the summit, and every page leads to a private viewing or a virtual tour.",
+      "langs": "English",
+      "tags": [
+        "Concept work",
+        "Real estate",
+        "Cinematic",
+        "Lead capture"
+      ],
+      "es": {
+        "sector": "Inmobiliaria · Concepto",
+        "type": "Sitio web",
+        "tagline": "Vive sobre los pinos.",
+        "desc": "Un sitio conceptual para chalets de lujo en los Alpes: casas de 245 m² en madera y vidrio, salón de residentes, ski valet y piscina infinita. Renders a pantalla completa van del lobby a la cumbre y cada página lleva a una visita privada o un tour virtual.",
+        "langs": "Inglés",
+        "tags": [
+          "Trabajo conceptual",
+          "Inmobiliaria",
+          "Cinematográfico",
+          "Captación de contactos"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
+      "slug": "chao-arquitectura",
+      "name": "CHĀO Arquitectura",
+      "sector": "Architecture",
+      "type": "Studio website",
+      "url": "https://chao-arquitectura.marvinmcv.workers.dev/",
+      "tagline": "Arquitectura esencial.",
+      "desc": "A quiet, precise site for an architecture and interiors studio in Santa Cruz. Selected works like Playa Turquesa and Guapurú, a day in one house told from morning to night, and the studio's method in four layers: place, form, material and light.",
+      "langs": "Spanish",
+      "tags": [
+        "Portfolio",
+        "Editorial",
+        "Case pages",
+        "Minimal"
+      ],
+      "es": {
+        "sector": "Arquitectura",
+        "type": "Sitio de estudio",
+        "tagline": "Arquitectura esencial.",
+        "desc": "Un sitio sereno y preciso para un estudio de arquitectura e interiorismo en Santa Cruz. Obras seleccionadas como Playa Turquesa y Guapurú, un día en una casa contado de la mañana a la noche y el método del estudio en cuatro capas: lugar, forma, materia y luz.",
+        "langs": "Español",
+        "tags": [
+          "Portafolio",
+          "Editorial",
+          "Páginas de obra",
+          "Minimalista"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
+      "slug": "twenty-studies",
+      "name": "Twenty Studies",
+      "sector": "Design studies",
+      "type": "Website mockups",
+      "url": "https://studio-mockups.marvinmcv.workers.dev/",
+      "tagline": "Twenty studies in one place.",
+      "desc": "Ten redesign concepts for CHĀO Arquitectura and ten studies for fictional brands (perfume, hotels, skincare, AI, fintech, freight, trekking, tea, residences and jewellery). Each one has its own type, palette and interaction.",
+      "langs": "English · Spanish",
+      "tags": [
+        "Concept work",
+        "Art direction",
+        "Interaction",
+        "Brand studies"
+      ],
+      "es": {
+        "sector": "Estudios de diseño",
+        "type": "Mockups de sitios",
+        "tagline": "Veinte estudios en un solo lugar.",
+        "desc": "Diez conceptos de rediseño para CHĀO Arquitectura y diez estudios para marcas ficticias (perfume, hoteles, cuidado de piel, IA, fintech, carga, trekking, té, residencias y joyería). Cada uno tiene su propia tipografía, paleta e interacción.",
+        "langs": "Inglés · Español",
+        "tags": [
+          "Trabajo conceptual",
+          "Dirección de arte",
+          "Interacción",
+          "Estudios de marca"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
+      "slug": "varric-ads",
+      "name": "Varric Ads",
+      "sector": "Marketing agency",
+      "type": "Website + Lead funnel",
+      "url": "https://varric-ads.marvinmcv.workers.dev/",
+      "tagline": "Una agencia de ventas, no de decoración.",
+      "desc": "A black-and-gold site for a Meta and TikTok ads agency in Bolivia and Paraguay. It explains the method, shows client cases, runs a four-step calculator of how much an ad budget is losing, and lets visitors try Akira, the agency's AI receptionist.",
+      "langs": "Spanish",
+      "tags": [
+        "Lead calculator",
+        "AI receptionist",
+        "Case studies",
+        "Video"
+      ],
+      "es": {
+        "sector": "Agencia de marketing",
+        "type": "Sitio web + embudo",
+        "tagline": "Una agencia de ventas, no de decoración.",
+        "desc": "Un sitio negro y dorado para una agencia de Meta Ads y TikTok Ads en Bolivia y Paraguay. Explica el método, muestra casos de clientes, tiene una calculadora en cuatro pasos de cuánto pierde tu publicidad y deja probar a Akira, su recepcionista con IA.",
+        "langs": "Español",
+        "tags": [
+          "Calculadora",
+          "Recepcionista con IA",
+          "Casos",
+          "Video"
+        ]
+      },
+      "v": "mjq1229"
+    },
+    {
       "slug": "rosario-travel",
       "name": "Rosario Travel",
       "sector": "Travel · Hospitality",
@@ -572,7 +1172,7 @@ window.MARVZ_CONTENT = {
       "name": "Santa Cruz Cooperative School",
       "sector": "Education",
       "type": "Website",
-      "url": "https://sccs-website-eight.vercel.app/",
+      "url": "https://sccs-new.marvinmcv.workers.dev/",
       "tagline": "Two diplomas. One unrivaled future.",
       "desc": "The main website for a PK–12 American international school in Bolivia, home of the Jaguars. It covers admissions, the dual U.S. and Bolivian diploma, campus and facilities, safety and student life, with site-wide search and a full navigation system.",
       "langs": "English · Spanish",
@@ -594,7 +1194,8 @@ window.MARVZ_CONTENT = {
           "Buscador",
           "Admisiones"
         ]
-      }
+      },
+      "v": "mjq1229"
     },
     {
       "slug": "sccs-sis",
@@ -1555,6 +2156,18 @@ window.MARVZ_CONTENT = {
     {
       "en": "Now booking projects for the new year",
       "es": "Agenda abierta para proyectos del nuevo año"
+    },
+    {
+      "en": "Pollos El Solar takes orders for 14 branches in about a minute",
+      "es": "Pollos El Solar recibe pedidos para 14 sucursales en un minuto"
+    },
+    {
+      "en": "Bubble Tea House: build your cup, order on WhatsApp",
+      "es": "Bubble Tea House: armá tu vaso y pedí por WhatsApp"
+    },
+    {
+      "en": "TINTO opens a cellar of 1,500 wines online",
+      "es": "TINTO abre en línea una cava de 1.500 vinos"
     },
     {
       "en": "Hoteles Rosario takes bookings with live availability",

@@ -286,15 +286,15 @@
 
   /* ---------- Work rail ---------- */
   const WORK = [
-    ["bencar", "Bencar", "Apple reseller · Bolivia", "3D motion, and an AI receptionist answering from the live catalog.", "/marvin/work/stores/#bencar", "#2cc8ff"],
-    ["hattori", "Hattori", "Nikkei restaurant · Santa Cruz", "Orders taken at peak hour without a person typing a word.", "/marvin/work/ai/#hattori", "#ff3831"],
-    ["macororo", "Macororó 16 | 17", "Real estate · Santa Cruz", "Buyers tour two unfinished towers from their phone.", "/marvin/work/websites/#macororo", "#19e36b"],
-    ["fuerzaflow", "FuerzaFlow", "Fitness app · 6 languages", "An AI coach that changes the plan when life does.", "/marvin/work/apps/#fuerzaflow", "#5b3df5"],
-    ["sarumadi", "Sarumadi", "Hardware store · Santa Cruz", "500 tools, and orders that arrive already written out.", "/marvin/work/stores/#sarumadi", "#ffd21f"],
-    ["rosario-travel", "Rosario Travel", "Travel · Andes", "Travellers plan and book in one visit, in their own language.", "/marvin/work/websites/#rosario-travel", "#ff7a1a"],
-    ["firuwalk", "FiruWalk", "Pet marketplace · Santa Cruz", "Owners watch the walk live on GPS.", "/marvin/work/apps/#firuwalk", "#ff6aa9"],
-    ["zapi-piza", "Zapi Piza", "Pizza chain · 9 branches", "One board for every order, and a customer list the business owns.", "/marvin/work/systems/#zapi-piza", "#1557ff"],
-    ["ame-coffee", "AMÉ Specialty Coffee", "Café & bar · Santa Cruz", "A 3D cappuccino is made in front of you as you scroll.", "/projects/", "#ff4f9a"],
+    ["bubble-tea-house", "Bubble Tea House", "Bubble tea · Santa Cruz", "Build your cup step by step, then order or book a table in one WhatsApp message.", "/projects/#bubble-tea-house", "#ff6aa9"],
+    ["pollos-kiky", "Pollos Kiky", "Chicken chain · 12 branches", "The deal of the day, the order built on the site and sent to WhatsApp.", "/projects/#pollos-kiky", "#5b3df5"],
+    ["pollos-el-solar", "Pollos El Solar", "Chicken chain · 14 branches", "Order in about a minute and the nearest branch cooks it. No app commissions.", "/projects/#pollos-el-solar", "#ffd21f"],
+    ["flow-bolivia", "FLOW", "Drinks brand · Bolivia", "Four flavours, four colours, and where to buy them across Bolivia.", "/projects/#flow-bolivia", "#19e36b"],
+    ["biguer", "BIGUER", "Smash burgers · Santa Cruz", "A combo builder, ordering in four steps and BigIA to help people choose.", "/projects/#biguer", "#ff7a1a"],
+    ["clinica-rengel", "Clínica Rengel", "Dental clinic · Santa Cruz", "A 3D tooth explains the treatment before patients book on WhatsApp.", "/projects/#clinica-rengel", "#2cc8ff"],
+    ["papu-smash", "Papu Smash", "Smash burgers · Equipetrol", "Build your own stack with a live price and send it to WhatsApp.", "/projects/#papu-smash", "#ff3831"],
+    ["tinto-carnes-vinos", "TINTO carnes & vinos", "Steakhouse · Santa Cruz", "A cellar of 1,500 wines, private rooms and table bookings online.", "/projects/#tinto-carnes-vinos", "#ff4f9a"],
+    ["bencar", "Bencar", "Apple reseller · Bolivia", "3D motion, and an AI receptionist answering from the live catalog.", "/marvin/work/stores/#bencar", "#1557ff"],
   ];
   const trackEl = $("#railTrack");
   if (trackEl) {

@@ -37,7 +37,6 @@ const gone = (page, timeout = 25000) => page.waitForFunction(() => !document.get
     await page.waitForTimeout(500);
     await page.screenshot({ path: path.join(SHOTS, `${dev}-after.png`) });
     check(dev, "after: page scrolls", await page.evaluate(async () => { window.scrollTo(0, 600); await new Promise((r) => setTimeout(r, 400)); return scrollY > 100; }));
-    check(dev, "after: squishy Marvin is awake", await page.evaluate(() => document.querySelector("#toon").width > 50));
     await page.reload({ waitUntil: "domcontentloaded" });
     check(dev, "same visit: no film", !(await covered(page)));
     check(dev, "no script errors", errors.length === 0, errors.join(" | "));

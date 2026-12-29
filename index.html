@@ -23,7 +23,8 @@
 <link rel="preload" as="image" href="/assets/work/haras-la-alhambra-sm.webp">
 <link rel="stylesheet" href="/assets/fx/jump.css?v=2">
 <link rel="stylesheet" href="/assets/fx/wa-funnel.css?v=2">
-<link rel="stylesheet" href="/assets/home/home.css?v=3">
+<link rel="stylesheet" href="/assets/fx/rx.css?v=1">
+<link rel="stylesheet" href="/assets/home/home.css?v=5">
 <style>
 .intro{display:none}
 .intro-on .intro,.intro.is-out{display:block;position:fixed;inset:0;z-index:1000}
@@ -35,7 +36,6 @@
 .intro__skip:focus-visible{outline:2px solid #fffddb;outline-offset:3px}
 .is-out .intro__skip{display:none}
 .intro-on,.intro-on body{overflow:hidden}
-.intro-on #toon{display:none}
 .intro-on main *{animation-play-state:paused!important}
 </style>
 <script>/* Loading film: decided here so the page never flashes before it. See assets/intro/intro.js */
@@ -52,7 +52,6 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
 <body data-jump-auto="h1,h2">
 <div class="intro" id="intro" role="region" aria-label="Marvz Studio intro"><canvas aria-hidden="true"></canvas><button class="intro__skip" type="button">Skip intro</button></div>
 <a class="skip" href="#main">Skip to content</a>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -71,7 +70,6 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
   <symbol id="burst" viewBox="0 0 100 100"><polygon points="100.0,50.0 90.2,58.0 96.2,69.1 84.1,72.8 85.4,85.4 72.8,84.1 69.1,96.2 58.0,90.2 50.0,100.0 42.0,90.2 30.9,96.2 27.2,84.1 14.6,85.4 15.9,72.8 3.8,69.1 9.8,58.0 0.0,50.0 9.8,42.0 3.8,30.9 15.9,27.2 14.6,14.6 27.2,15.9 30.9,3.8 42.0,9.8 50.0,0.0 58.0,9.8 69.1,3.8 72.8,15.9 85.4,14.6 84.1,27.2 96.2,30.9 90.2,42.0" fill="currentColor"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 </svg>
-
 <header class="hd" id="hd">
   <div class="hd__in container-x">
     <a class="hd__brand" href="/" aria-label="Marvz Studio, home">
@@ -82,8 +80,7 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
       <a href="/projects/">Projects</a>
       <a href="#services">Services</a>
       <a href="#pricing">Pricing</a>
-      <a href="#about">About</a>
-      <a href="/marvin/">Marvin</a>
+      <a href="#marvin">Marvin</a>
     </nav>
     <div class="hd__cta">
       <a class="hd__icon" href="https://wa.me/59177165787?text=Hi%20Marvin%2C%20I%20saw%20your%20website." target="_blank" rel="noopener" aria-label="WhatsApp Marvin" data-track="whatsapp-click"><svg><use href="#i-wa"/></svg></a>
@@ -97,20 +94,16 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
     <a href="/projects/"><small>01</small>Projects</a>
     <a href="#services"><small>02</small>Services</a>
     <a href="#pricing"><small>03</small>Pricing</a>
-    <a href="#about"><small>04</small>About</a>
-    <a href="/marvin/"><small>05</small>Marvin</a>
+    <a href="#marvin"><small>04</small>Marvin</a>
   </nav>
   <div class="sheet__cta">
     <a class="btn btn--primary btn--lg" href="#quote">Get a quote on WhatsApp <svg class="btn__ic"><use href="#i-arrow"/></svg></a>
   </div>
 </div>
-
 <main id="main">
-
 <!-- ================= Hero ================= -->
 <section class="hero" id="top" aria-roledescription="carousel" aria-label="What I build">
   <div class="hero__bg" id="heroBg" aria-hidden="true"></div>
-
   <div class="hero__in container-x">
     <div class="hero__copy" id="heroCopy">
       <div class="hs" data-slide="0" data-active="true" role="group" aria-roledescription="slide" aria-label="1 of 4">
@@ -154,11 +147,10 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
         <ul class="chips" aria-label="Examples"><li>RestoBar OS</li><li>Zapi Piza</li><li>FuerzaFlow</li></ul>
       </div>
     </div>
-
     <figure class="stage" id="stage">
       <!-- Slide 1 · websites -->
       <div class="stage__set" data-active="true" aria-hidden="true">
-        <div class="hp" style="--x:-4;--y:12;--w:47;--r:-9;--z:-12;--i:0;--f:6"><div><div class="mg-float"><div class="win"><div class="win__bar"><i></i><i></i><i></i></div><img src="/assets/work/haras-la-alhambra-sm.webp" alt="" width="800" height="500"></div></div></div></div>
+        <div class="hp hp--main" style="--x:7;--y:15;--w:70;--r:-3;--z:-4;--i:0;--f:8"><div><div class="mg-float"><div class="win win--main"><div class="win__bar"><i></i><i></i><i></i><span class="win__url">bubble-tea-house</span></div><div class="win__view"><img src="/assets/work/bubble-tea-house-long.webp" alt="" width="480" height="1800" decoding="async"></div></div></div></div></div>
         <div class="hp" style="--x:77;--y:18;--w:22;--r:9;--z:-16;--i:1;--f:5"><div><div class="mg-float"><div class="ph"><img src="/assets/case/haras-m.webp" alt="" width="360" height="800"></div></div></div></div>
         <div class="hp" style="--x:1;--y:62;--w:34;--r:6;--z:-8;--i:2;--f:7"><div><div class="mg-float"><div class="win"><div class="win__bar"><i></i><i></i><i></i></div><img src="/assets/work/macororo-sm.webp" alt="" width="800" height="500"></div></div></div></div>
         <div class="hp" style="--x:56;--y:76;--w:43;--r:-4;--z:26;--i:3;--f:5"><div><div class="mg-float"><div class="note"><span class="tile" style="--bg:#1557ff"><svg><use href="#i-cal"/></svg></span><span><b>New visit request</b><small>Sent to your WhatsApp</small></span></div></div></div></div>
@@ -167,13 +159,13 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
       </div>
       <!-- Slide 2 · AI receptionist -->
       <div class="stage__set" data-active="false" aria-hidden="true">
-        <div class="hp" style="--x:-3;--y:10;--w:46;--r:-6;--z:-12;--i:0;--f:6"><div><div class="mg-float"><div class="chat">
+        <div class="hp hp--main" style="--x:7;--y:15;--w:70;--r:-3;--z:-4;--i:0;--f:8"><div><div class="mg-float"><div class="win win--main"><div class="win__bar"><i></i><i></i><i></i><span class="win__url">hattori</span></div><div class="win__view"><img src="/assets/work/hattori-long.webp" alt="" width="480" height="1800" decoding="async"></div></div></div></div></div>
+        <div class="hp" style="--x:-4;--y:46;--w:40;--r:-5;--z:16;--i:1;--f:6"><div><div class="mg-float"><div class="chat">
           <p class="chat__h"><span class="tile" style="--bg:#19e36b;--fg:#0a0f0c"><svg><use href="#i-wa"/></svg></span><b>Your restaurant</b><small>11:58 pm</small></p>
           <p class="bub bub--in">Do you have a table for 4 tonight?</p>
           <p class="bub bub--out">Yes! 8:30 pm on the terrace. Shall I book it?</p>
           <p class="bub bub--in">Please 🙏</p>
         </div></div></div></div>
-        <div class="hp" style="--x:66;--y:58;--w:34;--r:7;--z:-8;--i:1;--f:7"><div><div class="mg-float"><div class="win"><div class="win__bar"><i></i><i></i><i></i></div><img src="/assets/work/hattori-sm.webp" alt="" width="800" height="500"></div></div></div></div>
         <div class="hp" style="--x:72;--y:3;--w:22;--r:10;--z:20;--i:2;--f:6"><div><div class="mg-float"><div class="seal" style="--c:#ffd21f"><svg viewBox="0 0 100 100" class="mg-spin"><use href="#burst"/></svg><span><b>24/7</b>always on</span></div></div></div></div>
         <div class="hp" style="--x:37;--y:2;--w:12;--r:-8;--z:30;--i:3;--f:4"><div><div class="mg-float"><span class="tile tile--lg" style="--bg:#5b3df5"><svg><use href="#i-moon"/></svg></span></div></div></div>
         <div class="hp" style="--x:50;--y:77;--w:46;--r:-3;--z:26;--i:4;--f:5"><div><div class="mg-float"><div class="note"><span class="tile" style="--bg:#19e36b;--fg:#0a0f0c"><svg><use href="#i-check"/></svg></span><span><b>Table booked · 8:30 pm</b><small>Answered in seconds</small></span></div></div></div></div>
@@ -181,12 +173,12 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
       </div>
       <!-- Slide 3 · branding & motion -->
       <div class="stage__set" data-active="false" aria-hidden="true">
-        <div class="hp" style="--x:-3;--y:14;--w:40;--r:-8;--z:-12;--i:0;--f:6"><div><div class="mg-float"><div class="kit">
+        <div class="hp hp--main" style="--x:7;--y:15;--w:70;--r:-3;--z:-4;--i:0;--f:8"><div><div class="mg-float"><div class="win win--main"><div class="win__bar"><i></i><i></i><i></i><span class="win__url">flow-bolivia</span></div><div class="win__view"><img src="/assets/work/flow-bolivia-long.webp" alt="" width="480" height="1800" decoding="async"></div></div></div></div></div>
+        <div class="hp" style="--x:-4;--y:50;--w:31;--r:-8;--z:16;--i:1;--f:6"><div><div class="mg-float"><div class="kit">
           <p class="kit__h">Brand kit</p>
           <div class="kit__logo"><svg viewBox="0 0 220 160"><path d="M20 140V24l60 78 60-78v116" fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><circle cx="186" cy="128" r="16" fill="#ff3831"/></svg></div>
           <p class="kit__sw"><i style="--c:#ff3831"></i><i style="--c:#ffd21f"></i><i style="--c:#1557ff"></i><i style="--c:#19e36b"></i><i style="--c:#0d0a0a"></i></p>
         </div></div></div></div>
-        <div class="hp" style="--x:63;--y:10;--w:37;--r:8;--z:-14;--i:1;--f:7"><div><div class="mg-float"><div class="win"><div class="win__bar"><i></i><i></i><i></i></div><img src="/assets/work/bencar-sm.webp" alt="" width="800" height="500"></div></div></div></div>
         <div class="hp" style="--x:79;--y:46;--w:19;--r:9;--z:22;--i:2;--f:5"><div><div class="mg-float"><div class="ph"><img src="/assets/case/fogo-m.webp" alt="" width="360" height="800"></div></div></div></div>
         <div class="hp" style="--x:2;--y:64;--w:22;--r:-10;--z:20;--i:3;--f:6"><div><div class="mg-float"><div class="seal" style="--c:#ffd21f"><svg viewBox="0 0 100 100" class="mg-spin"><use href="#burst"/></svg><span><b>Aa</b>moves</span></div></div></div></div>
         <div class="hp" style="--x:32;--y:79;--w:42;--r:-4;--z:26;--i:4;--f:5"><div><div class="mg-float"><div class="note"><span class="tile" style="--bg:#ff7a1a;--fg:#0a0f0c"><svg><use href="#i-spark"/></svg></span><span><b>Logo animated</b><small>Live code, not a video</small></span></div></div></div></div>
@@ -194,7 +186,7 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
       </div>
       <!-- Slide 4 · apps & systems -->
       <div class="stage__set" data-active="false" aria-hidden="true">
-        <div class="hp" style="--x:-4;--y:12;--w:46;--r:-8;--z:-12;--i:0;--f:6"><div><div class="mg-float"><div class="win"><div class="win__bar"><i></i><i></i><i></i></div><img src="/assets/work/restobar-os-sm.webp" alt="" width="800" height="500"></div></div></div></div>
+        <div class="hp hp--main" style="--x:7;--y:15;--w:70;--r:-3;--z:-4;--i:0;--f:8"><div><div class="mg-float"><div class="win win--main"><div class="win__bar"><i></i><i></i><i></i><span class="win__url">restobar-os</span></div><div class="win__view"><img src="/assets/work/restobar-os-long.webp" alt="" width="480" height="1800" decoding="async"></div></div></div></div></div>
         <div class="hp" style="--x:77;--y:16;--w:22;--r:9;--z:-16;--i:1;--f:5"><div><div class="mg-float"><div class="ph"><img src="/assets/case/resto-m.webp" alt="" width="360" height="800"></div></div></div></div>
         <div class="hp" style="--x:0;--y:62;--w:31;--r:6;--z:-8;--i:2;--f:7"><div><div class="mg-float"><div class="ticket">
           <p class="ticket__h"><b>Table 6</b><span>04:12</span></p>
@@ -205,17 +197,9 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
         <div class="hp" style="--x:71;--y:0;--w:20;--r:10;--z:20;--i:4;--f:6"><div><div class="mg-float"><div class="seal" style="--c:#5b3df5;--fg:#fff"><svg viewBox="0 0 100 100" class="mg-spin"><use href="#burst"/></svg><span><b>POS</b>+ CRM</span></div></div></div></div>
         <div class="hp" style="--x:36;--y:3;--w:11;--r:-10;--z:30;--i:5;--f:4"><div><div class="mg-float"><span class="tile tile--lg" style="--bg:#ff7a1a;--fg:#0a0f0c"><svg><use href="#i-chart"/></svg></span></div></div></div>
       </div>
-
-      <div class="stage__marvin">
-        <canvas class="toon" id="toon" tabindex="0" aria-label="Cartoon Marvin. Drag his cheeks, hair or ears to stretch them; press Space to boop his nose." role="img"></canvas>
-        <p class="toon__say" id="toonSay" aria-hidden="true"></p>
-      </div>
-      <p class="stage__hint mono" id="toonHint"><span aria-hidden="true">↖</span> Pull my cheeks</p>
-      <p class="stage__count mono" aria-live="off">Pulls <b id="toonCount">0</b></p>
-      <figcaption class="sr">An illustrated Marvin, drawn from his photo, that you can stretch and poke, surrounded by real projects.</figcaption>
+      <figcaption class="sr">Real projects, each one scrolling through its own homepage.</figcaption>
     </figure>
   </div>
-
   <div class="hero__tabs container-x">
     <div class="tabs" role="tablist" aria-label="Choose a slide">
       <button role="tab" class="tab" aria-selected="true" data-go="0"><small>01</small>Websites</button>
@@ -226,7 +210,6 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
     <button class="hero__pause" id="heroPause" type="button" aria-label="Pause the slides"><svg><use href="#i-pause"/></svg></button>
   </div>
   </section>
-
 <!-- ================= Stats ================= -->
 <section class="sec sec--tight stats" aria-label="In numbers">
   <div class="container-x">
@@ -238,14 +221,12 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
     </ul>
   </div>
 </section>
-
 <!-- ================= Marquee ================= -->
 <section class="marq" aria-label="What I make">
   <div class="marq__track">
     <span>Websites</span><i style="--c:#ff3831"></i><span>Online stores</span><i style="--c:#5b3df5"></i><span>AI receptionists</span><i style="--c:#fff"></i><span>Branding</span><i style="--c:#1557ff"></i><span>Motion design</span><i style="--c:#ff4f9a"></i><span>Mobile apps</span><i style="--c:#19e36b"></i><span>CRMs &amp; ERPs</span><i style="--c:#ff7a1a"></i><span>Scroll films</span><i style="--c:#0d0a0a"></i>
   </div>
 </section>
-
 <!-- ================= Statement ================= -->
 <section class="sec statement" aria-label="What you really need">
   <div class="container-x">
@@ -253,7 +234,6 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
     <p class="statement__text" data-words data-nojump>You don't need another pretty website. You need <mark style="--hl:#ffd21f">more customers</mark>, a brand people <mark style="--hl:#ff6aa9">remember</mark> and <mark style="--hl:#19e36b">replies in seconds</mark>. I design, animate and build all three <mark style="--hl:#2cc8ff">myself</mark>.</p>
   </div>
 </section>
-
 <!-- ================= Problem ================= -->
 <section class="problem" id="problem" aria-labelledby="problemTitle">
   <div class="problem__bg" aria-hidden="true"><i class="problem__disc"></i><i class="problem__dot"></i></div>
@@ -312,7 +292,6 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
     </div>
   </div>
 </section>
-
 <!-- ================= Services ================= -->
 <section class="sec services" id="services" aria-labelledby="servicesTitle">
   <div class="container-x">
@@ -377,7 +356,6 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
     </div>
   </div>
 </section>
-
 <!-- ================= Case studies ================= -->
 <section class="sec cases" id="work" aria-labelledby="casesTitle">
   <div class="container-x">
@@ -386,7 +364,6 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
       <h2 class="sh__t" id="casesTitle">Proof, not promises.</h2>
       <p class="sh__b" data-reveal>Three projects, start to finish: the problem, what I built, and what the business can do now.</p>
     </div>
-
     <article class="case" style="--bg:#f2eadf;--fg:#2a1f18;--acc:#8c2f2b;--box:#fff" data-reveal>
       <div class="case__art" aria-hidden="true">
         <div class="case__win" data-speed="-0.06"><div class="win"><div class="win__bar"><i></i><i></i><i></i></div><img loading="lazy" src="/assets/case/haras-noches-sm.webp" alt="" width="800" height="500"></div></div>
@@ -405,7 +382,6 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
         <div class="case__btns"><a class="btn btn--dark btn--md" href="https://haras-la-alhambra.marvinmcv.workers.dev/" target="_blank" rel="noopener">Open the site <svg class="btn__ic"><use href="#i-arrow-ur"/></svg></a><a class="btn btn--light btn--md" href="/work/haras-la-alhambra/">Read the case</a></div>
       </div>
     </article>
-
     <article class="case case--flip" style="--bg:#2a1a12;--fg:#f6e8d6;--acc:#f08a3c;--box:#3d2619" data-reveal>
       <div class="case__art" aria-hidden="true">
         <div class="case__win" data-speed="-0.06"><div class="win"><div class="win__bar"><i></i><i></i><i></i></div><img loading="lazy" src="/assets/case/fogo-cortes-sm.webp" alt="" width="800" height="500"></div></div>
@@ -424,7 +400,6 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
         <div class="case__btns"><a class="btn btn--light btn--md" href="https://fogo-de-chao-ventura-sur.marvinmcv.workers.dev/es" target="_blank" rel="noopener">Open the site <svg class="btn__ic"><use href="#i-arrow-ur"/></svg></a><a class="btn btn--ghost-dark btn--md" href="/work/fogo-de-chao/">Read the case</a></div>
       </div>
     </article>
-
     <article class="case" style="--bg:#c2410c;--fg:#fff;--acc:#ffd21f;--box:#fff" data-reveal>
       <div class="case__art" aria-hidden="true">
         <div class="case__win" data-speed="-0.06"><div class="win"><div class="win__bar"><i></i><i></i><i></i></div><img loading="lazy" src="/assets/case/resto-entrar-sm.webp" alt="" width="800" height="500"></div></div>
@@ -445,7 +420,6 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
     </article>
   </div>
 </section>
-
 <!-- ================= More work ================= -->
 <section class="sec more" aria-labelledby="moreTitle">
   <div class="container-x">
@@ -461,7 +435,6 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
     <div class="rail__track" id="railTrack"></div>
   </div>
 </section>
-
 <!-- ================= Motion lab ================= -->
 <section class="sec lab" id="motion" aria-labelledby="labTitle">
   <div class="field" aria-hidden="true"><i class="field__a mg-drift"></i><span class="field__burst"><svg viewBox="0 0 100 100" class="mg-spin"><use href="#burst"/></svg></span><i class="field__c mg-drift"></i><svg class="field__sq mg-sway" viewBox="0 0 220 34" fill="none"><path d="M8 17c17-20 34-20 51 0s34 20 51 0 34-20 51 0 34 20 51 0" stroke="#ffd21f" stroke-width="11" stroke-linecap="round"/></svg><svg class="field__plus mg-spin" viewBox="0 0 24 24"><path d="M9 0h6v9h9v6h-9v9H9v-9H0V9h9z" fill="#ff4f9a"/></svg></div>
@@ -499,7 +472,6 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
     </div>
   </div>
 </section>
-
 <!-- ================= Offer: playground + guarantees + packages ================= -->
 <section class="sec offer" id="pricing" aria-labelledby="playTitle">
   <div class="container-x">
@@ -520,7 +492,6 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
         <div class="play__world"></div>
       </div>
     </div>
-
     <h3 class="offer__sub" data-reveal>If it doesn't work, I fix it for free.</h3>
     <ul class="guar">
       <li style="--bg:#ffd21f" data-reveal><span class="guar__ck"><svg><use href="#i-check"/></svg></span><h4>Love-It Guarantee</h4><p>Don't love the design? I redesign it from scratch, free, and add an upgrade on top.</p></li>
@@ -528,7 +499,6 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
       <li style="--bg:#73dbff" data-reveal><span class="guar__ck"><svg><use href="#i-check"/></svg></span><h4>You own everything</h4><p>Code, domain, content and data are yours. No lock-in, no hostage fees.</p></li>
       <li style="--bg:#62ef9b" data-reveal><span class="guar__ck"><svg><use href="#i-check"/></svg></span><h4>Fixed price</h4><p>Agreed before any work starts. Pay in installments, in your own currency.</p></li>
     </ul>
-
     <h3 class="offer__sub" data-reveal>Pick a package.</h3>
     <div class="pkgs">
       <article class="pkg" data-reveal>
@@ -554,30 +524,40 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
     <p class="pkg-custom" data-reveal><b>Apps, CRMs, ERPs and automations</b> get a fixed quote after a free 20-minute call. <a href="/marvin/book/">Book the call</a> · <a href="/marvin/process/#pricing">Full price list</a></p>
   </div>
 </section>
-
 <!-- ================= About ================= -->
-<section class="about" id="about" aria-labelledby="aboutTitle">
-  <div class="field field--about" aria-hidden="true"><i class="field__a mg-drift"></i><span class="field__burst"><svg viewBox="0 0 100 100" class="mg-spin"><use href="#burst"/></svg></span><svg class="field__plus mg-spin" viewBox="0 0 24 24"><path d="M9 0h6v9h9v6h-9v9H9v-9H0V9h9z" fill="#5b3df5"/></svg></div>
-  <div class="container-x about__grid">
-    <figure class="about__photo" data-reveal>
-      <img src="/assets/marvin.jpg" srcset="/assets/marvin-sm.webp 480w, /assets/marvin.jpg 800w" sizes="(max-width: 760px) 80vw, 36vw" width="800" height="1000" loading="lazy" alt="Marvin, founder of Marvz Studio">
-      <span class="about__sticker">Hi! 👋</span>
-    </figure>
-    <div class="about__copy">
-      <p class="eyebrow eyebrow--ink" data-reveal><i></i>Who's behind it</p>
-      <h2 class="loud" id="aboutTitle">Hi, I'm Marvin. One person, start to finish.</h2>
-      <p data-reveal>I design the brand, animate it, write the code and train the AI. No hand-offs and no game of telephone. You talk to the person who builds it, on WhatsApp, in English or Spanish.</p>
-      <p data-reveal>I'm based in Santa Cruz, Bolivia, and I build for businesses everywhere: restaurants, hotels, shops, schools, clinics and founders with an idea.</p>
-      <ul class="about__facts" data-reveal>
-        <li><b>Design</b>brand, UI, art direction</li>
-        <li><b>Motion</b>scroll films, 3D, micro-interactions</li>
-        <li><b>Code</b>sites, stores, apps, AI</li>
-      </ul>
-      <a class="btn btn--dark btn--lg" href="/marvin/" data-reveal>How I work <svg class="btn__ic"><use href="#i-arrow"/></svg></a>
+<section class="mv on-dark" id="marvin" aria-labelledby="mvTitle">
+  <div class="mv__pin">
+    <div class="mv__bg" aria-hidden="true">
+      <p class="mv__word"><span>Marvin · Design · Motion · Code · AI · </span><span>Marvin · Design · Motion · Code · AI · </span></p>
+      <i class="mv__disc"></i><span class="mv__burst"><i></i></span><i class="mv__dot"></i>
+      <svg class="mv__sq" viewBox="0 0 220 34" fill="none"><path d="M8 17c17-20 34-20 51 0s34 20 51 0 34-20 51 0 34 20 51 0" stroke="#ffd21f" stroke-width="11" stroke-linecap="round"/></svg>
+    </div>
+    <div class="container-x mv__grid">
+      <div class="mv__stage">
+        <ul class="mv__orbit" aria-hidden="true"><li style="--k:0"><img src="/assets/work/bubble-tea-house-xs.webp" alt="" width="480" height="300" loading="lazy"></li><li style="--k:1"><img src="/assets/work/pollos-el-solar-xs.webp" alt="" width="480" height="300" loading="lazy"></li><li style="--k:2"><img src="/assets/work/flow-bolivia-xs.webp" alt="" width="480" height="300" loading="lazy"></li><li style="--k:3"><img src="/assets/work/biguer-xs.webp" alt="" width="480" height="300" loading="lazy"></li><li style="--k:4"><img src="/assets/work/haras-la-alhambra-xs.webp" alt="" width="480" height="300" loading="lazy"></li><li style="--k:5"><img src="/assets/work/rosario-travel-xs.webp" alt="" width="480" height="300" loading="lazy"></li><li style="--k:6"><img src="/assets/work/zapi-piza-xs.webp" alt="" width="480" height="300" loading="lazy"></li><li style="--k:7"><img src="/assets/work/clinica-rengel-xs.webp" alt="" width="480" height="300" loading="lazy"></li></ul>
+        <figure class="mv__photo">
+          <img src="/assets/marvin.jpg" srcset="/assets/marvin-sm.webp 480w, /assets/marvin.jpg 800w" sizes="(max-width: 760px) 70vw, 30vw" width="800" height="1000" loading="lazy" alt="Marvin, founder of Marvz Studio">
+        </figure>
+        <span class="mv__hi" aria-hidden="true">Hi! 👋</span>
+        <ul class="mv__chips" aria-hidden="true"><li style="--c:#ffd21f">Design</li><li style="--c:#ff6aa9">Motion</li><li style="--c:#2cc8ff">Code</li><li style="--c:#19e36b">AI</li></ul>
+      </div>
+      <div class="mv__copy">
+        <p class="eyebrow eyebrow--dark mv__eye"><i></i>Marvin</p>
+        <h2 class="mv__title" id="mvTitle"><span class="ln"><span>Hi, I'm Marvin.</span></span> <span class="ln"><span>One person,</span></span> <span class="ln"><span>start to finish.</span></span></h2>
+        <p class="mv__lead">I design the brand, animate it, write the code and train the AI. No hand-offs, no game of telephone. You talk to the person who builds it, on WhatsApp, in English or Spanish, from Santa Cruz, Bolivia, for businesses everywhere.</p>
+        <ul class="mv__stats">
+          <li><b><span data-count="70">70</span></b><span>projects you can open</span></li>
+          <li><b><span data-count="7">7</span></b><span>AI assistants live</span></li>
+          <li><b>EN·ES</b><span>calls and copy</span></li>
+        </ul>
+        <div class="mv__btns">
+          <a class="btn btn--primary btn--lg" href="#quote">Get a quote on WhatsApp <svg class="btn__ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--light btn--lg" href="/marvin/">How I work</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
-
 <!-- ================= Process ================= -->
 <section class="sec process" id="process" aria-labelledby="processTitle">
   <div class="process__grid-bg bg-grid" aria-hidden="true"></div>
@@ -596,7 +576,6 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
         <li class="step"><span class="step__n" aria-hidden="true">05</span><div class="step__card"><p class="mono">Launch day →</p><h3>Launch &amp; grow</h3><p>Go live, connect Google, watch what visitors do and keep fixing what makes you money.</p></div></li>
       </ol>
     </div>
-
     <div class="closer" data-reveal>
       <div class="closer__shapes" aria-hidden="true"><span class="field__burst"><svg viewBox="0 0 100 100" class="mg-spin"><use href="#burst"/></svg></span><i class="mg-drift"></i></div>
       <h2 class="loud" id="closerTitle">Your next customer is looking right now.</h2>
@@ -605,7 +584,6 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
     </div>
   </div>
 </section>
-
 <!-- ================= FAQ ================= -->
 <section class="sec faq" id="faq" aria-labelledby="faqTitle">
   <div class="container-x faq__grid">
@@ -623,7 +601,6 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
     </div>
   </div>
 </section>
-
 <!-- ================= Quote ================= -->
 <section class="quote on-dark" id="quote" aria-labelledby="quoteTitle">
   <div class="field" aria-hidden="true"><i class="field__a mg-drift"></i><span class="field__burst"><svg viewBox="0 0 100 100" class="mg-spin"><use href="#burst"/></svg></span><i class="field__c mg-drift"></i><svg class="field__plus mg-spin" viewBox="0 0 24 24"><path d="M9 0h6v9h9v6h-9v9H9v-9H0V9h9z" fill="#ff4f9a"/></svg></div>
@@ -642,9 +619,7 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
     <div class="quote__card"><div data-wa-funnel data-source="home"></div></div>
   </div>
 </section>
-
 </main>
-
 <footer class="ft on-dark">
   <div class="container-x">
     <div class="ft__grid">
@@ -663,12 +638,31 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
     </div>
   </div>
 </footer>
-
-<a class="wa-fab" href="#quote" aria-label="Get a quote on WhatsApp" data-track="whatsapp-click">
+<a class="wa-fab" href="https://wa.me/59177165787?text=Hi%20Marvin%2C%20I%20saw%20your%20website." target="_blank" rel="noopener" aria-label="WhatsApp Marvin" data-track="whatsapp-click">
   <svg aria-hidden="true"><use href="#i-wa"/></svg>
-  <span>Get a quote</span>
 </a>
 
+<div class="rx" id="rx" data-state="closed">
+  <button class="rx__fab" id="rxFab" aria-controls="rxPanel" aria-expanded="false">
+    <span class="rx__face" aria-hidden="true"><img src="/assets/marvin-sm.webp" alt="" width="96" height="96"></span>
+    <span class="rx__fabtxt"><b>Ask my AI receptionist</b><small><i class="pulse"></i>Prices, projects, timelines</small></span>
+  </button>
+  <section class="rx__panel" id="rxPanel" role="dialog" aria-modal="false" aria-label="AI receptionist" hidden>
+    <header class="rx__head">
+      <span class="rx__face" aria-hidden="true"><img src="/assets/marvin-sm.webp" alt="" width="96" height="96"></span>
+      <div><b>Marvin's AI receptionist</b><small><i class="pulse"></i>Replies in seconds, 24/7</small></div>
+      <button class="rx__close" id="rxClose" aria-label="Close chat">×</button>
+    </header>
+    <div class="rx__log" id="rxLog" aria-live="polite"></div>
+    <div class="rx__chips" id="rxChips"></div>
+    <form class="rx__form" id="rxForm" autocomplete="off">
+      <label class="sr" for="rxInput">Your question</label>
+      <input id="rxInput" name="q" maxlength="600" placeholder="Ask about prices, projects, timelines…" enterkeyhint="send">
+      <button type="submit" aria-label="Send">↑</button>
+    </form>
+    <div class="rx__foot"><a href="/marvin/book/">Book a call</a><a href="https://wa.me/59177165787" target="_blank" rel="noopener">WhatsApp Marvin</a></div>
+  </section>
+</div>
 <script src="/assets/intro/type.js?v=1" defer></script>
 <script src="/assets/intro/film.js?v=1" defer></script>
 <script src="/assets/intro/intro.js?v=1" defer></script>
@@ -677,8 +671,10 @@ setTimeout(function(){if(!w.__introReady)r.classList.remove('intro-on')},4000)}c
 <script src="/marvin/vendor/lenis.min.js" defer></script>
 <script src="/assets/fx/jump.js?v=2" defer></script>
 <script src="/assets/fx/wa-funnel.js?v=2" defer></script>
-<script src="/assets/home/squish.js?v=2" defer></script>
 <script src="/assets/home/playground.js?v=2" defer></script>
-<script src="/assets/home/home.js?v=4" defer></script>
+<script src="/assets/work/long.js?v=3" defer></script>
+<script src="/assets/fx/roam.js?v=3" defer></script>
+<script src="/assets/home/home.js?v=5" defer></script>
+<script type="module" src="/marvin/rx.js?v=1"></script>
 </body>
 </html>

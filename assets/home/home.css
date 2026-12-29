@@ -755,3 +755,70 @@ body.at-quote .wa-fab, body.menu-open .wa-fab { transform: translateY(160%); }
   .sc-web__shots img:not(:first-child) { display: none; }
   .sc-ai__dots { display: none !important; }
 }
+
+/* ================= Hero: a big window that scrolls through a real homepage ================= */
+.win--main { border-radius: 2.4cqw; box-shadow: 0 60px 100px -40px rgb(20 10 8 / .65); }
+.win--main .win__bar { font-size: 1.9cqw; gap: .55em; }
+.win__url { margin-left: 1em; padding: .25em 1em; border-radius: 999px; background: var(--mist); font: 500 .9em var(--mono); color: var(--muted); }
+.win__view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; container-type: size; background: var(--mist); }
+.win__view img { position: absolute; left: 0; top: 0; width: 100%; height: auto; animation: heroRoam 16s cubic-bezier(.45, 0, .25, 1) infinite alternate; animation-play-state: paused; will-change: transform; }
+[data-active="true"] > .hp .win__view img { animation-play-state: running; }
+@keyframes heroRoam { 0%, 8% { transform: translateY(0); } 92%, 100% { transform: translateY(calc(-100% + 100cqh)); } }
+
+/* ================= Marvin: photo, orbit and big type, driven by scroll ================= */
+.mv { position: relative; isolation: isolate; overflow: hidden; background: var(--night); color: #fff; }
+.mv__pin { position: relative; min-height: 100svh; display: grid; align-items: center; padding-block: 7rem; }
+.mv__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.mv__word { position: absolute; left: 0; top: 50%; display: flex; width: max-content; translate: 0 -50%; font: 800 clamp(7rem, 20vw, 19rem)/.8 var(--display); font-stretch: 92%; letter-spacing: -.05em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255 / .12); }
+.mv__disc { position: absolute; left: 50%; top: 50%; width: min(52rem, 120vw); aspect-ratio: 1; border-radius: 50%; background: var(--grape); translate: -60% -50%; }
+.mv__burst { position: absolute; right: -4rem; top: -4rem; width: clamp(10rem, 18vw, 16rem); aspect-ratio: 1; color: var(--sun); }
+.mv__burst i { position: absolute; inset: 0; clip-path: var(--burst); background: currentColor; animation: mg-spin 26s linear infinite; }
+.mv__dot { position: absolute; left: 6%; bottom: -6rem; width: 14rem; aspect-ratio: 1; border-radius: 50%; background: var(--red); }
+.mv__sq { position: absolute; right: 12%; bottom: 14%; width: 12rem; }
+.mv__grid { display: grid; gap: 3rem; align-items: center; }
+@media (min-width: 960px) { .mv__grid { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+.mv__stage { position: relative; width: min(100%, 30rem); aspect-ratio: 1; margin-inline: auto; container-type: inline-size; }
+.mv__photo { position: absolute; left: 20%; top: 12%; width: 60%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2rem; background: var(--sky); box-shadow: 0 50px 90px -30px rgb(0 0 0 / .7); rotate: -4deg; }
+.mv__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.mv__hi { position: absolute; right: 8%; top: 8%; padding: .6rem 1.1rem; border-radius: 999px; background: var(--sun); color: var(--ink); font: 700 clamp(1rem, 4.4cqw, 1.4rem) var(--display); rotate: 9deg; box-shadow: 0 16px 30px -14px rgb(0 0 0 / .6); }
+.mv__orbit { position: absolute; inset: 0; animation: orbit 60s linear infinite; }
+.mv__orbit li { position: absolute; left: 50%; top: 50%; width: 30%; translate: -50% -50%; transform: rotate(calc(var(--k) * 45deg)) translateY(-46cqw) rotate(calc(var(--k) * -45deg)); }
+.mv__orbit li img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 10px; border: 3px solid #fff; box-shadow: 0 16px 30px -14px rgb(0 0 0 / .7); animation: orbitCounter 60s linear infinite; }
+@keyframes orbit { to { rotate: 360deg; } }
+@keyframes orbitCounter { to { rotate: -360deg; } }
+.mv__chips { position: absolute; inset: 0; pointer-events: none; }
+.mv__chips li { position: absolute; padding: .45rem 1rem; border-radius: 999px; background: var(--c); color: var(--ink); font: 650 clamp(.9rem, 3.6cqw, 1.15rem) var(--display); letter-spacing: -.02em; box-shadow: 0 14px 28px -14px rgb(0 0 0 / .6); }
+.mv__chips li:nth-child(1) { left: 2%; top: 30%; rotate: -8deg; }
+.mv__chips li:nth-child(2) { right: 0; top: 46%; rotate: 6deg; }
+.mv__chips li:nth-child(3) { left: 8%; bottom: 14%; rotate: 5deg; }
+.mv__chips li:nth-child(4) { right: 10%; bottom: 6%; rotate: -6deg; }
+.mv__eye { color: #fff; }
+.mv__title { margin-top: 1.25rem; font: 700 clamp(2.6rem, 6.4vw, 5.6rem)/.95 var(--display); font-stretch: 92%; letter-spacing: -.04em; }
+.mv__title .ln { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.mv__title .ln > span { display: inline-block; }
+.mv__title .ln:nth-child(2) > span { color: var(--sun); }
+.mv__lead { margin-top: 1.5rem; max-width: 34rem; font-size: 1.125rem; color: rgb(255 255 255 / .86); }
+.mv__stats { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.mv__stats li { min-width: 8.5rem; padding: 1rem 1.2rem; border-radius: 1.2rem; background: rgb(255 255 255 / .08); }
+.mv__stats li:nth-child(1) { background: var(--red); color: var(--ink); }
+.mv__stats li:nth-child(2) { background: var(--sky); color: var(--ink); }
+.mv__stats li:nth-child(3) { background: var(--green); color: var(--ink); }
+.mv__stats b { display: block; font: 700 2.4rem/1 var(--display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.mv__stats li > span { font-size: 13px; font-weight: 500; }
+.mv__btns { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+
+/* ================= Floating WhatsApp above the AI receptionist ================= */
+.wa-fab { right: max(16px, env(safe-area-inset-right)); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 74px); width: 52px; height: 52px; padding: 0; justify-content: center; background: #25d366; color: var(--ink); }
+.wa-fab svg { width: 26px; height: 26px; padding: 0; background: none; }
+@media (max-width: 760px) { .wa-fab { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 72px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .win__view img, .mv__burst i, .mv__orbit, .mv__orbit li img { animation: none !important; }
+}
+.wa-fab { transform: translateY(16px) scale(.8); opacity: 0; pointer-events: none; transition: transform .6s var(--spring), opacity .3s; }
+body.past-hero .wa-fab { transform: none; opacity: 1; pointer-events: auto; }
+body.at-quote .wa-fab, body.menu-open .wa-fab { transform: translateY(16px) scale(.8); opacity: 0; pointer-events: none; }
+/* Room for the AI receptionist so it never covers the hero tabs */
+.hero__tabs { padding-right: calc(1.25rem + 268px); }
+@media (max-width: 760px) { .hero__tabs { padding-right: calc(1.25rem + 66px); } }
+.win__view img { aspect-ratio: auto !important; height: auto !important; object-fit: fill !important; }

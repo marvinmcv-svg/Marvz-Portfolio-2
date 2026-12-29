@@ -1,6 +1,6 @@
 /* Marvz Studio · portfolio admin
    Reads content.js from GitHub, lets you edit it, and publishes every change as one commit
-   (content.js + index.html SEO blocks + any new thumbnails). Vercel deploys each commit. */
+   (content.js + index.html SEO blocks + any new thumbnails). Cloudflare Pages deploys each commit. */
 
 const REPO = { owner: "marvinmcv-svg", name: "marvz-portfolio-2" };
 const API = "https://api.github.com";
@@ -521,9 +521,9 @@ function bind() {
       $("#publishDialog").close();
       $("#commitMsg").value = "";
       await load({ keepDraft: false });
-      toast(`Published. Vercel is deploying it now… <a href="${esc(commit.html_url)}" target="_blank" rel="noopener">view change</a>`, 0);
+      toast(`Published. Cloudflare is deploying it now… <a href="${esc(commit.html_url)}" target="_blank" rel="noopener">view change</a>`, 0);
       const live = await waitForLive(JSON.stringify(content));
-      toast(live ? `Live now ✓ <a href="/" target="_blank" rel="noopener">open site</a>` : "Still deploying. Check Vercel if it doesn't show up in a few minutes.", 8000);
+      toast(live ? `Live now ✓ <a href="/" target="_blank" rel="noopener">open site</a>` : "Still deploying. Check Cloudflare Pages if it doesn't show up in a few minutes.", 8000);
     } catch (err) {
       $("#publishError").textContent = err.message;
     }
@@ -533,7 +533,7 @@ function bind() {
   $("#signOut").addEventListener("click", () => {
     if (!confirm("Sign out of the admin on this device?")) return;
     store.del(TOKEN_KEY);
-    location.reload();
+    location.href = "/admin/logout"; // also ends the admin session
   });
 }
 

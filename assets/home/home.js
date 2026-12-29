@@ -154,13 +154,43 @@
     });
   }
 
-  /* ---------- Squishy Marvin ---------- */
-  const toon = $("#toon");
-  if (toon && window.MarvzSquish) {
-    const hint = $("#toonHint"), countWrap = $(".stage__count");
-    const api = window.MarvzSquish.mount(toon, { say: $("#toonSay"), count: $("#toonCount"), hint });
-    window.__squish = api;
-    toon.addEventListener("pointerdown", () => { hover = true; countWrap.classList.add("is-on"); });
+  /* ---------- Intro: Welcome to Marvz Studio (once per visit) ---------- */
+  const introEl = $("#intro");
+  const introOn = introEl && !document.documentElement.classList.contains("no-intro") && getComputedStyle(introEl).display !== "none";
+  if (introOn) {
+    document.body.classList.add("intro-on");
+    if (lenis) lenis.stop();
+    const letters = $$(".intro__word span, .intro__word b", introEl);
+    letters.forEach((l, k) => l.style.setProperty("--n", k));
+    const num = $("#introNum");
+    let tl = null;
+    const finish = () => {
+      if (introEl.classList.contains("is-done")) return;
+      try { sessionStorage.setItem("marvz-intro", "1"); } catch (e) {}
+      introEl.classList.add("is-done");
+      document.body.classList.remove("intro-on");
+      if (lenis) lenis.start();
+      if (ST) ST.refresh();
+    };
+    const skip = () => { if (tl) tl.kill(); finish(); };
+    introEl.addEventListener("click", skip);
+    addEventListener("keydown", skip, { once: true });
+    if (G) {
+      introEl.classList.add("is-gsap");
+      const o = { v: 0 };
+      G.set(introEl, { clipPath: "circle(150% at 50% 50%)" });
+      tl = G.timeline({ onComplete: finish });
+      tl.from(".intro__mark", { scale: 0, rotate: -200, duration: 0.9, ease: "back.out(1.8)" })
+        .from(".intro__welcome", { yPercent: 120, opacity: 0, duration: 0.6, ease: "expo.out" }, "-=0.45")
+        .from(letters, { yPercent: 115, rotate: 8, duration: 0.85, ease: "expo.out", stagger: 0.035 }, "-=0.4")
+        .to(o, { v: 100, duration: 1.3, ease: "power2.inOut", onUpdate: () => { num.textContent = String(Math.round(o.v)).padStart(2, "0"); } }, 0.2)
+        .to(".intro__mark", { rotate: 360, duration: 0.9, ease: "power3.inOut" }, "-=0.5")
+        .to(".intro__in", { yPercent: -18, opacity: 0, duration: 0.6, ease: "power3.in" }, "+=0.15")
+        .to(introEl, { clipPath: "circle(0% at 50% 50%)", duration: 0.9, ease: "expo.inOut" }, "-=0.35");
+    } else {
+      let n = 0;
+      const t = setInterval(() => { n = Math.min(100, n + 4); num.textContent = String(n).padStart(2, "0"); if (n >= 100) { clearInterval(t); setTimeout(finish, 300); } }, 50);
+    }
   }
 
   /* ================= Scroll motion ================= */
@@ -249,6 +279,35 @@
         },
       });
       steps.style.setProperty("--prog", 0);
+    }
+    // Marvin: the photo opens, the orbit of real projects spins, the title rises line by line,
+    // chips pop and the outlined name slides behind. Pinned on large screens, plain reveals elsewhere.
+    const mvSec = $("#marvin");
+    if (mvSec) {
+      const mm = G.matchMedia();
+      mm.add("(min-width: 960px) and (min-height: 700px)", () => {
+        const tl = G.timeline({ scrollTrigger: { trigger: mvSec, start: "top top", end: "+=1600", scrub: 0.6, pin: ".mv__pin", anticipatePin: 1 } });
+        tl.from(".mv__photo", { clipPath: "circle(0% at 50% 50%)", scale: 1.25, rotate: -12, duration: 1, ease: "power2.out" }, 0)
+          .from(".mv__photo img", { scale: 1.4, duration: 1.2 }, 0)
+          .from(".mv__orbit li", { scale: 0, opacity: 0, duration: 0.6, stagger: 0.07, ease: "back.out(2)" }, 0.3)
+          .from(".mv__title .ln > span", { yPercent: 110, duration: 0.7, stagger: 0.18, ease: "power3.out" }, 0.15)
+          .from(".mv__lead, .mv__eye", { y: 40, opacity: 0, duration: 0.6 }, 0.6)
+          .from(".mv__chips li", { scale: 0, rotate: -30, duration: 0.5, stagger: 0.1, ease: "back.out(2.4)" }, 0.8)
+          .from(".mv__hi", { scale: 0, rotate: -40, duration: 0.5, ease: "back.out(2.4)" }, 0.9)
+          .from(".mv__stats li", { y: 60, opacity: 0, duration: 0.5, stagger: 0.1, ease: "back.out(1.6)" }, 1.1)
+          .from(".mv__btns", { y: 30, opacity: 0, duration: 0.5 }, 1.35)
+          .fromTo(".mv__word", { xPercent: 0 }, { xPercent: -30, duration: 2, ease: "none" }, 0)
+          .fromTo(".mv__disc", { scale: 0.6 }, { scale: 1.1, duration: 2, ease: "none" }, 0)
+          .fromTo(".mv__dot", { y: 120 }, { y: -160, duration: 2, ease: "none" }, 0)
+          .to({}, { duration: 0.4 });
+        return () => tl.kill();
+      });
+      mm.add("(max-width: 959px), (max-height: 699px)", () => {
+        G.from(".mv__photo", { clipPath: "circle(0% at 50% 50%)", rotate: -12, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".mv__stage", start: "top 80%", once: true } });
+        G.from(".mv__title .ln > span", { yPercent: 110, duration: 1, stagger: 0.12, ease: "expo.out", scrollTrigger: { trigger: ".mv__title", start: "top 85%", once: true } });
+        G.from(".mv__chips li, .mv__hi", { scale: 0, duration: 0.7, stagger: 0.08, ease: "back.out(2)", scrollTrigger: { trigger: ".mv__stage", start: "top 70%", once: true } });
+        G.to(".mv__word", { xPercent: -25, ease: "none", scrollTrigger: { trigger: mvSec, start: "top bottom", end: "bottom top", scrub: 0.6 } });
+      });
     }
     document.fonts && document.fonts.ready.then(() => ST.refresh());
     addEventListener("load", () => ST.refresh());

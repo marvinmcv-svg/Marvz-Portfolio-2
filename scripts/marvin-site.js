@@ -143,6 +143,8 @@ const V = "4"; // bump to bust caches of marvin.css / js
 <script src="/assets/fx/jump.js?v=${V}" defer></script>
 <script src="/assets/fx/wa-funnel.js?v=${V}" defer></script>
 <script src="/assets/fx/tilt.js?v=${V}" defer></script>
+<script src="/assets/work/long.js?v=3" defer></script>
+<script src="/assets/fx/roam.js?v=3" defer></script>
 ${scripts}
 </body>
 </html>

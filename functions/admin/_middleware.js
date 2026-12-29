@@ -5,10 +5,15 @@
      ADMIN_USER, ADMIN_PASS  the credentials
      ADMIN_SECRET            a long random string that signs the session cookie
    Never commit them. A successful sign-in sets an HttpOnly, Secure, SameSite=Strict cookie
-   for 7 days. Wrong attempts are slowed down. /admin/logout clears the cookie. */
+   for 7 days. /admin/logout clears the cookie.
+
+   Wrong attempts are slowed down, and after 8 tries in an hour an IP address is locked out
+   until the next hour. The counter is in D1 (binding DB, migrations/0002_rate_limits.sql).
+   If a try can't be counted, nobody gets in. */
 
 const COOKIE = "mz_admin";
 const DAYS = 7;
+const TRIES_PER_HOUR = 8;
 const enc = new TextEncoder();
 
 async function hmac(secret, msg) {
@@ -36,6 +41,13 @@ export async function validSession(secret, value, now = Date.now()) {
   if (!/^\d+$/.test(exp || "") || !sig) return false;
   if (Number(exp) < Math.floor(now / 1000)) return false;
   return same(secret, sig, await hmac(secret, "s:" + exp));
+}
+
+/* Counts this try and returns how many the address has made this hour. */
+async function countTry(db, key) {
+  const row = await db.prepare(`INSERT INTO rate_buckets (kind, key, window_start, n) VALUES ('admin', ?1, ?2, 1)
+    ON CONFLICT (kind, key, window_start) DO UPDATE SET n = n + 1 RETURNING n`).bind(key, new Date().toISOString().slice(0, 13)).first();
+  return Number(row.n);
 }
 
 const cookieOf = (req, name) => {
@@ -101,6 +113,11 @@ export async function onRequest(context) {
   }
 
   if (url.pathname === "/admin/login" && request.method === "POST") {
+    const key = await hmac(secret, "ip:" + (request.headers.get("cf-connecting-ip") || ""));
+    let tries;
+    try { tries = await countTry(env.DB, key); }
+    catch (e) { return loginPage("Sign-in isn't available right now. Try again in a few minutes.", 503); }
+    if (tries > TRIES_PER_HOUR) return loginPage("Too many tries. Wait an hour, then try again.", 429);
     const form = await request.formData().catch(() => null);
     const user = String(form?.get("user") || "").slice(0, 200);
     const pass = String(form?.get("pass") || "").slice(0, 200);
@@ -109,6 +126,7 @@ export async function onRequest(context) {
       await new Promise((r) => setTimeout(r, 900)); // slow down guessing
       return loginPage("That username and password don't match.", 401);
     }
+    try { await env.DB.prepare("DELETE FROM rate_buckets WHERE kind = 'admin' AND key = ?1").bind(key).run(); } catch (e) { /* the hour runs out by itself */ }
     return new Response(null, { status: 303, headers: { location: "/admin/", "set-cookie": `${COOKIE}=${await makeSession(secret)}; Path=/admin; HttpOnly; SameSite=Strict; Max-Age=${DAYS * 86400}${secure}`, "cache-control": "no-store" } });
   }
 

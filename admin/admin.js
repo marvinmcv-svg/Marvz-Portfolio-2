@@ -502,7 +502,7 @@ function bind() {
       return out;
     });
     store.set(PREVIEW_KEY, JSON.stringify(c));
-    window.open("/?preview", "_blank");
+    window.open("/projects/?preview", "_blank");
   });
 
   $("#publishBtn").addEventListener("click", () => {

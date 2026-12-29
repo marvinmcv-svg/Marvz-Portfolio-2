@@ -121,7 +121,7 @@ export const PROJECTS = {
     result: "Travellers plan and book in one visit, in their own language.",
   },
   isotek: {
-    name: "ISOTEK LATAM", sector: "Industrial engineering · LATAM", url: "https://isotek-amber.vercel.app/es",
+    name: "ISOTEK LATAM", sector: "Industrial engineering · LATAM", url: "https://isotek.marvinmcv.workers.dev/es",
     tags: ["B2B", "Portfolio", "CMS", "Bilingual"],
     problem: "An EPC company doing serious industrial work across Latin America, presented like a brochure from 2010.",
     fix: "A bilingual site drawn like a single-line electrical diagram, with the project portfolio up front and a content studio the team updates themselves.",
@@ -137,7 +137,7 @@ export const PROJECTS = {
     result: "Customers find the right tool without calling, and orders arrive already written out.",
   },
   cosmet: {
-    name: "Cosmet", sector: "Luxury beauty · Bolivia", url: "https://cosmet-sable.vercel.app/",
+    name: "Cosmet", sector: "Luxury beauty · Bolivia", url: "https://cosmet.marvinmcv.workers.dev/",
     tags: ["E-commerce", "Luxury", "Catalog", "Appointments"],
     problem: "Selling Chanel, Dior and Guerlain since 1975, but the website felt nothing like the stores.",
     fix: "A luxury store with 60+ houses, new arrivals, gift sets and in-store appointments across three cities, designed to feel like walking into the boutique.",
@@ -153,7 +153,7 @@ export const PROJECTS = {
     result: "One message per order instead of twenty.",
   },
   "extracto-importado": {
-    name: "Extracto Importado", sector: "Fragrance · Bolivia", url: "https://extracto-importado-beryl.vercel.app/",
+    name: "Extracto Importado", sector: "Fragrance · Bolivia", url: "https://extracto-importado.marvinmcv.workers.dev/",
     tags: ["E-commerce", "Black Friday", "Bundles", "AI assistant"],
     problem: "156 fragrances and one big selling window: Black Friday. Customers couldn't smell them online and didn't know which to pick.",
     fix: "A store built for the campaign: clear pricing, bundles of two and four, free shipping to all nine departments, and an assistant that picks the right scent from what you like.",
@@ -217,7 +217,7 @@ export const PROJECTS = {
     result: "A concierge that never sleeps and a front desk that sees every booking in one place.",
   },
   "chickens-kingdom": {
-    name: "Chicken's Kingdom", sector: "Fast-food chain · 14 branches", url: "https://chickens-kingdom.vercel.app/",
+    name: "Chicken's Kingdom", sector: "Fast-food chain · 14 branches", url: "https://chickens-kingdom.marvinmcv.workers.dev/",
     tags: ["Online ordering", "AI assistant", "Promotions", "WhatsApp"],
     problem: "14 branches and one phone line. Customers didn't know which branch was open or which promo was on.",
     fix: "Combos and weekly promos up front, a live “open now” count, a branch picker for delivery or pickup, and Pollit-IA, an assistant that builds the order and sends it to the right branch's WhatsApp.",
@@ -233,7 +233,7 @@ export const PROJECTS = {
     result: "Quotes start with all the details, not ten questions.",
   },
   "pizza-rio": {
-    name: "Pizza Río", sector: "Pizza chain · 21 branches", url: "https://pizza-rio-orpin.vercel.app/",
+    name: "Pizza Río", sector: "Pizza chain · 21 branches", url: "https://pizza-rio.marvinmcv.workers.dev/",
     tags: ["Online ordering", "AI assistant", "Admin & reports"],
     problem: "21 branches, daily promos, and no single view of what was selling where.",
     fix: "An ordering site with daily promos, a branch picker and Rio-IA for ordering, plus a private admin with reports.",
@@ -273,7 +273,7 @@ export const PROJECTS = {
     result: "Every student in one place, for teachers and families.",
   },
   "volt-lab": {
-    name: "Volt Lab", sector: "EdTech game", url: "https://volt-lab-five.vercel.app/",
+    name: "Volt Lab", sector: "EdTech game", url: "https://volt-lab.marvinmcv.workers.dev/",
     tags: ["Game", "3D", "Classrooms"],
     problem: "Kids want to build gadgets, but a real Arduino kit is expensive, fiddly and easy to break.",
     fix: "A game where kids snap code blocks together and wire LEDs, buttons and motors on a 3D breadboard through 18 missions. Teachers create classes and track progress.",
@@ -305,7 +305,7 @@ export const PROJECTS = {
     result: "A referral takes under a minute, and nothing gets lost.",
   },
   "founders-ai": {
-    name: "Founders AI", sector: "Data platform · LATAM", url: "https://founders-ai-bice.vercel.app/",
+    name: "Founders AI", sector: "Data platform · LATAM", url: "https://founders-ai.marvinmcv.workers.dev/",
     tags: ["SaaS", "Data", "Search", "API"],
     problem: "Investors in Latin America had no single place to see which startups and founders were moving.",
     fix: "An intelligence platform with live data on companies, founders, investors and deals, with search, signals and an API, plus the marketing site, docs and status page.",

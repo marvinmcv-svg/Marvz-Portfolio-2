@@ -16,7 +16,7 @@ Then open http://localhost:4173.
 
 ## Edit content
 
-The easy way is the admin page at **/admin** (https://marvzstudio.com/admin/). Sign in with a GitHub token and you can:
+The easy way is the admin page at **/admin** (https://marvzstudio.com/admin/). Sign in with your username and password and you can:
 
 - add, edit, reorder and remove projects, in English and Spanish;
 - upload a new thumbnail (any image: it's cropped to 16:10 and saved at the three sizes below);
@@ -24,9 +24,17 @@ The easy way is the admin page at **/admin** (https://marvzstudio.com/admin/). S
 - edit everything as JSON for anything the forms don't cover (like the case-study list);
 - preview unpublished changes on the real site, then publish.
 
-Publishing makes one commit to this repo (content.js, the SEO blocks in index.html and any new images), so Vercel deploys it automatically and the admin tells you when it's live. Unpublished changes are kept in that browser until you publish or discard them.
+Publishing makes one commit to this repo (content.js, the SEO blocks in index.html and any new images), so Cloudflare deploys it automatically and the admin tells you when it's live. Unpublished changes are kept in that browser until you publish or discard them.
 
-**Token:** create a fine-grained token at GitHub → Settings → Developer settings → Fine-grained tokens, with access to only this repository and **Contents: Read and write**. It stays in your browser and is only sent to GitHub. Without a valid token the admin page can't read or change anything.
+**Login setup (once):** in Cloudflare → Workers & Pages → `marvz-portfolio-2` → Settings → Variables and Secrets, add these three as **Secret** for Production, then redeploy. Never put their values in this repo.
+
+| Secret | What it is |
+| --- | --- |
+| `ADMIN_USER` | The username |
+| `ADMIN_PASSWORD` | The password |
+| `ADMIN_GITHUB_TOKEN` | A fine-grained token (GitHub → Settings → Developer settings) with access to only this repository and **Contents: Read and write** |
+
+The GitHub token stays on the server and never reaches the browser. The admin can only change `content.js`, `projects/index.html` and the thumbnails in `assets/work/`. After 8 wrong tries in an hour an address is locked out until the next hour (this uses the D1 `DB` binding). Changing the username, password or token signs every device out. The code is in `functions/api/admin/` and `functions/_lib/admin-auth.js`.
 
 By hand, the content is in `content.js` (keep it valid JSON after the `=`):
 
@@ -266,6 +274,8 @@ The lead funnel has its own checks: the scan's qualified and unqualified paths i
 
 ```bash
 node tests/functions.test.mjs
+node tests/admin.functions.test.mjs   # admin login and publishing rules
+node tests/admin.e2e.js               # the admin page on desktop and phone (starts its own server)
 ```
 
 ## Deploy
@@ -281,4 +291,4 @@ Cloudflare Pages, free plan, connected to this GitHub repo. No build step. The P
 
 Custom domains, both added on the Pages project (Cloudflare issues the certificates): `marvzstudio.com` as the primary hostname, and `marvzstudio.co.uk`. Both serve this same static site. Point DNS using the records Pages shows after each domain is added. There is no redirect between the two domains in the repo.
 
-`vercel.json` is unchanged and unused by Pages. Publishing from `/admin` still commits to GitHub; Pages rebuilds that commit. The admin screen's wording still mentions Vercel.
+`vercel.json` is unchanged and unused by Pages. Publishing from `/admin` still commits to GitHub; Pages rebuilds that commit.

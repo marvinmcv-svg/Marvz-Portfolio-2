@@ -8,48 +8,48 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Roboto+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/admin/admin.css">
 </head>
 <body>
 
 <!-- Sign in -->
 <main class="login" id="login" hidden>
-  <form class="login__card" id="loginForm">
-    <p class="mono kicker">Marvz Studio · Admin</p>
+  <span class="shape shape--burst" aria-hidden="true"></span>
+  <span class="shape shape--disc" aria-hidden="true"></span>
+  <span class="shape shape--star" aria-hidden="true"></span>
+  <div class="login__in">
+    <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ff3831"/><path d="M32 13c13 0 20 8 20 21 0 13-9 22-20 22S12 47 12 34c0-13 7-21 20-21z" fill="#d9996f"/><path d="M12 33c-2-15 6-24 20-24 12 0 20 6 21 17-3-5-7-8-12-9-7 3-15 3-22 1-4 3-6 9-7 15z" fill="#141010"/><ellipse cx="25" cy="35" rx="4.6" ry="5.4" fill="#fff"/><ellipse cx="39" cy="35" rx="4.6" ry="5.4" fill="#fff"/><circle cx="25.5" cy="36" r="2.8" fill="#2a170b"/><circle cx="39.5" cy="36" r="2.8" fill="#2a170b"/><path d="M26 45c4 4 8 4 12 0" stroke="#5b1d16" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span>Marvz<b>.</b></span></a>
     <h1>Edit your <em>portfolio.</em></h1>
-    <p class="muted">Changes are saved to GitHub and Vercel puts them live about a minute later. Sign in with a GitHub token that can write to the portfolio repo.</p>
-    <label class="field">
-      <span>GitHub token</span>
-      <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
-    </label>
-    <label class="check"><input type="checkbox" id="remember" checked> Remember on this device</label>
-    <button class="btn btn--red" type="submit" id="loginBtn">Sign in</button>
-    <p class="error" id="loginError" role="alert"></p>
-    <details class="help">
-      <summary>How do I get a token?</summary>
-      <ol>
-        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens → Generate new token</a>.</li>
-        <li>Repository access: <b>Only select repositories</b> → <code id="repoName">marvinmcv-svg/marvz-portfolio-2</code>.</li>
-        <li>Permissions → Repository → <b>Contents: Read and write</b>.</li>
-        <li>Generate, copy it and paste it here. It stays in this browser and is only sent to GitHub.</li>
-      </ol>
-    </details>
-  </form>
+    <form class="login__card" id="loginForm">
+      <label class="field"><span>Username</span>
+        <input id="user" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+      </label>
+      <div class="field"><label for="password">Password</label>
+        <div class="pass">
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button type="button" id="showPassword" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="remember" checked> Stay signed in for 30 days</label>
+      <button class="btn btn--red btn--big" type="submit" id="loginBtn">Sign in</button>
+      <p class="error" id="loginError" role="alert"></p>
+    </form>
+  </div>
 </main>
 
 <!-- Editor -->
 <div class="app" id="app" hidden>
   <header class="top">
-    <a class="brand" href="/" target="_blank" rel="noopener"><span class="dot"></span>Marvz Studio <em>admin</em></a>
+    <a class="brand" href="/" target="_blank" rel="noopener"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ff3831"/><path d="M32 13c13 0 20 8 20 21 0 13-9 22-20 22S12 47 12 34c0-13 7-21 20-21z" fill="#d9996f"/><path d="M12 33c-2-15 6-24 20-24 12 0 20 6 21 17-3-5-7-8-12-9-7 3-15 3-22 1-4 3-6 9-7 15z" fill="#141010"/><ellipse cx="25" cy="35" rx="4.6" ry="5.4" fill="#fff"/><ellipse cx="39" cy="35" rx="4.6" ry="5.4" fill="#fff"/><circle cx="25.5" cy="36" r="2.8" fill="#2a170b"/><circle cx="39.5" cy="36" r="2.8" fill="#2a170b"/><path d="M26 45c4 4 8 4 12 0" stroke="#5b1d16" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span>Marvz<b>.</b></span><small>Admin</small></a>
     <nav class="tabs" role="tablist">
-      <button role="tab" data-tab="projects" aria-selected="true">Projects <small id="countProjects" class="mono"></small></button>
+      <button role="tab" data-tab="projects" aria-selected="true">Projects <small id="countProjects"></small></button>
       <button role="tab" data-tab="settings">Contact</button>
       <button role="tab" data-tab="ticker">Ticker</button>
       <button role="tab" data-tab="json">JSON</button>
     </nav>
     <div class="top__actions">
-      <span class="status mono" id="status"></span>
+      <span class="status" id="status"></span>
       <button class="btn btn--ghost" id="previewBtn" title="Open the site with your unpublished changes">Preview</button>
       <button class="btn btn--ghost" id="discardBtn" hidden>Discard</button>
       <button class="btn btn--red" id="publishBtn" disabled>Publish</button>
@@ -68,7 +68,7 @@
     </aside>
     <div class="editor" id="editor">
       <div class="empty" id="emptyState">
-        <p class="serif">Pick a project on the left, or add a new one.</p>
+        <p>Pick a project on the left, or add a new one.</p>
       </div>
       <form id="projectForm" hidden autocomplete="off">
         <div class="editor__head">
@@ -90,7 +90,7 @@
             <p class="muted small">Thumbnail. Any image works: it's cropped to 16:10 from the top and saved in three sizes (1440×900, 800×500, 480×300).</p>
             <label class="btn btn--ghost btn--sm file">Upload image<input type="file" id="shotFile" accept="image/*" hidden></label>
             <label class="check small"><input type="checkbox" id="shotCenter"> Crop from the middle instead of the top</label>
-            <p class="small mono" id="shotState"></p>
+            <p class="small" id="shotState"></p>
           </div>
         </div>
 

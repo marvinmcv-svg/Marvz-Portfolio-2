@@ -17,6 +17,8 @@ node tests/marvin.e2e.js                 # /marvin/ site, 6 devices
 node tests/e2e.js                        # /projects/ canvas and case studies
 node tests/marvin.functions.test.mjs     # /api/book, /api/assistant
 node tests/functions.test.mjs            # /api/lead, /api/speed
+node tests/admin.functions.test.mjs      # /api/admin (login, publishing rules)
+node tests/admin.e2e.js                  # /admin/, 4 screen sizes (own server, pretend GitHub)
 BASE_URL=https://marvzstudio.com node tests/marvin.e2e.js   # after deploy (bookings and AI are stubbed)
 ```
 
@@ -28,3 +30,4 @@ BASE_URL=https://marvzstudio.com node tests/marvin.e2e.js   # after deploy (book
 - `/terms/` holds the concept-work disclaimer. Keep it in sync with the footer note.
 - `/marvin/` pages are generated: edit `marvin/kb.js`, then run `node scripts/marvin-site.js` and `node scripts/seo.js`.
 - Copy style: direct, outcome-first, Hormozi value equation (see `docs/pricing-research.md`).
+- `/admin/` uses the poster look (`admin/admin.css`). Login and GitHub access are server-side in `functions/api/admin/`, from the Cloudflare secrets `ADMIN_USER`, `ADMIN_PASSWORD` and `ADMIN_GITHUB_TOKEN`. Never write their values in the repo.

@@ -1,9 +1,10 @@
 /* Marvz Studio · portfolio admin
    Reads content.js from GitHub, lets you edit it, and publishes every change as one commit
-   (content.js + index.html SEO blocks + any new thumbnails). Vercel deploys each commit. */
+   (content.js + projects/index.html SEO blocks + any new thumbnails). Cloudflare deploys each commit.
+   Sign-in and GitHub access live on the server: functions/api/admin/. */
 
-const REPO = { owner: "marvinmcv-svg", name: "marvz-portfolio-2" };
-const API = "https://api.github.com";
+const API = "/api/admin/gh";
+const SESSION = "/api/admin/session";
 const GROUPS = ["Apps & SaaS", "Education", "Food & Hospitality", "Brands & Business", "Portfolios"];
 // Same rule as app.js: the category comes from words in the English sector.
 function groupOf(p) {
@@ -16,7 +17,6 @@ function groupOf(p) {
 }
 const SIZES = { lg: [1440, 900], sm: [800, 500], xs: [480, 300] };
 const FILE = (slug, size) => `assets/work/${slug}${size === "lg" ? "" : "-" + size}.webp`;
-const TOKEN_KEY = "marvz-admin-token";
 const DRAFT_KEY = "marvz-admin-draft";
 const PREVIEW_KEY = "marvz-admin-preview";
 
@@ -30,7 +30,6 @@ const store = {
 };
 
 const S = {
-  token: null,
   branch: "main",
   headSha: null,     // commit the draft is based on
   contentSha: null,  // blob sha of content.js at headSha
@@ -49,21 +48,19 @@ async function gh(path, { method = "GET", body, raw = false } = {}) {
     method,
     cache: "no-store",
     headers: {
-      Authorization: `Bearer ${S.token}`,
       Accept: raw ? "application/vnd.github.raw+json" : "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
       ...(body ? { "Content-Type": "application/json" } : {}),
     },
     body: body ? JSON.stringify(body) : undefined,
   });
   if (!r.ok) {
     let msg = `${r.status}`;
-    try { msg += ` ${(await r.json()).message}`; } catch (e) {}
+    try { msg = (await r.json()).message || msg; } catch (e) {}
+    if (r.status === 401) showLogin("Your sign-in expired. Sign in again: your changes are still here.");
     const err = new Error(msg); err.status = r.status; throw err;
   }
   return raw ? r.text() : r.json();
 }
-const repoPath = (p) => `/repos/${REPO.owner}/${REPO.name}${p}`;
 
 function parseContent(text) {
   const at = text.indexOf("=", text.indexOf("window.MARVZ_CONTENT"));
@@ -128,23 +125,43 @@ function saveDraft() {
 }
 
 /* ---------- Sign in & load ---------- */
-async function signIn(token, persist) {
-  S.token = token;
-  const repo = await gh(repoPath(""));
-  S.branch = repo.default_branch;
-  store.del(TOKEN_KEY);
-  store.set(TOKEN_KEY, token, persist);
-  await load();
+function showLogin(message = "") {
+  if ($("#publishDialog").open) $("#publishDialog").close();
+  $("#app").hidden = true;
+  $("#login").hidden = false;
+  $("#loginError").textContent = message;
+}
+
+async function openApp() {
+  // After an expired sign-in the draft and new images are still in memory: keep them.
+  if (!S.draft) {
+    S.branch = (await gh("")).default_branch;
+    await load();
+  }
   $("#login").hidden = true;
   $("#app").hidden = false;
 }
 
+const LOGIN_ERRORS = {
+  wrong: "That username and password don't match.",
+  rate_limited: "Too many tries. Wait an hour, then try again.",
+  unconfigured: "The login isn't set up yet. Add ADMIN_USER, ADMIN_PASSWORD and ADMIN_GITHUB_TOKEN in Cloudflare, then redeploy.",
+};
+async function signIn(user, password, remember) {
+  const r = await fetch(SESSION, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ user, password, remember }) });
+  if (!r.ok) {
+    const { error } = await r.json().catch(() => ({}));
+    throw new Error(LOGIN_ERRORS[error] || "Couldn't sign in. Try again in a minute.");
+  }
+  await openApp();
+}
+
 async function load({ keepDraft = true } = {}) {
-  const ref = await gh(repoPath(`/git/ref/heads/${encodeURIComponent(S.branch)}`));
+  const ref = await gh(`/git/ref/heads/${encodeURIComponent(S.branch)}`);
   S.headSha = ref.object.sha;
-  const meta = await gh(repoPath(`/contents/content.js?ref=${S.headSha}`));
+  const meta = await gh(`/contents/content.js?ref=${S.headSha}`);
   S.contentSha = meta.sha;
-  const text = await gh(repoPath(`/contents/content.js?ref=${S.headSha}`), { raw: true });
+  const text = await gh(`/contents/content.js?ref=${S.headSha}`, { raw: true });
   S.base = parseContent(text);
   S.draft = withIds(S.base);
   S.images = {};
@@ -178,13 +195,13 @@ function renderList() {
   });
   const cases = new Set(S.draft.caseStudies || []);
   $("#projectList").innerHTML = GROUPS.filter((g) => groups[g]).map((g) => `
-    <li class="list__group" aria-hidden="true">${esc(g)} · ${groups[g].length}</li>
+    <li class="list__group">${esc(g)} (${groups[g].length})</li>
     ${groups[g].map((p) => `
       <li data-id="${p._id}" ${p._id === S.sel ? 'aria-current="true"' : ""} tabindex="0">
         <img src="${esc(thumb(p))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="meta"><strong>${esc(p.name || "Untitled")}</strong><span>${esc(p.type || "")}${p.sector ? " · " + esc(p.sector) : ""}</span></div>
-        ${cases.has(p.slug) ? '<span class="badge">CASE</span>' : ""}
-        ${!p._orig ? '<span class="badge">NEW</span>' : ""}
+        ${cases.has(p.slug) ? '<span class="badge">Case</span>' : ""}
+        ${!p._orig ? '<span class="badge badge--new">New</span>' : ""}
       </li>`).join("")}`).join("") || `<li class="list__group">No matches</li>`;
 }
 
@@ -307,14 +324,14 @@ function validate(paths) {
 }
 
 async function publish(message) {
-  const ref = await gh(repoPath(`/git/ref/heads/${encodeURIComponent(S.branch)}`));
+  const ref = await gh(`/git/ref/heads/${encodeURIComponent(S.branch)}`);
   const head = ref.object.sha;
   if (head !== S.headSha) {
-    const meta = await gh(repoPath(`/contents/content.js?ref=${head}`));
+    const meta = await gh(`/contents/content.js?ref=${head}`);
     if (meta.sha !== S.contentSha) throw new Error("The portfolio was changed somewhere else since you opened this page. Copy anything you need from the JSON tab, then reload.");
   }
-  const commit = await gh(repoPath(`/git/commits/${head}`));
-  const tree = await gh(repoPath(`/git/trees/${commit.tree.sha}?recursive=1`));
+  const commit = await gh(`/git/commits/${head}`);
+  const tree = await gh(`/git/trees/${commit.tree.sha}?recursive=1`);
   const paths = new Map(tree.tree.filter((t) => t.type === "blob").map((t) => [t.path, t.sha]));
 
   const problem = validate(paths);
@@ -333,7 +350,7 @@ async function publish(message) {
     const im = S.images[p._id];
     if (!im) continue;
     for (const k of Object.keys(SIZES)) {
-      const blob = await gh(repoPath("/git/blobs"), { method: "POST", body: { content: await blobB64(im[k]), encoding: "base64" } });
+      const blob = await gh("/git/blobs", { method: "POST", body: { content: await blobB64(im[k]), encoding: "base64" } });
       entries.push({ path: FILE(p.slug, k), mode: "100644", type: "blob", sha: blob.sha });
     }
   }
@@ -354,12 +371,12 @@ async function publish(message) {
   }
   // content.js and the SEO blocks in index.html.
   entries.push({ path: "content.js", mode: "100644", type: "blob", content: serializeContent(content) });
-  const html = await gh(repoPath(`/contents/projects/index.html?ref=${head}`), { raw: true });
+  const html = await gh(`/contents/projects/index.html?ref=${head}`, { raw: true });
   entries.push({ path: "projects/index.html", mode: "100644", type: "blob", content: MarvzSEO.apply(html, content.projects) });
 
-  const newTree = await gh(repoPath("/git/trees"), { method: "POST", body: { base_tree: commit.tree.sha, tree: entries } });
-  const newCommit = await gh(repoPath("/git/commits"), { method: "POST", body: { message: message || "Update portfolio from admin", tree: newTree.sha, parents: [head] } });
-  await gh(repoPath(`/git/refs/heads/${encodeURIComponent(S.branch)}`), { method: "PATCH", body: { sha: newCommit.sha } });
+  const newTree = await gh("/git/trees", { method: "POST", body: { base_tree: commit.tree.sha, tree: entries } });
+  const newCommit = await gh("/git/commits", { method: "POST", body: { message: message || "Update portfolio from admin", tree: newTree.sha, parents: [head] } });
+  await gh(`/git/refs/heads/${encodeURIComponent(S.branch)}`, { method: "PATCH", body: { sha: newCommit.sha } });
   return { commit: newCommit, content };
 }
 
@@ -401,12 +418,16 @@ function bind() {
     e.preventDefault();
     const btn = $("#loginBtn");
     btn.disabled = true; btn.textContent = "Checking…"; $("#loginError").textContent = "";
-    try { await signIn($("#token").value.trim(), $("#remember").checked); }
-    catch (err) {
-      $("#loginError").textContent = err.status === 401 ? "GitHub didn't accept that token." : err.status === 404 ? "This token can't see the portfolio repo. Check its repository access." : `Couldn't sign in (${err.message}).`;
-      S.token = null;
-    }
+    try { await signIn($("#user").value, $("#password").value, $("#remember").checked); $("#password").value = ""; }
+    catch (err) { $("#loginError").textContent = err.message; }
     btn.disabled = false; btn.textContent = "Sign in";
+  });
+
+  $("#showPassword").addEventListener("click", (e) => {
+    const show = $("#password").type === "password";
+    $("#password").type = show ? "text" : "password";
+    e.currentTarget.textContent = show ? "Hide" : "Show";
+    e.currentTarget.setAttribute("aria-pressed", String(show));
   });
 
   $$(".tabs button").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
@@ -502,7 +523,7 @@ function bind() {
       return out;
     });
     store.set(PREVIEW_KEY, JSON.stringify(c));
-    window.open("/?preview", "_blank");
+    window.open("/projects/?preview", "_blank");
   });
 
   $("#publishBtn").addEventListener("click", () => {
@@ -521,30 +542,30 @@ function bind() {
       $("#publishDialog").close();
       $("#commitMsg").value = "";
       await load({ keepDraft: false });
-      toast(`Published. Vercel is deploying it now… <a href="${esc(commit.html_url)}" target="_blank" rel="noopener">view change</a>`, 0);
+      toast(`Published. Cloudflare is deploying it now… <a href="${esc(commit.html_url)}" target="_blank" rel="noopener">view change</a>`, 0);
       const live = await waitForLive(JSON.stringify(content));
-      toast(live ? `Live now ✓ <a href="/" target="_blank" rel="noopener">open site</a>` : "Still deploying. Check Vercel if it doesn't show up in a few minutes.", 8000);
+      toast(live ? `Live now ✓ <a href="/" target="_blank" rel="noopener">open site</a>` : "Still deploying. Check Cloudflare if it doesn't show up in a few minutes.", 8000);
     } catch (err) {
       $("#publishError").textContent = err.message;
     }
     btn.disabled = false; btn.textContent = "Publish";
   });
 
-  $("#signOut").addEventListener("click", () => {
+  $("#signOut").addEventListener("click", async () => {
     if (!confirm("Sign out of the admin on this device?")) return;
-    store.del(TOKEN_KEY);
+    try { if (!(await fetch(SESSION, { method: "DELETE" })).ok) throw new Error(); }
+    catch (e) { toast("Couldn't sign out. Check your connection and try again."); return; }
     location.reload();
   });
 }
 
 /* ---------- Start ---------- */
 bind();
-$("#repoName").textContent = `${REPO.owner}/${REPO.name}`;
+store.del("marvz-admin-token"); // GitHub tokens saved by the old sign-in
 (async () => {
-  const saved = store.get(TOKEN_KEY);
-  if (saved) {
-    try { await signIn(saved, (() => { try { return !!localStorage.getItem(TOKEN_KEY); } catch (e) { return false; } })()); return; }
-    catch (e) { store.del(TOKEN_KEY); $("#loginError").textContent = "Your saved sign-in stopped working. Paste a token again."; }
-  }
-  $("#login").hidden = false;
+  try {
+    const s = await (await fetch(SESSION, { cache: "no-store" })).json();
+    if (s.signedIn) { await openApp(); return; }
+    showLogin(s.configured ? "" : LOGIN_ERRORS.unconfigured);
+  } catch (e) { showLogin(e.status ? e.message : "Couldn't reach the server. Reload to try again."); }
 })();
